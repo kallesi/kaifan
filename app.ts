@@ -34,7 +34,7 @@ const brand=(s:number)=>'<span class="storeLogo">'+(s===0?icon(ShoppingBasket,26
 const recipeStore=(m:Meal)=>m.ingredients.jerk?5:state.store||2
 const rateStore=(m:Meal)=>m.ingredients.jerk?stores[5]:state.store===6?'Toko + Lidl/ALDI':stores[state.store||2]
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=supermarketPack(prices[k],recipeStore(m));return Number(v)*p/q/2}))
-const qty=(k:string,v:number)=>fmt(v)+' '+prices[k][3]
+const qty=(k:string,v:number)=>fmt(v)+' '+(k==='microwave'?(zh?'袋':v===1?'bag':'bags'):prices[k][3])
 const toggle=<T,>(a:T[],v:T)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
 let timer:number
 function toast(t:string){$('#toast').innerText=t;$('#toast').className='show';clearTimeout(timer);timer=window.setTimeout(()=>$('#toast').className='',2300)}
@@ -334,9 +334,9 @@ function editStock(k:string){
  const need=demand()[k]||0,{have}=balance(k,need)
  const pack=basket().find(r=>r.k===k&&r.v)?.q??supermarketPack(prices[k],state.store||2)[0]
  const unit=prices[k][3]
- const base=(zh?({pcs:'件',cloves:'瓣',bunch:'扎'} as Record<string,string>)[unit]:null)||unit
+ const base=(zh?({bags:'袋',pcs:'件',cloves:'瓣',bunch:'扎'} as Record<string,string>)[unit]:null)||unit
  const large=unit==='g'?'kg':unit==='ml'?'L':''
- const step=k==='xanthan'?0.1:large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'?0.25:1
+ const step=k==='xanthan'?0.1:large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'||unit==='bags'?0.25:1
  const field=(id:string,label:string,value:number)=>`<div class="quantity">
  <div class="row"><label for="${id}">${label}</label>${large?`<div class="unitToggle"><button type="button" data-scale="1" aria-pressed="true">${base}</button><button type="button" data-scale="1000" aria-pressed="false">${large}</button></div>`:''}</div>
  <div class="amountBox"><button type="button" data-delta="${-step}" aria-label="${label} − ${step} ${base}">${icon(Minus)}</button>

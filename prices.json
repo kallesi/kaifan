@@ -3785,5 +3785,69 @@
    "500 g"
   ],
   null
+ ],
+ "microwave": [
+  "Microwave popcorn",
+  "Magnetron popcorn",
+  2,
+  "bags",
+  [
+   3,
+   1.19,
+   "Magnetron popcorn",
+   "190773",
+   "300 g"
+  ],
+  [
+   3,
+   1.99,
+   "Jumbo Magnetron Popcorn Zout 3 Stuks",
+   "jumbo-magnetron-popcorn-zout-3-stuks-790472ZK",
+   "3 x 100 g"
+  ],
+  null,
+  [
+   3,
+   1.99,
+   "AH Magnetron Popcorn Zout",
+   "wi135674/ah-magnetron-popcorn-zout",
+   "270 g"
+  ],
+  null
+ ],
+ "doritos": [
+  "Doritos Nacho Cheese",
+  "Doritos Nacho Cheese",
+  2,
+  "g",
+  [
+   170,
+   1.49,
+   "Doritos nacho cheese",
+   "1503",
+   "170 g"
+  ],
+  [
+   272,
+   2.99,
+   "Doritos Nacho Cheese Tortilla Chips 272 gr",
+   "doritos-nacho-cheese-tortilla-chips-272-gr-613309ZK",
+   "272 GRM"
+  ],
+  [
+   272,
+   2.89,
+   "Doritos Nacho cheese party pack",
+   "38685",
+   "272 g"
+  ],
+  [
+   170,
+   1.99,
+   "Doritos Nacho cheese",
+   "wi57521/doritos-nacho-cheese",
+   "170 g"
+  ],
+  null
  ]
 }
