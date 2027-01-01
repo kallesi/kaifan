@@ -24,7 +24,9 @@ const stepLabel=(i:number)=>i===0?t('Prep','準備'):t('Step '+i,'第 '+i+' 步'
 const key='kaifan.cooking.v1'
 const secondsLeft=(a:Alarm)=>a.end===null?a.remaining:Math.max(0,Math.ceil((a.end-Date.now())/1000))
 function durations(text:string){
- const times=Array.from(text.matchAll(/\b(\d+|a|the last)(?:[–-]\d+)? (minute|second)s?\b/g),m=>(Number(m[1])||1)*(m[2]==='minute'?60:1))
+ // Rice cooker estimates and reminder intervals aren't standalone countdowns.
+ const action=text.replace(/\b(?:allow(?: an extra)?|check at|every) \d+(?:[–-]\d+)? (?:minute|second)s?\b/gi,'')
+ const times=Array.from(action.matchAll(/\b(\d+|a|the last)(?:[–-]\d+)? (minute|second)s?\b/g),m=>(Number(m[1])||1)*(m[2]==='minute'?60:1))
  return [...new Set(times)]
 }
 function makeSteps(m:Meal,n:number,source:Source){
@@ -153,7 +155,7 @@ export function cooking(source:Source){
   const shopping=session.trip&&shop.count>0
   const ingredients='<div class="tripStatus">'+shop.launch+'</div>'+'<div class="cookPrep">'+source.ingredients(m,n)+'</div>'
   const all=alarms().sort((x,y)=>Number(y.a.done)-Number(x.a.done))
-  const preset=step?.times[0]||300
+  const preset=step?.times[0]
   const active=session.alarms[i]
   const creami=m.flags.includes('K')
   dialog.innerHTML=`<div class="cookLayout">
@@ -168,16 +170,16 @@ export function cooking(source:Source){
     <div class="cookCopy">
     <div class="stepTag">${i?stepLabel(i)+' / '+steps.length:t('Before you start','開始前')}</div>
     ${i?`<h2 tabindex="-1">${step.text}</h2>
-      ${creami?(i===2?button('freeze',t('Save batch · Freeze 24 h','儲存此批 · 冷凍 24 小時'),'','fridgeIdeas'):i===3?source.frozenAt(id):''):active?'':`<div class="timerSetup">
+      ${creami?(i===2?button('freeze',t('Save batch · Freeze 24 h','儲存此批 · 冷凍 24 小時'),'','fridgeIdeas'):i===3?source.frozenAt(id):''):active||!preset?'':`<div class="timerSetup">
       ${step.times.length>1?'<div class="preset">'+step.times.map(s=>button('preset:'+s,time(s))).join('')+'</div>':''}
       <div class="row">${button('less',icon(Minus),t('Subtract 30 seconds','減三十秒'))}<b id="duration" data-duration="${preset}">${time(preset)}</b>${button('more',icon(Plus),t('Add 30 seconds','加三十秒'))}
       ${button('start',icon(Play,16)+t('Start timer','開始計時'),'','primary')}</div>
-      <small>${step.range?t('Start at the shorter time and check doneness.','先用較短時間，再檢查熟度。'):step.times.length?t('Adjust the timer as needed.','可自行調整時間。'):t('Optional timer · Set your own time.','自選計時，請按需要調整。')}</small></div>`}
+      <small>${step.range?t('Start at the shorter time and check doneness.','先用較短時間，再檢查熟度。'):t('Adjust the timer as needed.','可自行調整時間。')}</small></div>`}
       <details ${expanded?'open':''}><summary>${icon(ListChecks)}${t('Ingredients & seasoning','食材及調味')}</summary>${ingredients}</details>`:
       `<h2 tabindex="-1">${t('Get everything ready','備好食材')}</h2>${source.prep(m,n)}${ingredients}`}
     </div>
     ${m.id===78&&final?'<p>'+rasta(n,zh).reheat+'</p>':''}
-    <small class="cookHint">${creami?t('Save at the freezer step and reopen this recipe tomorrow.','在冷凍步驟儲存，明天再開啟此食譜。'):t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>
+    ${creami||preset||all.length?`<small class="cookHint">${creami?t('Save at the freezer step and reopen this recipe tomorrow.','在冷凍步驟儲存，明天再開啟此食譜。'):t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>`:''}
    </div>
    <div class="cookBottom">${i?button('back',icon(ArrowLeft,18),t('Back','返回'),'stepBack'):''}
    ${button('end',t('End cooking','結束烹調'),'','endCook')}
@@ -212,7 +214,7 @@ export function cooking(source:Source){
  }
  function begin(id:number,n:number){
   if(session&&(session.id!==id||session.n!==n)){
-   if(!confirm(t('Replace your current cooking session and stop its timers?','取代目前烹調進度並停止計時？')))return false
+   if(!confirm(!alarms().length?t('Replace your current cooking session?','取代目前烹調進度？'):t('Replace your current cooking session and stop its timers?','取代目前烹調進度並停止計時？')))return false
    session=undefined
   }
   if(!session&&localStorage['kaifan.freeze.'+id]){
@@ -224,7 +226,7 @@ export function cooking(source:Source){
  let deduction:ReturnType<Source["useStock"]>
  function finish(completed:boolean){
   if(!session)return
-  if((!completed||alarms().length)&&!confirm(t('End cooking and clear all timers and progress?','結束烹調並清除計時及進度？')))return
+  if((!completed||alarms().length)&&!confirm(!alarms().length?t('End cooking and clear your progress?','結束烹調並清除進度？'):t('End cooking and clear all timers and progress?','結束烹調並清除計時及進度？')))return
   if(completed&&meals[session.id].flags.includes('K')){
    localStorage.removeItem('kaifan.freeze.'+session.id)
    localStorage.removeItem('kaifan.batch.'+session.id)
