@@ -18,6 +18,11 @@ const loaf=(c:string)=>tilt(38,box(c,21,2,22,60,11)+[14,27,40].map(y=>path(milk,
 const cut=(c:string,fat:string)=>tilt(-23,path(fat,'M6 32Q8 10 34 12Q58 13 58 38Q55 57 38 51L14 47Q4 44 6 32')+oval(c,31,31,23,15)+path(fat,'M28 15Q22 28 46 43Q19 35 28 15'))
 const head=(c:string,vein:string)=>oval(c,32,32,24)+path(vein,'M10 21Q30 28 37 53L32 54Q26 31 10 21M53 20Q35 28 33 42Q28 29 53 20M21 15Q34 17 35 29Z')
 const art:Record<string,string>={
+ penne:tilt(28,box(gold,10,9,12,40)+box(cream,25,17,12,40)+box(gold,40,6,12,40)),
+ chestnut:box(cream,24,23,16,32)+path(brown,'M7 34C7 0 57 0 57 34Q31 45 7 34')+gleam,
+ paste:can('#aa2421'),smoked:jar(red,brown,red),thyme:jar('#75884b',leaf,leaf),
+ stockcube:tilt(-15,box(gold,12,14,40,40)+box(cream,12,10,40,28)+oval(brown,32,24,8)),
+ spread:tub('#4895ad'),sweetchili:bottle(red,leaf),jerk:jar(brown,leaf,gold),
  milk:bottle('#ede7d3','#65b3dc'),cocoa:jar('#60331d',brown,brown),brownie:tilt(-12,box('#653121',9,16,46,34)+box('#894b2c',9,12,46,21)+oval('#4a2012',21,22,4)+oval('#4a2012',40,19,3)),
  banana:tilt(-28,path(gold,'M9 10Q19 52 54 28L57 34Q8 79 9 10')+box(brown,7,6,6,8)),
  choc:tilt(28,box('#562719',13,6,38,52)+[10,26,42].map(y=>box(brown,16,y,14,13)+box(brown,33,y,14,13)).join('')),

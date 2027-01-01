@@ -1,3 +1,4 @@
+import {rasta} from './rasta'
 import {ArrowLeft,ArrowRight,Check,ChefHat,ChevronDown,Clock3,ListChecks,Minus,Pause,Play,Plus,RotateCcw,X} from 'lucide'
 import {zh,dishes,translate} from './zh'
 import {meals} from './meals'
@@ -29,6 +30,7 @@ function durations(text:string){
 function makeSteps(m:Meal,n:number,source:Source){
  const english=source.instructions(m,n,false)
  const chinese=source.instructions(m,n,true)
+ if(m.id===78)return english.map((en,i)=>({text:zh?chinese[i]:en,times:durations(en).slice(0,1),range:/\d[–-]\d+ (minutes|seconds)/.test(en)}))
  if(m.flags.includes('K'))return english.map((en,i)=>({text:zh?chinese[i]:en,times:[] as number[],range:false}))
  return english.flatMap((en,i)=>{
   const cn=chinese[i]
@@ -174,6 +176,7 @@ export function cooking(source:Source){
       <details ${expanded?'open':''}><summary>${icon(ListChecks)}${t('Ingredients & seasoning','食材及調味')}</summary>${ingredients}</details>`:
       `<h2 tabindex="-1">${t('Get everything ready','備好食材')}</h2>${source.prep(m,n)}${ingredients}`}
     </div>
+    ${m.id===78&&final?'<p>'+rasta(n,zh).reheat+'</p>':''}
     <small class="cookHint">${creami?t('Save at the freezer step and reopen this recipe tomorrow.','在冷凍步驟儲存，明天再開啟此食譜。'):t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>
    </div>
    <div class="cookBottom">${i?button('back',icon(ArrowLeft,18),t('Back','返回'),'stepBack'):''}

@@ -1,7 +1,9 @@
+import {rasta} from './rasta'
 import {zh,dishes} from './zh'
 import type {meals} from './meals'
 type Meal=typeof meals[number]
 const categories:[string,string,number[]][]=[
+ ['Caribbean','加勒比海菜',[78]],
  ['Japanese','日式',[0,2,10,16,24,27,30,35,66,48,49,50,51]],
  ['Hong Kong','港式',[6,13,15,56,57,58,59]],
  ['Dongbei','東北菜',[52,53,54,55]],
@@ -31,6 +33,7 @@ export const lazy:Record<number,string[]>={
 for(const id of [64,65,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
 export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
+ [[78],'Freeze in portions. Thaw in the fridge. '+rasta(4,false).reheat,'分份冷凍，冷藏解凍。'+rasta(4,true).reheat],
  [creamiIds,'Freeze level for at least 24 hours.','放平冷凍至少 24 小時。'],
  [[48,49,50,51],'Freeze the cooked broth, vegetables and protein only. Keep the udon and spring onion separate.','只冷凍煮好的湯底、蔬菜和肉或豆腐。烏冬和葱分開存放。'],
  [[3,21,24,25,32,34,37,52,53],'Freeze the cooked sauce or soup with the protein. Cook noodles or pasta fresh when serving.','冷凍煮好的肉和醬汁或湯底，食用時才煮麵。'],
@@ -42,6 +45,7 @@ const freezes:[number[],string,string][]=[
 export const freeze=(id:number)=>freezes.find(([ids])=>ids.includes(id))?.[zh?2:1]
 const t=(en:string,cn:string)=>zh?cn:en
 export function notes(id:number){
+ if(id===78)return '<h3>'+t('Meal prep & reheating','備餐及翻熱')+'</h3><p>'+freeze(id)+'</p>'
  if(creamiIds.includes(id))return '<h3>Ninja CREAMi</h3><p>'+t('10 minutes active + 24 hours freezing. Two servings make one small batch for a 473 ml standard or 709 ml Deluxe tub. Use the tub made for your model. Add chunks only after spinning.','動手十分鐘，另加冷凍 24 小時。兩份為一小批，適用於 473 毫升標準杯或 709 毫升 Deluxe 杯。使用對應型號的杯，打好後才加配料。')+'</p>'
  const tip=freeze(id)
  return (lazy[id]?'<h3>'+t('Extremely lazy · ~5 min hands-on','極懶料理 · 動手約五分鐘')+'</h3><p>'+lazy[id][+zh]+'</p>':'')+
@@ -50,6 +54,7 @@ export function notes(id:number){
 export function extraSteps(m:Meal,n:number,zh:boolean){
  const t=(en:string,cn:string)=>zh?cn:en
  const id=m.id,g=m.ingredients,finish=zh?dishes[id][1]:m.finish
+ if(id===78)return rasta(n,zh).steps
  if(m.flags.includes('K')){
   const [mix,serve]=finish.split('~')
   const tubs=Math.ceil(n/2)
@@ -75,6 +80,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 }
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
+ if(id===78)return rasta(n,zh).pantry
  if(m.flags.includes('K')||id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
  const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
@@ -93,6 +99,7 @@ export function pantry(m:Meal,n:number){
 }
 export function workflow(m:Meal,n:number){
  const g=m.ingredients,id=m.id
+ if(id===78)return rasta(n,zh).prep
  if(id>=64)return ''
  const tips:string[]=[]
  if(g.rice&&id!==60&&id!==56) tips.push(t('Start the rice cooker first or use cooked rice. Make the topping while the rice cooks.','先用電飯煲煮飯或用熟飯。煮飯時同步做配菜。'))

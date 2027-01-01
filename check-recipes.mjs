@@ -13,7 +13,8 @@ for(const m of meals){
     assert.ok(row&&+amount>0,m.name+' quantity or missing grocery '+key)
     assert.ok(foods[row[0]],'Missing translation for '+key)
     assert.ok(!picture(key).includes('undefined'),'Missing illustration for '+key)
-    for(const pack of row.slice(4,8))assert.ok(pack[0]>0&&pack[1]>0,'Missing pack for '+key)
+    assert.ok(row[7],key)
+    for(const pack of row.slice(4,8).filter(Boolean))assert.ok(pack[0]>0&&pack[1]>0,'Missing pack for '+key)
   }
   for(const [term,key] of Object.entries({
     'grana padano':'grana','parsley':'parsley','spring onion':'scallion','sesame':'sesame',
