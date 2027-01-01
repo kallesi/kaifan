@@ -5,8 +5,9 @@ import {animate} from './motion'
 
 type Meal=typeof meals[number]
 type Alarm={duration:number,remaining:number,end:number|null,done:boolean}
-type Session={id:number,n:number,index:number,checked:number[],alarms:Record<number,Alarm>}
+type Session={id:number,n:number,index:number,checked:number[],lastStore?:number,trip?:{store:number,picked:string[]},alarms:Record<number,Alarm>}
 type Source={
+ cookTrip:(m:Meal,n:number,checked:number[],store?:number,picked?:string[])=>{launch:string,html:string,s:number,count:number,unpack:()=>number[],bought:number}
  useStock:(id:number,n:number)=>{message:string,apply:()=>void}|undefined
  instructions:(m:Meal,n:number,chinese:boolean)=>string[]
  ingredients:(m:Meal,n:number)=>string
@@ -130,7 +131,9 @@ export function cooking(source:Source){
   const step=steps[i-1],final=i===steps.length
   const previous=dialog.querySelector('.cookContent')?.scrollTop||0
   const expanded=!move&&!!dialog.querySelector('details[open]')
-  const ingredients=source.ingredients(m,n)
+  const shop=source.cookTrip(m,n,checked,session.trip?.store,session.trip?.picked)
+  const shopping=session.trip&&shop.count>0
+  const ingredients='<div class="tripStatus">'+shop.launch+'</div>'+'<div class="cookPrep">'+source.ingredients(m,n)+'</div>'
   const all=alarms().sort((x,y)=>Number(y.a.done)-Number(x.a.done))
   const preset=step?.times[0]||300
   const active=session.alarms[i]
@@ -140,6 +143,9 @@ export function cooking(source:Source){
     <div class="track"><div style="width:${100*(i+1)/(steps.length+1)}%"></div></div></div>
    <div class="cookContent">
     ${all.map(({i,a})=>alarmCard(i,a)).join('')}
+    ${shopping?`<div class="cookCopy trip">${shop.html}</div></div>
+    <div class="cookBottom">${button('return',icon(ArrowLeft,18)+t('Back','返回'))}
+     <button class="primary" data-cook="unpack" ${shop.bought?'':'disabled'}>${t('Add to fridge','加入雪櫃')} · ${shop.bought}</button></div>`:`
     <div class="cookCopy">
     <div class="stepTag">${i?stepLabel(i)+' / '+steps.length:t('Before you start','開始前')}</div>
     ${i?`<h2 tabindex="-1">${step.text}</h2>
@@ -149,13 +155,13 @@ export function cooking(source:Source){
       ${button('start',icon(Play,16)+t('Start timer','開始計時'),'','primary')}</div>
       <small>${step.range?t('Start at the shorter time and check doneness.','先用較短時間，再檢查熟度。'):step.times.length?t('Adjust the timer as needed.','可自行調整時間。'):t('Optional timer · Set your own time.','自選計時，請按需要調整。')}</small></div>`}
       <details ${expanded?'open':''}><summary>${icon(ListChecks)}${t('Ingredients & seasoning','食材及調味')}</summary>${ingredients}</details>`:
-      `<h2 tabindex="-1">${t('Get everything ready','備好食材')}</h2>${source.prep(m,n)}<div class="cookPrep">${ingredients}</div>`}
+      `<h2 tabindex="-1">${t('Get everything ready','備好食材')}</h2>${source.prep(m,n)}${ingredients}`}
     </div>
     <small class="cookHint">${t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>
-    ${button('end',t('End cooking','結束烹調'),'','endCook')}
    </div>
-   <div class="cookBottom">${button(i?'back':'min',icon(ArrowLeft,18)+t('Back','返回'))}
-   ${button(final?'finish':'next',(final?t('Finish','完成'):i?t('Next step','下一步'):t('Begin cooking','開始烹調'))+icon(final?Check:ArrowRight,18),'','primary')}</div></div>`
+   <div class="cookBottom">${i?button('back',icon(ArrowLeft,18),t('Back','返回'),'stepBack'):''}
+   ${button('end',t('End cooking','結束烹調'),'','endCook')}
+   ${button(final?'finish':'next',(final?t('Finish','完成'):i?t('Next step','下一步'):t('Begin cooking','開始烹調'))+icon(final?Check:ArrowRight,18),'','primary')}</div>`}</div>`
   dialog.querySelectorAll<HTMLElement>('.cookPrep .line').forEach((el,j)=>{
    const label=document.createElement('label')
    const input=document.createElement('input')
@@ -164,6 +170,7 @@ export function cooking(source:Source){
     if(!session)return
     session.checked=input.checked?[...session.checked,j]:session.checked.filter(k=>k!==j)
     save()
+    dialog.querySelector('.tripStatus')!.innerHTML=source.cookTrip(m,n,session.checked).launch
    }
    el.replaceWith(label);label.append(input,el)
   })
@@ -213,9 +220,34 @@ export function cooking(source:Source){
   const seconds=Number(display?.dataset.duration)
   let move=false
   switch(action){
+   case 'stores':{
+    const options=dialog.querySelector<HTMLElement>('.tripOptions')!
+    options.hidden=!options.hidden;return
+   }
+   case 'shop':case 'choose':{
+    if(session.trip?.picked.length&&j!==session.trip.store&&!confirm(t('Switch stores and clear picked items?','轉店並清除已選商品？')))return
+    const trip=source.cookTrip(meals[session.id],session.n,session.checked,j||session.lastStore)
+    session.lastStore=trip.s
+    session.trip={store:trip.s,picked:session.trip?.store===j?session.trip.picked:[]}
+    move=true;break
+   }
+   case 'pick':{
+    if(!session.trip)return
+    const list=session.trip.picked
+    session.trip.picked=list.includes(value)?list.filter(k=>k!==value):[...list,value]
+    break
+   }
+   case 'unpack':case 'return':{
+    if(action==='return'&&session.trip?.picked.length&&!confirm(t('Go back without adding the picked packs?','不加入已選商品並返回？')))return
+    if(action==='unpack'&&session.trip){
+     const {store,picked}=session.trip
+     session.checked.push(...source.cookTrip(meals[session.id],session.n,session.checked,store,picked).unpack())
+    }
+    delete session.trip;move=true;break
+   }
    case 'back':session.index--;move=true;break
    case 'next':session.index++;move=true;break
-   case 'goto':session.index=j;move=true;break
+   case 'goto':delete session.trip;session.index=j;move=true;break
    case 'preset':case 'more':case 'less':{
     const next=action==='preset'?j:Math.max(5,Math.min(7200,seconds+(action==='more'?30:-30)))
     display!.dataset.duration=String(next);display!.textContent=time(next);return

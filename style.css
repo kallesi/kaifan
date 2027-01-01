@@ -186,7 +186,16 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .cookBottom button{min-height:52px;font-size:16px;border-radius:18px}
 .cookBottom .primary{flex:1}
 .cookHint{display:block;line-height:1.5;margin-top:20px}
-.endCook{margin:12px auto 0;color:var(--muted);background:none;border:0;font-size:14px}
+.cookBottom .endCook{color:#a6361c;padding-inline:14px}
+.cookBottom .stepBack{padding:0;width:46px}
+@media(max-width:440px){
+ .cookBottom button{font-size:14px;padding-inline:10px}
+ .cookBottom .endCook{padding-inline:10px}
+}
+@media(max-width:350px){
+ .cookBottom{gap:5px}
+ .cookBottom .primary svg{display:none}
+}
 .served{display:grid;justify-items:center;gap:18px;padding:45px 20px}
 .served svg{color:#287553}
 .served h2{padding:0}
@@ -254,3 +263,17 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
  .stockTabs button{font-size:14px}
  .ingredientName .groceryArt{width:28px;height:28px}
 }
+
+.tripLaunch{width:100%;margin:16px 0 6px;background:#ffede5;color:#ad321a;border:0;padding:0 12px;min-height:48px}
+.tripLaunch svg:last-child{margin-left:auto}
+.tripReady{display:flex;align-items:center;gap:6px;color:#287553;margin-top:16px}
+.tripChoice{margin:18px 0 8px;gap:7px}
+.tripChoice strong{flex:1}
+.tripChoice button{font-size:14px;padding:0 10px}
+.tripOptions button{width:100%;margin-bottom:5px}
+.tripOptions strong{margin-left:auto}
+.trip .storeLogo{max-width:60px}
+.trip .item{gap:7px;font-size:15px}
+.trip .item small{font-size:13px}
+.trip .item.checked b{color:white;background:#287553;border-color:#287553}
+.cookBottom button:disabled{opacity:.5}
