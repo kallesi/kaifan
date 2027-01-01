@@ -31,8 +31,8 @@ let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0
 let prices:Prices
 const logos:Record<number,string[]>={2:['lidl.svg','aldi.svg'],3:['jumbo.png'],4:['dirk.ico'],5:['ah.png'],6:['toko.svg']}
 const brand=(s:number)=>'<span class="storeLogo">'+(s===0?icon(ShoppingBasket,26):logos[s].map(f=>'<img alt="" src="logos/'+f+'">').join(''))+'</span>'
-const recipeStore=(m:Meal)=>m.ingredients.jerk?5:state.store||2
-const rateStore=(m:Meal)=>m.ingredients.jerk?stores[5]:state.store===6?'Toko + Lidl/ALDI':stores[state.store||2]
+const recipeStore=(m:Meal)=>m.ingredients.jerk||m.ingredients.yeast&&state.store!==3?5:state.store||2
+const rateStore=(m:Meal)=>recipeStore(m)===6?'Toko + Lidl/ALDI':stores[recipeStore(m)]
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=supermarketPack(prices[k],recipeStore(m));return Number(v)*p/q/2}))
 const qty=(k:string,v:number)=>fmt(v)+' '+(k==='microwave'?(zh?'袋':v===1?'bag':'bags'):prices[k][3])
 const toggle=<T,>(a:T[],v:T)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
@@ -161,6 +161,12 @@ function instructions(m:Meal,n:number,chinese=zh){
  s.push(m.finish.replace('700 ml water for two',350*n+' ml water').replace('500 ml water for two',250*n+' ml water'))
  return s
 }
+// Spoon equivalents per two servings. Preserve small fractions when scaling.
+const nachoSpoons:Record<string,number>={yeast:1,garlicpowder:1/8,onionpowder:1/4,juice:1/4,paste:1/2,olive:1/2}
+function nachoAmount(k:string,n:number){
+ const unit=k==='yeast'?(zh?' 湯匙':' tbsp'):(zh?' 茶匙':' tsp')
+ return ' ≈ '+nachoSpoons[k]*n/2+unit
+}
 function rastaAmount(k:string,n:number){
  const q=(v:number)=>Number((n*v/4).toFixed(3))
  const units:Record<string,string>={onion:q(1)+(zh?' 個大洋葱':' large'),pepper:q(1)+(zh?' 個':' pepper'),jerk:q(2)+(zh?' 湯匙':' tbsp'),olive:q(4)+(zh?' 茶匙':' tsp'),thyme:q(.5)+(zh?' 茶匙':' tsp'),flakes:q(.5)+(zh?' 茶匙':' tsp'),paste:q(1.5)+(zh?' 湯匙':' tbsp'),sweetchili:q(1)+(zh?' 湯匙':' tbsp')}
@@ -173,7 +179,7 @@ function xanthanSpoon(n:number){
  return ' ≈ '+top+'/'+bottom+(zh?' 茶匙':' tsp')
 }
 function ingredients(m:Meal,n:number,showStock=false){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${m.ingredients.yeast&&k in nachoSpoons?nachoAmount(k,n):k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
  ${m.flags.includes('N')||m.id===78||m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${m.ingredients.xanthan?'<p>'+gumNote+'</p>':''}
  ${pantry(m,n)}
@@ -336,7 +342,7 @@ function editStock(k:string){
  const unit=prices[k][3]
  const base=(zh?({bags:'袋',pcs:'件',cloves:'瓣',bunch:'扎'} as Record<string,string>)[unit]:null)||unit
  const large=unit==='g'?'kg':unit==='ml'?'L':''
- const step=k==='xanthan'?0.1:large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'||unit==='bags'?0.25:1
+ const step=k==='xanthan'||k.endsWith('powder')?0.1:large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'||unit==='bags'?0.25:1
  const field=(id:string,label:string,value:number)=>`<div class="quantity">
  <div class="row"><label for="${id}">${label}</label>${large?`<div class="unitToggle"><button type="button" data-scale="1" aria-pressed="true">${base}</button><button type="button" data-scale="1000" aria-pressed="false">${large}</button></div>`:''}</div>
  <div class="amountBox"><button type="button" data-delta="${-step}" aria-label="${label} − ${step} ${base}">${icon(Minus)}</button>

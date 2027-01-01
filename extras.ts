@@ -47,7 +47,7 @@ const freezes:[number[],string,string][]=[
 export const freeze=(id:number)=>freezes.find(([ids])=>ids.includes(id))?.[zh?2:1]
 const t=(en:string,cn:string)=>zh?cn:en
 export function notes(id:number){
- if(id===79||id===81)return '<h3>'+t('Chip-free seasoning swap','自製芝士調味粉')+'</h3><p>'+t('For two, replace both the Doritos and Grana Padano with 2 tsp cheddar powder, ½ tsp buttermilk powder, ¼ tsp each tomato and onion powder, ⅛ tsp garlic powder and a tiny pinch (1/32 tsp) of food-grade citric acid. Grind fine. This optional blend is outside the shopping list and nutrition estimate.','每兩份可用車打芝士粉2茶匙、酪乳粉½茶匙、番茄粉和洋葱粉各¼茶匙、蒜粉⅛茶匙及食用級檸檬酸1/32茶匙磨幼，代替粟米片和格拉娜帕達諾芝士。此選用配方未計入購物清單及營養估算。')+'</p>'
+ if(id===79||id===81)return '<p>'+t('Look for edelgistvlokken at AH or Jumbo. Use mild paprika for sweetness and colour. Smoked paprika will overpower the cheese.','可在 AH 或 Jumbo 找到營養酵母片（edelgistvlokken）。用甜紅椒粉提甜和增色，煙燻紅椒粉會蓋過芝士味。')+'</p>'
  if(id===78)return '<h3>'+t('Meal prep & reheating','備餐及翻熱')+'</h3><p>'+freeze(id)+'</p>'
  if(creamiIds.includes(id))return '<h3>Ninja CREAMi</h3><p>'+t('10 minutes active + 24 hours freezing. Two servings make one small batch for a 473 ml standard or 709 ml Deluxe tub. Use the tub made for your model. Add chunks only after spinning.','動手十分鐘，另加冷凍 24 小時。兩份為一小批，適用於 473 毫升標準杯或 709 毫升 Deluxe 杯。使用對應型號的杯，打好後才加配料。')+'</p>'
  const tip=freeze(id)
