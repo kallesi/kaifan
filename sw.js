@@ -1,5 +1,5 @@
-const version='kaifan-v6'
-const files=['./','index.html','app.js','style.css','prices.json','manifest.webmanifest','icon.svg','192.png','512.png','bricolage-grotesque-latin-wght-normal.woff2','dm-sans-latin-wght-normal.woff2',...Array.from({length:64},(_,i)=>i+'.webp')]
+const version='kaifan-v7'
+const files=['./','index.html','app.js','style.css','prices.json','manifest.webmanifest','icon.svg','192.png','512.png','bricolage-grotesque-latin-wght-normal.woff2','dm-sans-latin-wght-normal.woff2',...Array.from({length:71},(_,i)=>i+'.webp')]
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kaifan-')&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 self.onfetch=e=>{if(e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(version).then(c=>c.match(e.request).then(hit=>hit||fetch(e.request))))}

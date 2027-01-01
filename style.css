@@ -15,7 +15,7 @@ main{padding-bottom:105px}dialog{border:none;border-radius:25px;max-width:min(54
 body,button,img,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 img{-webkit-user-drag:none}
-button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,summary,a{touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
 .chips{position:relative;overscroll-behavior-x:contain}
 button{transition:background-color .18s,color .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
 button:active{transition-duration:65ms;transform:scale(.94)}
@@ -70,7 +70,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;isolation:isolate;padding-top:env
 }
 @media(min-width:741px){.stores{grid-template-columns:repeat(6,1fr)}}@media(max-width:395px){.stores{gap:6px}.stores button{font-size:13px}.stores strong{font-size:19px}}
 dialog{overflow:hidden;padding:0}
-.sheetBody{max-height:90dvh;overflow-y:auto;overscroll-behavior-y:none;padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y pinch-zoom}
+.sheetBody{max-height:90dvh;overflow-y:auto;overscroll-behavior-y:none;padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y}
 .sheetBody .hero .heart{position:absolute}
 dialog .close{position:absolute;top:10px;right:12px}
 .sheetBody .line strong{max-width:54%;text-align:right}
@@ -92,8 +92,8 @@ dialog .close{position:absolute;top:10px;right:12px}
 .filterActions{display:grid;grid-template-columns: minmax(max-content,1fr) 1.65fr;gap:12px;margin-top:20px}
 .filterActions button{min-height:46px;padding:0 12px;border-radius:16px}
 dialog .close{box-shadow:none;border:0;-webkit-appearance:none;appearance:none}
-dialog .close:focus:not(:focus-visible){outline:none}
-dialog .close:focus-visible{outline:2px solid #a13218;outline-offset:2px}
+dialog .close:focus,dialog:focus{outline:none}
+dialog.tabbing .close:focus-visible{outline:2px solid #a13218;outline-offset:2px}
 
 @media(hover:hover) and (pointer:fine){
   nav button:hover{color:var(--red)}
@@ -101,3 +101,33 @@ dialog .close:focus-visible{outline:2px solid #a13218;outline-offset:2px}
   .item:hover{color:#8e361f}
 }
 .item:active{transform:none;opacity:.72}
+.planDay h2{margin-bottom:4px;font-size:21px}
+.planDay .weekday>strong{color:var(--muted);font-size:14px}
+.planDay .weekday:last-child{padding-bottom:0}
+.slotPicker{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;align-items:center;gap:6px;margin:9px 0;font-size:14px}
+.slotPicker button{padding:5px;font-size:13px}
+.slotPicker button:disabled{opacity:.55;cursor:default}
+@media(max-width:740px){
+ .planDay .weekday{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .planDay .weekday .entry{width:100%}
+ .planDay .entry>button:first-child{min-width:0}
+ .planDay .entry>.step{flex-shrink:0}
+ dialog .actions{flex-wrap:wrap}
+ dialog .actions button{white-space:normal}
+}
+.slotPicker{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slotPicker strong{grid-column:1/-1}
+.slotPicker button:disabled{opacity:.42}
+.discoverActions,.quickRow{display:flex;align-items:center;gap:10px}
+.quick{border-radius:24px;color:#aa391e;background:#ffede5;border-color:#ffdacf;min-height:46px}
+.quickRow{justify-content:flex-start;background:none;padding:10px 0;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line);border-radius:0}
+.quickRow img{width:63px;height:53px;object-fit:cover;border-radius:12px}
+.quickRow span{flex:1}
+.quickRow small{display:block;font-size:13px;margin-top:3px}
+@media(max-width:740px){
+ .discoverHeading:has(.quick){align-items:stretch;flex-direction:column;gap:16px}
+ .discoverActions button{flex:1;min-height:42px;font-size:14px;padding:0 10px}
+ .discoverHeading h1{font-size:clamp(25px,7vw,34px)}
+}
+html,body,.chips,dialog{touch-action:pan-x pan-y}
+.search input{font-size:max(16px,1rem)}

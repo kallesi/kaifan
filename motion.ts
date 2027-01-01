@@ -85,3 +85,6 @@ document.addEventListener('click',e=>{
     e.preventDefault()
   }
 },true)
+
+// iOS may ignore the viewport scale limits in standalone web apps.
+document.addEventListener('gesturestart',event=>event.preventDefault(),{passive:false})

@@ -2357,5 +2357,379 @@
    "wi197231/ah-scharrel-kipdijfilet",
    "ca. 480 g"
   ]
+ ],
+ "baguette": [
+  "Baguette",
+  "Stokbrood",
+  1,
+  "g",
+  [
+   250,
+   1.29,
+   "Stokbrood"
+  ],
+  [
+   400,
+   0.99,
+   "Frans stokbrood",
+   "27986",
+   "400 g"
+  ],
+  [
+   220,
+   1.39,
+   "Jumbo Frans Stokbrood Wit 220 g",
+   "jumbo-frans-stokbrood-wit-220-g-660528STK",
+   "220 g"
+  ],
+  [
+   250,
+   1.29,
+   "Stokbrood"
+  ],
+  [
+   250,
+   1.39,
+   "AH Stokbrood wit",
+   "wi590572/ah-stokbrood-wit",
+   "per stuk"
+  ]
+ ],
+ "oregano": [
+  "Dried oregano",
+  "Oregano",
+  2,
+  "g",
+  [
+   10,
+   1.19,
+   "Oregano"
+  ],
+  [
+   10,
+   0.63,
+   "Oregano",
+   "12872",
+   "10 g"
+  ],
+  [
+   11,
+   2.69,
+   "Jumbo Oregano 11 g",
+   "jumbo-oregano-11-g-719333BUS",
+   "11 g"
+  ],
+  [
+   4,
+   0.74,
+   "Silvo Oregano",
+   "1598",
+   "4 g"
+  ],
+  [
+   8,
+   1.49,
+   "Verstegen Oregano",
+   "wi414969/verstegen-oregano",
+   "8 g"
+  ]
+ ],
+ "olive": [
+  "Olive oil",
+  "Olijfolie",
+  2,
+  "ml",
+  [
+   500,
+   5.59,
+   "Olijfolie"
+  ],
+  [
+   500,
+   5.89,
+   "Olijfolie",
+   "141884",
+   "500 ml"
+  ],
+  [
+   1000,
+   7.99,
+   "Jumbo Olijfolie Mild 1 L",
+   "jumbo-olijfolie-mild-1-l-418264FLS",
+   "1 L"
+  ],
+  [
+   500,
+   5.45,
+   "1 de Beste Olijfolie classico",
+   "110907",
+   "500 ml"
+  ],
+  [
+   250,
+   2.62,
+   "AH Olijfolie mild",
+   "wi63360/ah-olijfolie-mild",
+   "250 ml"
+  ]
+ ],
+ "kwark": [
+  "Low-fat quark",
+  "Magere kwark",
+  3,
+  "g",
+  [
+   500,
+   1.29,
+   "Magere kwark"
+  ],
+  [
+   500,
+   1.29,
+   "Magere kwark"
+  ],
+  [
+   500,
+   0.99,
+   "Öing Magere Kwark 500 g",
+   "oing-magere-kwark-500-g-226296CUP",
+   "500 g"
+  ],
+  [
+   500,
+   0.99,
+   "Oing Magere kwark",
+   "70545",
+   "500 g"
+  ],
+  [
+   500,
+   1.49,
+   "AH Magere kwark",
+   "wi63453/ah-magere-kwark",
+   "500 g"
+  ]
+ ],
+ "apple": [
+  "Apple",
+  "Appels",
+  0,
+  "g",
+  [
+   1000,
+   2.49,
+   "Appels"
+  ],
+  [
+   1000,
+   2.49,
+   "Appels"
+  ],
+  [
+   1000,
+   2.99,
+   "Tessa Appels 1 KG",
+   "tessa-appels-1-kg-555375ZK",
+   "1 kg"
+  ],
+  [
+   1000,
+   2.49,
+   "Appels"
+  ],
+  [
+   2500,
+   4.99,
+   "AH Appels",
+   "wi128780/ah-appels",
+   "2,5 kg"
+  ]
+ ],
+ "oats": [
+  "Rolled oats",
+  "Havermout",
+  1,
+  "g",
+  [
+   500,
+   0.99,
+   "Havermout"
+  ],
+  [
+   500,
+   0.99,
+   "Havermout"
+  ],
+  [
+   450,
+   2.49,
+   "Brinta Havermout 450 g",
+   "brinta-havermout-450-g-159374DS",
+   ""
+  ],
+  [
+   500,
+   0.73,
+   "Molina Havermout",
+   "56158",
+   "500 g"
+  ],
+  [
+   450,
+   2.29,
+   "Brinta Havermout",
+   "wi410050/brinta-havermout",
+   "450 g"
+  ]
+ ],
+ "cinnamon": [
+  "Cinnamon",
+  "Kaneel",
+  2,
+  "g",
+  [
+   40,
+   1.19,
+   "Kaneel"
+  ],
+  [
+   40,
+   0.85,
+   "Kaneel",
+   "153032",
+   "40 g"
+  ],
+  [
+   29,
+   1.99,
+   "Jumbo Kaneel 29 g",
+   "jumbo-kaneel-29-g-719324BUS",
+   "29 g"
+  ],
+  [
+   40,
+   1.29,
+   "Silvo Kaneel gemalen",
+   "1621",
+   "40 g"
+  ],
+  [
+   45,
+   0.85,
+   "AH Kaneel gemalen",
+   "wi197971/ah-kaneel-gemalen",
+   "45 g"
+  ]
+ ],
+ "cottage": [
+  "Cottage cheese",
+  "Cottage cheese",
+  3,
+  "g",
+  [
+   200,
+   0.99,
+   "Cottage cheese"
+  ],
+  [
+   200,
+   0.74,
+   "Cottage cheese",
+   "19031",
+   "200 g"
+  ],
+  [
+   200,
+   0.89,
+   "Jumbo Cottage Cheese Light 200 g",
+   "jumbo-cottage-cheese-light-200-g-779590CUP",
+   "200 g"
+  ],
+  [
+   200,
+   0.95,
+   "1 de Beste Cottage cheese",
+   "114266",
+   "200 g"
+  ],
+  [
+   200,
+   0.99,
+   "AH Cottage cheese light",
+   "wi560658/ah-cottage-cheese-light",
+   "200 g"
+  ]
+ ],
+ "wholebread": [
+  "Wholegrain bread",
+  "Volkorenbrood",
+  1,
+  "g",
+  [
+   400,
+   1.29,
+   "Volkorenbrood"
+  ],
+  [
+   400,
+   1.09,
+   "Halfje extra volkorenbrood",
+   "6606405",
+   "400 g"
+  ],
+  [
+   400,
+   1.29,
+   "Volkorenbrood"
+  ],
+  [
+   400,
+   1.29,
+   "Volkorenbrood"
+  ],
+  [
+   400,
+   1.29,
+   "Volkorenbrood"
+  ]
+ ],
+ "paprika": [
+  "Paprika powder",
+  "Paprikapoeder",
+  2,
+  "g",
+  [
+   40,
+   0.99,
+   "Paprikapoeder"
+  ],
+  [
+   50,
+   0.76,
+   "Paprikapoeder",
+   "1202",
+   "50 g"
+  ],
+  [
+   38,
+   2.99,
+   "Verstegen Paprikapoeder Mild 38 g",
+   "verstegen-paprikapoeder-mild-38-g-237959STK",
+   "38 g"
+  ],
+  [
+   48,
+   0.74,
+   "1 de Beste Paprikapoeder",
+   "100299",
+   "48 g"
+  ],
+  [
+   38,
+   2.99,
+   "Verstegen Paprikapoeder mild",
+   "wi216677/verstegen-paprikapoeder-mild",
+   "38 g"
+  ]
  ]
 }

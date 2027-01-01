@@ -2,13 +2,13 @@ import {zh,dishes} from './zh'
 import type {meals} from './meals'
 type Meal=typeof meals[number]
 const categories:[string,string,number[]][]=[
- ['Japanese','日式',[0,2,10,16,24,27,30,35,48,49,50,51]],
+ ['Japanese','日式',[0,2,10,16,24,27,30,35,66,48,49,50,51]],
  ['Hong Kong','港式',[6,13,15,56,57,58,59]],
  ['Dongbei','東北菜',[52,53,54,55]],
  ['Chinese','中式',[3,8,11,12,19,21,28,36,37,41,43,45,6,13,15,52,53,54,55,56,57,58,59]],
  ['Finnish','芬蘭菜',[18,60,61,62,63]],
  ['Dutch','荷蘭菜',[39,44]],
- ['Italian','意式',[14,20,25,34,40,38]],
+ ['Italian','意式',[14,20,25,34,40,38,64]],
  ['Indian','印度菜',[9,22,46]],
  ['Indonesian','印尼風味',[17,32,47]],
  ['Mediterranean','地中海風味',[1,5,7,23,29,31,33,42]],
@@ -16,6 +16,10 @@ const categories:[string,string,number[]][]=[
 ]
 export const cuisines=categories.map(([en,cn,ids])=>({name:zh?cn:en,ids,search:en+' '+cn}))
 export const lazy:Record<number,string[]>={
+ 0:['Use diced chicken and frozen broccoli with cooked rice. Mix glaze while the chicken browns.','用雞肉粒、冷凍西蘭花和熟飯。煎雞時拌醬。'],
+ 8:['Use pre-cut pork strips, trimmed green beans and ready rice. Mix the sauce in one cup.','買豬肉絲、已去頭尾的四季豆和熟飯。用杯拌好醬汁。'],
+ 19:['Use bagged shredded cabbage, minced garlic and ready rice. Brown the mince and stir everything together.','用袋裝椰菜絲、蒜蓉和熟飯。炒熟免治牛肉再拌勻。'],
+ 57:['Use boneless thighs and ready rice. Start the sauce while you rinse the greens.','用去骨雞髀和熟飯，煮汁時洗菜。'],
  7:['Use frozen diced onion and garlic. Simmer the tins together and crack the eggs straight on top.','用急凍洋葱粒和蒜蓉。罐頭材料同煮，直接在上面打蛋。'],
  10:['Use ready rice. Slice cucumber with kitchen scissors or eat it on the side. Mix in your serving bowl.','用即食飯，青瓜用廚剪剪片或直接伴吃。在飯碗拌勻。'],
  13:['Use cooked rice. Cut each tomato into six wedges and beat the eggs in the bowl you will eat from.','用熟飯，番茄切六瓣，用飯碗打蛋，少洗一隻碗。'],
@@ -23,6 +27,7 @@ export const lazy:Record<number,string[]>={
  31:['Use washed spinach and ready-minced garlic. Everything cooks in one lidded pan.','使用已洗菠菜和現成蒜蓉，一個有蓋平底鑊便夠。'],
  34:['Use ready-minced garlic. Drain the pasta and warm the sauce in the same pot before returning the pasta.','用現成蒜蓉。意粉瀝乾後用同一鍋煮汁，再放回意粉。']
 }
+for(const id of [64,65,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
 const freezes:[number[],string,string][]=[
  [[48,49,50,51],'Freeze the cooked broth, vegetables and protein only. Keep the udon and spring onion separate.','只冷凍煮好的湯底、蔬菜和肉或豆腐。烏冬和葱分開存放。'],
  [[3,21,24,25,32,34,37,52,53],'Freeze the cooked sauce or soup with the protein. Cook noodles or pasta fresh when serving.','冷凍煮好的肉和醬汁或湯底，食用時才煮麵。'],
@@ -54,10 +59,11 @@ export function extraSteps(m:Meal,n:number){
 }
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
- const noSalt=g.soy||g.ham||g.tuna||g.sour
- const salt=noSalt?0:(g.can||g.beans?1:2)*n
+ if(id===65||id===66)return ""
+ const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
+ const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
  const pepper=([15,23].includes(id)?6:2)*n
- const oil=([56,57,59,63].includes(id)?0:[1,54,39].includes(id)?1.5:1)*n
+ const oil=(id>=64||[56,57,59,63].includes(id)?0:[1,54,39].includes(id)?1.5:1)*n
  const fluid=[3,4,8,11,14,16,17,19,27,28,31,36,40,43,47,54,58,59,62].includes(id)
  const measure=(v:number)=>Number(v.toFixed(3))
  const line=(label:string,value:string)=>'<div class="line"><span>'+label+'</span><strong>'+value+'</strong></div>'
@@ -65,13 +71,14 @@ export function pantry(m:Meal,n:number){
  return '<h3>'+t('Pantry amounts · '+n+' servings','調味份量 · '+n+' 人份')+'</h3>'+
  line(t('Fine salt','幼鹽'),salt?measure(salt/16)+tsp+' ≈ '+salt+turns:t('0 · no added salt','0 · 不用加鹽'))+
  line(t('Black pepper','黑胡椒'),measure(pepper/32)+tsp+' ≈ '+pepper+turns)+
- line(t('Cooking oil','食油'),oil*5+' ml · '+oil+tsp)+
+ (oil?line(t('Cooking oil','食油'),oil*5+' ml · '+oil+tsp):'')+
  (id===1?line(t('Butter','牛油'),5*n+' g'):'')+
  (fluid?line(t('Water for sauce','醬汁用水'),(id===62?40:15)*n+' ml'):'')+
  '<p>'+t('Total for the whole recipe. Divide oil between cooking steps. Stir seasoning in before serving. Grinder output varies, so use the spoon measure when possible.','以上為全份用量。食油分次使用，上桌前拌入調味料。研磨器出量不一，建議以量匙為準。')+'</p>'
 }
 export function workflow(m:Meal,n:number){
  const g=m.ingredients,id=m.id
+ if(id>=64)return ''
  const tips:string[]=[]
  if(g.rice&&id!==60&&id!==56) tips.push(t('Start the rice cooker first or use cooked rice. Make the topping while the rice cooks.','先用電飯煲煮飯或用熟飯。煮飯時同步做配菜。'))
  if(g.potato&&id<48&&id!==44&&id!==39)tips.push(t('Start the wedges first. Cook the protein in a pan during the last 10 minutes.','先氣炸薯角，最後十分鐘用平底鑊煮肉或魚。'))

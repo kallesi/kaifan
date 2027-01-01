@@ -62,10 +62,18 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 芬蘭椰菜燉牛肉飯|免治牛肉與洋葱粒炒散七分鐘，加入椰菜絲和甘筍絲再炒五分鐘。~加生米、蜜糖、鹽、胡椒及 WATER 水，加蓋小火煮二十五分鐘至米熟和牛肉達 71°C。間中攪拌，按需要補水。
 芬蘭忌廉三文魚湯|韭葱洗淨切片，薯仔、甘筍切小粒。韭葱炒三分鐘，加薯仔、甘筍、鹽及 WATER 水煮十二至十五分鐘至軟。~加入忌廉和已解凍去骨的三文魚塊，小火煮四至六分鐘至魚肉可剝開，中心達 63°C。撒蒔蘿碎和胡椒。
 芬蘭肉丸薯蓉|薯仔切粒烚十五分鐘至軟，青豆按包裝煮熟。麵包糠加一半忌廉浸三分鐘，與免治牛肉、洋葱蓉、鹽和胡椒拌勻。~搓成小肉丸，190°C 氣炸十二至十五分鐘，中途翻面，中心達 71°C。薯仔加少許煮薯水壓成蓉。餘下忌廉加胡椒和少許煮薯水煮暖作汁。
-芬蘭火腿豌豆湯|乾豌豆洗淨，按包裝需要預先浸泡。加入洋葱粒、甘筍粒和 WATER 水。~半蓋小火煮五十至六十五分鐘至軟，間中攪拌和補水。最後五分鐘加入熟火腿粒，試味後才加鹽。`.split('\n').map(x=>x.split('|'))
+芬蘭火腿豌豆湯|乾豌豆洗淨，按包裝需要預先浸泡。加入洋葱粒、甘筍粒和 WATER 水。~半蓋小火煮五十至六十五分鐘至軟，間中攪拌和補水。最後五分鐘加入熟火腿粒，試味後才加鹽。
+牛至番茄烤麵包|法包斜切，180°C 氣炸三至四分鐘，或乾鑊每面烘兩分鐘。~同時將番茄切粒，加牛至、橄欖油和量好的鹽及胡椒拌勻。用切開的蒜頭擦熱麵包，吃前鋪上番茄。
+蘋果肉桂燕麥乳酪|低脂凝乳分碗，蘋果連皮切粒，加燕麥和肉桂粉鋪上即可，免開火。
+芝麻青瓜毛豆|去殼毛豆按包裝指示煮熟，瀝乾後用冷水沖涼。~煮豆時將青瓜切片，再與毛豆、芝麻、檸檬汁及豉油拌勻，不用加鹽。
+蔬菜條配鷹嘴豆蓉|鷹嘴豆沖洗瀝乾，加乳酪、檸檬汁、蒜頭及調味料，用食物處理器打四十五秒，刮下再打勻。~青瓜和甘筍切條蘸豆蓉。
+吞拿魚青瓜小食|吞拿魚瀝乾，與乳酪、蒔蘿碎及胡椒拌勻。青瓜切厚片，鋪上吞拿魚即食。
+氣炸甜椒粉鷹嘴豆|鷹嘴豆沖洗瀝乾抹乾，加橄欖油拌勻。鋪一層，190°C 氣炸十二至十五分鐘，中途搖勻兩次。~趁熱拌入甜椒粉及量好的鹽和胡椒，放涼兩分鐘更脆。
+茅屋芝士番茄多士|全麥麵包以 180°C 氣炸三分鐘或乾鑊烘脆，同時切番茄片。~麵包抹上茅屋芝士，加番茄片和黑胡椒，芝士已有鹽分。`.split('\n').map(x=>x.split('|'))
 export const foods:Record<string,string>={}
 'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
 Object.assign(foods,{'Udon noodles':'烏冬','Chinese cabbage':'紹菜',Sauerkraut:'酸椰菜',Eggplant:'茄子','Rice vermicelli':'米粉','Hoisin sauce':'海鮮醬','Bok choy':'白菜','White cabbage':'椰菜','Cooking cream':'煮食忌廉',Dill:'蒔蘿',Leek:'韭葱','Split peas':'乾豌豆','Diced ham':'火腿粒',Breadcrumbs:'麵包糠','Chicken thighs':'雞髀肉'})
+Object.assign(foods,{Baguette:'法包','Dried oregano':'乾牛至','Olive oil':'橄欖油','Low-fat quark':'低脂凝乳',Apple:'蘋果','Rolled oats':'燕麥',Cinnamon:'肉桂粉','Cottage cheese':'茅屋芝士','Wholegrain bread':'全麥麵包','Paprika powder':'甜椒粉'})
 export function steps(id:number,key:string,g:Record<string,string>,n:number){
  const s=[]
  if(g.rice)s.push('用現成白飯。若要煮飯，按所列生米份量洗米，按電飯煲刻度加水，另預留十五至三十分鐘。')
@@ -127,6 +135,13 @@ Pick meal|選擇食譜
 Add week to cart|整週加入購物車
 Choose a day|選擇日期
 Cancel|取消
+Snack|小食
+Snacks|小食
+Super lazy|極懶速選
+Dairy|奶類
+Bread|麵包
+Lunch|午餐
+Dinner|晚餐
 Monday|星期一
 Tuesday|星期二
 Wednesday|星期三
@@ -176,7 +191,7 @@ export function translate(){
  const t=x.trim()
  if(labels[t])return x.replace(t,labels[t])
  if(t.startsWith('Estimates based'))return '食材用量估價以 '+t.split(' at ')[1].split('.')[0]+' 為準。購物車顯示整包價格。圖片只供參考。'
- return x.replace(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/g,m=>labels[m]).replace('Pick for ','選擇').replace('Add to ','加入').replace('replace','取代').replace('Added to cart','已加入購物車').replace('meals in your cart · Edit servings','道菜 · 更改份量').replace('in ingredients','食材費用').replace(' servings',' 份').replace('/ serving','/ 份').replace(' min',' 分鐘').replace('Approx.','約').replace(' for ',' · 人數 ').replace('Nutrition per serving','每份營養').replace('g protein','克蛋白質').replace('kcal','千卡').replace('Up to','不超過').replace(/Show (\d+) recipes/,'顯示 $1 道食譜').replace('Next ·','下一區 ·').replace('Produce','蔬果').replace('Dry goods','乾糧').replace('Pantry & tins','醬料及罐頭').replace('Dairy & eggs','奶類及蛋').replace('Chilled','冷藏').replace('Frozen','冷凍').replace('Need','需要').replace('Estimated pack','估算包裝').replace(' est.',' 估算').replace(' pcs',' 件').replace(' bunch',' 扎').replace(' cloves',' 瓣')
+ return x.replace(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Lunch|Dinner|Snack/g,m=>labels[m]).replace('Pick for ','選擇').replace('Add to ','加入').replace('replace','取代').replace('Added to cart','已加入購物車').replace('meals in your cart · Edit servings','道菜 · 更改份量').replace('in ingredients','食材費用').replace(' servings',' 份').replace('/ serving','/ 份').replace(' min',' 分鐘').replace('Approx.','約').replace(' for ',' · 人數 ').replace('Nutrition per serving','每份營養').replace('g protein','克蛋白質').replace('kcal','千卡').replace('Up to','不超過').replace(/Show (\d+) recipes/,'顯示 $1 道食譜').replace('Next ·','下一區 ·').replace('Produce','蔬果').replace('Dry goods','乾糧').replace('Pantry & tins','醬料及罐頭').replace('Dairy & eggs','奶類及蛋').replace('Chilled','冷藏').replace('Frozen','冷凍').replace('Need','需要').replace('Estimated pack','估算包裝').replace(' est.',' 估算').replace(' pcs',' 件').replace(' bunch',' 扎').replace(' cloves',' 瓣')
  }
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
  while(walker.nextNode()){

@@ -20,8 +20,8 @@ const tabs=['Discover','My week','Saved','Cart'],icons=[Compass,CalendarDays,Hea
 const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
 
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
-const chips=['All recipes','Extremely lazy','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian']
-const emoji=['','🛋️','⚡','💪','🌱','🍱','🥢','🔥','🥬']
+const chips=['All recipes','Extremely lazy','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian','Snacks']
+const emoji=['','🛋️','⚡','💪','🌱','🍱','🥢','🔥','🥬','🍎']
 const veggies='napa sour aub bok white leek broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
 let selected:number[]=[],frozen=false
 let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
@@ -40,7 +40,7 @@ function render(){
  persist();header()
  if(page===1)return week()
  if(page===3)return cart()
- main.innerHTML=`<div class="row heading"><h1>${page?'Saved recipes':day?'Pick for '+day:'What’s cooking?'}<svg width="37" height="38" viewBox="0 0 37 38"><path d="M5 15L10 3M14 21L29 10M17 30L31 31" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>${btn(day?'page:1':'random',day?'Cancel':icon(Dices)+'Surprise me','primary')}</div>
+ main.innerHTML=`<div class="row heading discoverHeading"><h1>${page?'Saved recipes':day?'Pick for '+day:'What’s cooking?'}<svg width="37" height="38" viewBox="0 0 37 38"><path d="M5 15L10 3M14 21L29 10M17 30L31 31" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>${day?btn('page:1','Cancel','primary'):'<div class="discoverActions">'+(!page?btn('quick',icon(Flame,17)+'Super lazy','quick'):'')+btn('random',icon(Dices)+'Surprise me','primary')+'</div>'}</div>
  <div class="search"><label>${icon(Search,21)}<input type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes"></label>
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
  ${btn('veg',icon(Carrot)+(veg?prices[veg][0]:'Vegetables')+icon(ChevronDown,16),veg?'on':'')}
@@ -51,10 +51,11 @@ function render(){
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
 }
 function results(){
- const list=meals.filter(m=>(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg])&&(!limit||cost(m)<=limit)&&
+ const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg])&&(!limit||cost(m)<=limit)&&
  (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
- [true,!!lazy[m.id],m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ [true,!!lazy[m.id],m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S')][chip]&&
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ if(day.endsWith(' Snack')&&!sort)list.sort((a,b)=>Number(b.flags.includes('S'))-Number(a.flags.includes('S')))
  return sort===1?list.sort((a,b)=>cost(a)-cost(b)):sort===2?list.sort((a,b)=>a.time-b.time):sort===3?list.sort((a,b)=>b.protein-a.protein):list
 }
 const heart=(m:Meal)=>btn('save:'+m.id,icon(Heart,21),'heart '+(state.saved.includes(m.id)?'liked':''),state.saved.includes(m.id)?'Unsave':'Save')
@@ -63,9 +64,13 @@ function grid(){
  const list=results()
  $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
+document.addEventListener('keydown',e=>{if(e.key==='Tab')modal.classList.add('tabbing')},true)
+document.addEventListener('pointerdown',()=>modal.classList.remove('tabbing'),true)
 function show(html:string){
  modal.innerHTML='<div class="grip" aria-hidden="true"></div>'+btn('close',icon(X),'close','Close')+'<div class="sheetBody">'+html+'</div>'
- if(!modal.open)modal.showModal()
+ modal.classList.remove('tabbing')
+ modal.setAttribute('aria-label',modal.querySelector('h2')?.textContent||'Kaifan')
+ if(!modal.open){modal.showModal();modal.focus({preventScroll:true})}
  const body=modal.querySelector<HTMLElement>('.sheetBody')!
  modal.classList.remove('reading')
  modal.querySelector('.readingTitle')?.remove()
@@ -112,10 +117,10 @@ function instructions(m:Meal){
 function detail(){
  const m=meals[current]
  show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
- <div class="row"><strong>Servings</strong>${stepper('n',n)}</div><div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day:'Plan meal'))}</div>
+ <div class="row"><strong>Servings</strong>${stepper('n',n)}</div><div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
  ${workflow(m,n)}${notes(m.id)}
- <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
- <p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>
+ <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${pantry(m,n)}
  <h3>How to cook</h3>${instructions(m).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
  ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
@@ -125,11 +130,53 @@ function entry(e:Entry,i:number,week=false){
  const m=meals[e.id],a=week?'week':'cart'
  return `<div class="entry">${btn('open:'+e.id,`<img src="${e.id}.webp" alt=""><div>${zh?dishes[m.id][0]:m.name}<small>${e.n} servings · ${money(cost(m)*e.n)}</small></div>`)}${stepper(a+'N:'+i,e.n)}${btn(a+'Del:'+i,icon(Trash2,17),'','Remove meal')}</div>`
 }
+const daySlots=(d:string)=>[d+' Lunch',d+' Dinner',d+' Snack']
+const slots=days.flatMap(daySlots)
+const meat=(m:Meal)=>['Chicken','Beef','Pork'].includes(m.type)
+const planned=(slot:string)=>state.week.find(e=>e.day===slot)
+const needsMeat=(slot:string)=>!!slot&&!slot.endsWith(' Snack')
+const mainSlots=slots.filter(needsMeat)
+const meatRule=zh?'午餐及晚餐均須有雞、牛或豬肉。小食可自由選擇。':'Lunch and dinner include chicken, beef or pork. Snacks are optional.'
+// Migrate the original single daily meal without changing its portions.
+for(const e of state.week)if(e.day&&days.includes(e.day))e.day+=meat(meals[e.id])?' Dinner':' Snack'
+function planPicker(){
+ show(`<section><h2>${zh?'選擇餐次':'Plan meal'}</h2><p>${meatRule}</p>${days.map(d=>`<div class="slotPicker"><strong>${d}</strong>${daySlots(d).map(slot=>{
+  const label=slot.split(' ')[1]
+  if(!meat(meals[current])&&needsMeat(slot))return '<button disabled>'+label+'</button>'
+  return btn('assign:'+slot,label+(planned(slot)?' · replace':''))
+ }).join('')}</div>`).join('')}</section>`)
+}
 function week(){
- main.innerHTML=`<div class="row heading"><h1>My week</h1>${btn('fill',icon(Dices)+'Fill gaps','primary')}</div><div class="panel">${days.map(d=>{
- const i=state.week.findIndex(e=>e.day===d)
- return `<div class="weekday"><strong>${d}</strong>${i<0?btn('pick:'+d,icon(Plus,16)+'Pick meal'):entry(state.week[i],i,true)}</div>`
- }).join('')}</div>${state.week.length?`<div class="row bar"><strong>${money(sum(state.week.map(e=>cost(meals[e.id])*e.n)))} in ingredients</strong>${btn('sendWeek',icon(ShoppingBasket)+'Add week to cart','primary')}</div>`:''}`
+ const count=mainSlots.filter(planned).length
+ main.innerHTML=`<div class="row heading"><h1>My week</h1>${btn('fill',icon(Dices)+'Fill gaps','primary')}</div>
+ <p>${count} / 14 · ${meatRule}</p>
+ ${days.map(d=>`<section class="panel planDay"><h2>${d}</h2>${daySlots(d).map(slot=>{
+ const i=state.week.findIndex(e=>e.day===slot)
+ const label=needsMeat(slot)?(zh?'選擇肉類餐':'Pick meat dish'):(zh?'加入小食':'Add snack')
+ return `<div class="weekday"><strong>${slot.split(' ')[1]}</strong>${i<0?btn('pick:'+slot,icon(Plus,16)+label):entry(state.week[i],i,true)}</div>`
+ }).join('')}</section>`).join('')}
+ ${state.week.length?`<div class="row bar"><strong>${money(sum(state.week.map(e=>cost(meals[e.id])*e.n)))} in ingredients</strong>${btn('sendWeek',icon(ShoppingBasket)+'Add week to cart','primary')}</div>`:''}`
+}
+function fillWeek(){
+ const pool=results().filter(meat).sort((a,b)=>cost(a)-cost(b))
+ if(!pool.length)return toast(zh?'請重設篩選以加入肉類餐':'Clear filters to include meat dishes')
+ const used=new Set(state.week.map(e=>e.id))
+ for(const slot of mainSlots){
+  if(planned(slot))continue
+  const fresh=pool.filter(m=>!used.has(m.id))
+  const choices=fresh.length?fresh:pool
+  const {id}=choices[Math.floor(Math.random()*Math.min(25,choices.length))]
+  used.add(id)
+  state.week.push({id,n:state.portions,day:slot})
+ }
+}
+function quickList(){
+ const list=meals.filter(m=>lazy[m.id]).sort((a,b)=>a.time-b.time)
+ const group=(title:string,items:Meal[])=>'<h3>'+title+'</h3>'+items.map(m=>btn('open:'+m.id,`<img alt="" src="${m.id}.webp"><span>${zh?dishes[m.id][0]:m.name}<small>${m.time} min · ${m.protein}g protein · ${money(cost(m))}</small></span>${icon(ChevronRight,17)}`,'quickRow')).join('')
+ show(`<section><h2>Super lazy</h2><p>${zh?'動手約五分鐘。下列時間包括烹煮，飯類需備好熟飯。':'About five minutes hands-on. Times include cooking and assume rice is ready.'}</p>
+ ${group(zh?'肉類主餐':'Meat meals',list.filter(meat))}
+ ${group('Snacks',list.filter(m=>m.flags.includes('S')))}
+ </section>`)
 }
 function basket(){
  const totals:Record<string,number>={}
@@ -199,7 +246,7 @@ document.addEventListener('click',ev=>{
  case 'chip':chip=i;if(!chip){selected=[];frozen=false;render();return}document.querySelectorAll('.chips [data-a^="chip:"]').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
  animate($('#grid'),[{opacity:.4,translate:'0 8px'},{opacity:1,translate:'0 0'}])
  return
- case 'protein':return picker('Choose protein',['',...new Set(meals.map(m=>m.type).filter(x=>x!=='Vegetables'))],'p',protein)
+ case 'protein':return picker('Choose protein',['',...new Set(meals.filter(m=>!needsMeat(day)||meat(m)).map(m=>m.type).filter(x=>x!=='Vegetables'))],'p',protein)
  case 'veg':return picker('Choose a vegetable',['',...veggies],'v',veg,['',...veggies.map(k=>prices[k][0])])
  case 'p':protein=v;break
  case 'v':veg=v;break
@@ -216,13 +263,22 @@ document.addEventListener('click',ev=>{
  })
  if(page===2&&!state.saved.includes(i))grid()
  return
+ case 'quick':return quickList()
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
- case 'open':current=i;n=state.portions;return detail()
+ case 'open':current=i;n=day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
  case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
- case 'schedule':if(!day)return picker('Choose a day',days,'assign','',days.map(d=>d+(state.week.some(e=>e.day===d)?' · replace':'')))
- case 'assign':state.week=state.week.filter(e=>e.day!==(day||v));state.week.push({id:current,n,day:day||v});page=1;day='';scrollTo(0,0);break
+ case 'schedule':if(!day)return planPicker()
+ case 'assign':{
+  const slot=day||v
+  if(needsMeat(slot)&&!meat(meals[current]))return planPicker()
+  state.week=state.week.filter(e=>e.day!==slot)
+  state.week.push({id:current,n,day:slot})
+  page=1;day='';modal.close();render();translate()
+  document.querySelectorAll('.planDay')[Math.floor(slots.indexOf(slot)/3)].scrollIntoView({block:'center'})
+  return
+ }
  case 'pick':day=v;reset();scrollTo(0,0);break
- case 'fill':{const pool=results().filter(m=>!state.week.some(e=>e.id===m.id)).sort((a,b)=>cost(a)-cost(b));if(!pool.length)return toast(zh?'請重設篩選':'Clear filters for more meals');for(const d of days)if(pool.length&&!state.week.some(e=>e.day===d))state.week.push({id:pool.splice(Math.floor(Math.random()*Math.min(25,pool.length)),1)[0].id,n:state.portions,day:d});break}
+ case 'fill':fillWeek();break
  case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
  case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===3)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
