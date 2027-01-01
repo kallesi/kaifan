@@ -1,0 +1,180 @@
+export const zh=localStorage.language==='zh'
+export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒一分鐘至掛汁，撒上葱花和芝麻。
+蒜香牛油牛扒粒|牛扒靜置後切粒。用暖鑊融化少許牛油或用食油，炒香蒜蓉半分鐘，拌入切碎的番茜及檸檬汁，淋在牛扒和火箭菜上。
+芝麻三文魚飯|豉油拌檸檬汁。三文魚配青瓜薄片和去殼毛豆，淋汁並撒芝麻。
+香辣牛肉撈麵|加入甘筍絲炒兩分鐘，再加蒜蓉、辣椒醬、豉油及少許煮麵水，拌入麵和葱花。
+脆豆腐花生醬飯|花生醬加檸檬汁、豉油和溫水調稀。紫椰菜和甘筍切絲，伴豆腐飯淋上醬汁。
+檸檬雞肉沙律|乳酪加檸檬汁、蒜蓉和胡椒。拌入切好的番茄、青瓜和火箭菜，放上雞肉。
+鮮蝦蛋炒飯|甘筍切粒炒三分鐘，撥到一旁，加入蛋液炒熟。加入飯、蝦、青豆和豉油，大火炒至冒熱氣。
+番茄白豆焗蛋|洋葱切粒炒四分鐘，加蒜蓉、辣椒醬、罐頭番茄和白豆煮五分鐘。挖小窩打入雞蛋，加蓋煮至全熟。
+蒜香四季豆豬肉飯|四季豆、豬肉和蒜蓉同炒，加入蜜糖、豉油和少許水，煮滾一分鐘收汁。
+咖喱雞肉扁豆飯|雞肉加咖喱粉炒二十秒，倒入番茄和扁豆煮七分鐘。加入菠菜煮軟，熄火後加乳酪。
+吞拿魚粟米飯|吞拿魚拆碎拌乳酪及豉油，配青瓜粒、粟米和飯。
+西蘭花豆腐炒麵|薑蓉炒香半分鐘，加入西蘭花、豉油和少許煮麵水，拌入麵條。
+薑香椰菜雞飯|紫椰菜切絲，加薑蓉炒四分鐘至軟身，拌入雞肉和豉油。
+港式番茄炒蛋飯|蛋液炒熟盛起。番茄切件加豉油炒四分鐘至出汁，回鑊拌入雞蛋，撒葱花。
+蒜香鮮蝦意粉|用油炒香蒜蓉，加檸檬皮屑、檸檬汁及少許煮麵水，將所有材料拌勻。
+黑椒牛柳飯|甜椒和洋葱切絲炒四分鐘，加入切條牛扒、豉油及大量黑胡椒碎。
+蜜糖豉油豆腐飯|豆腐和四季豆加入蜜糖和豉油，大火炒至掛汁。
+沙嗲雞肉撈麵|花生醬加熱水、豉油和檸檬汁調稀，拌麵後放上雞肉和青瓜絲。
+北歐三文魚薯仔|乳酪加入番茜碎和檸檬汁，配魚、薯仔及青瓜片。
+椰菜免治牛肉飯|牛肉加椰菜絲和蒜蓉炒五分鐘，加豉油和少許水刮起鑊底焦香。
+意式吞拿魚白豆沙律|檸檬汁加入油和黑椒拌勻，再拌入番茜碎、番茄角、白豆和吞拿魚。
+薑汁豬肉炒麵|甘筍刨薄片，加薑蓉炒兩分鐘，拌入豬肉、豉油和麵。
+鷹嘴豆豆腐咖喱|炒香咖喱粉二十秒，加番茄和鷹嘴豆煮八分鐘，拌入豆腐和菠菜煮軟。
+檸檬黑椒雞扒|雞肉加檸檬汁、黑椒及蒜蓉，小火炒半分鐘，配薯角和西蘭花。
+蘑菇雞湯麵|蘑菇切片煎四分鐘，加薑蓉、豉油和水，與雞肉煮五分鐘。放入麵和葱花。
+番茄牛肉醬意粉|牛肉加入甘筍絲和洋葱粒炒四分鐘，加入罐頭番茄煮約十分鐘至濃稠，拌意粉。
+香辣鮮蝦飯|蝦加辣椒醬和豉油炒半分鐘，配檸檬汁拌青瓜粒。
+花生醬菠菜拌麵|花生醬、豉油及少許煮麵水拌勻。菠菜炒軟，拌入麵、豆腐及醬汁。
+日式豬肉滑蛋飯|洋葱切薄片，加豉油、蜜糖和少許水煮四分鐘，放回豬肉，倒入蛋液，加蓋煮熟。
+蒜香雞肉卷|薄餅加熱，抹上蒜蓉乳酪，放番茄粒、火箭菜和雞肉，兩邊向內摺再捲起。
+蜜汁三文魚西蘭花飯|蜜糖和豉油煮滾半分鐘，掃上熟魚，餘汁淋上西蘭花。
+菠菜白豆煎蛋|蒜蓉炒二十秒，加入白豆、少許水及菠菜。煮軟後打入蛋，加蓋煮熟。
+辣醬牛肉四季豆麵|牛肉加辣椒醬炒半分鐘，加入四季豆、麵和豉油炒熱。
+雞肉椰菜沙律|椰菜、甘筍切幼絲，加檸檬汁和少許鹽揉軟。拌入乳酪後放上雞肉。
+番茄吞拿魚意粉|蒜蓉炒半分鐘，加罐頭番茄煮七分鐘，拌入吞拿魚和意粉煮熱。
+蘑菇豆腐飯|蘑菇切片，平鋪煎五分鐘。加入豉油和豆腐拌勻，撒葱花。
+蒜香椰菜豬肉飯|蒜蓉和椰菜絲炒四分鐘，加入豬肉、豉油和少許水拌勻。
+甜辣雞肉炒麵|甜椒切絲炒三分鐘。蜜糖、辣椒醬和豉油拌勻，加入麵和雞肉炒至掛汁。
+番茄鮮蝦白豆鍋|炒香蒜蓉，加入番茄和白豆煮六分鐘，加入蝦煮熱。
+荷蘭牛肉丸薯角|乳酪加入番茜碎和黑椒拌勻，伴肉丸、薯角和青瓜片。
+香滑三文魚意粉|菠菜加少許煮麵水煮軟。熄火拌入乳酪、檸檬皮屑、意粉及拆碎的三文魚。
+豆腐蛋炒飯|豆腐撥到一旁，加入蛋液炒熟，再加青豆、飯及豉油大火炒熱。
+雞肉粟米沙律|雞肉、粟米、白豆和番茄粒拌檸檬汁、食油和黑椒。
+蘑菇牛扒撈麵|蘑菇切片煎五分鐘，加蒜蓉及豉油，拌入麵和牛扒薄片。
+吞拿魚薯仔沙律|薯仔趁暖拌入檸檬汁，稍涼後加入青瓜粒、乳酪和吞拿魚。
+芝麻豬肉飯|乾鑊炒香芝麻一分鐘，再放入豬肉、西蘭花、蜜糖和豉油，炒至掛汁。
+雞肉扁豆湯|洋葱粒和甘筍薄片炒四分鐘。加入咖喱粉、扁豆、雞肉及水，煮十二分鐘至甘筍變軟。
+花生醬豆腐卷|花生醬和豉油用溫水拌勻，抹上暖薄餅，放豆腐和青瓜絲後捲起。`.split('\n').map(x=>x.split('|'))
+export const foods:Record<string,string>={}
+'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
+export function steps(id:number,key:string,g:Record<string,string>,n:number){
+ const s=[]
+ if(g.rice)s.push('用現成白飯。若要煮飯，按所列生米份量洗米，按電飯煲刻度加水，另預留十五至三十分鐘。')
+ if(g.potato)s.push(id===44?'薯仔切兩厘米粒，用鹽水煮十二至十五分鐘至軟身。':'薯仔切薄角，拌少許油鹽。氣炸鍋 200°C 炸十八至二十二分鐘，中途搖勻，必要時分批炸。')
+ if(g.noodle||g.pasta)s.push('按包裝指示煮麵，留一杯煮麵水後瀝乾。')
+ if(g.green||g.broccoli||g.peas||g.edamame)s.push(g.green?'四季豆去頭尾，烚十至十二分鐘後瀝乾。':g.broccoli?'西蘭花切小朵，烚三至四分鐘後瀝乾。':'冷凍蔬菜按包裝指示煮熟後瀝乾。')
+ const cook:Record<string,string>={chicken:'雞肉切兩厘米粒，中大火落少許油，煎七至十分鐘至金黃，中心達 75°C。',steak:'牛扒抹乾調味，熱鑊加油，每邊煎兩至四分鐘至中心達 63°C。靜置五分鐘，逆紋切。',salmon:'三文魚解凍抹乾，190°C 氣炸八至十二分鐘，或中火每面煎四至六分鐘，中心達 63°C。',tofu:'豆腐抹乾切粒，少油煎八至十分鐘，翻面煎脆。',beef:id===39?'牛肉調味後搓成核桃大小的丸子，190°C 氣炸十二至十五分鐘，中途翻面，中心達 71°C。':'熱鑊炒散免治牛肉六至八分鐘至熟，中心達 71°C。',shrimp:'蝦仁解凍抹乾，加油每面煎一至兩分鐘至不透明並熟透。',pork:'豬肉逆紋切薄片，熱油快炒五至七分鐘至熟透，盛起。'}
+ if(cook[key])s.push(cook[key])
+ s.push(dishes[id][1].replace('及水','及'+250*n+'毫升水').replace('和水','和'+350*n+'毫升水'))
+ return s
+}
+const labels:Record<string,string>={...foods,...Object.fromEntries(`Kaifan|開飯
+Discover|探索
+My week|一週餐單
+Saved|收藏
+Cart|購物車
+Learn|學習
+What’s cooking?|今日食咩？
+Search recipes or ingredients…|搜尋食譜或食材…
+Surprise me|隨機推介
+Protein|蛋白質
+Vegetables|蔬菜
+Filters|篩選
+All recipes|全部食譜
+Quick meals|快手餐
+High protein|高蛋白
+Gut friendly|腸道健康
+Meal prep|備餐
+Asian|亞洲菜
+Air fryer|氣炸鍋
+Vegetarian|素食
+Saved recipes|收藏食譜
+Default servings|預設份量
+For new meals and cart additions|適用於新餐單及加入購物車的食譜
+Choose protein|選擇蛋白質
+Choose a vegetable|選擇蔬菜
+Any|不限
+Chicken|雞肉
+Beef|牛肉
+Tofu|豆腐
+Pork|豬肉
+Prawns|蝦
+Sort by|排序
+Recommended|推薦
+Lowest cost|最便宜
+Fastest|最快
+Most protein|最高蛋白質
+Budget per serving|每份預算
+Clear all|全部重設
+Add to cart|加入購物車
+Plan meal|加入餐單
+Servings|份量
+Ingredients|食材
+How to cook|做法
+Fill gaps|自動填滿
+Pick meal|選擇食譜
+Add week to cart|整週加入購物車
+Choose a day|選擇日期
+Cancel|取消
+Monday|星期一
+Tuesday|星期二
+Wednesday|星期三
+Thursday|星期四
+Friday|星期五
+Saturday|星期六
+Sunday|星期日
+Shopping cart|購物車
+Start shop|開始購物
+Exit shop|結束購物
+Your cart is empty|購物車是空的
+Add a recipe or plan your week to build a shopping list.|加入食譜或安排一週餐單，建立購物清單。
+Find recipes|尋找食譜
+Best mix|最抵組合
+Clear|清空
+Clear cart|清空購物車
+Clear shopping cart?|清空購物車？
+Your week and saved recipes will stay.|餐單及收藏食譜會保留。
+Price details|價格詳情
+Pack prices|包裝價格
+Already at home|家中已有
+All picked up!|已買齊！
+Learn Dutch|學荷蘭文
+Tap to reveal|點擊查看答案
+Practice later|稍後練習
+Got it|已學會
+Supermarket tricks|超市小貼士
+Tap a heart to save a recipe|按心形收藏食譜
+Browse all recipes|瀏覽所有食譜
+No matching meals|沒有符合條件的食譜
+Clear a filter to find more meals|請減少篩選條件
+Quick meals take up to 20 min with rice ready. High protein means 35 g or more per serving. Gut friendly highlights fibre from beans, vegetables or both.|快手餐預先煮好飯，二十分鐘內完成。高蛋白餐每份至少含 35 克蛋白質。腸道健康餐以豆類和蔬菜提供纖維。
+Have oil, salt and pepper handy. Weights are before cooking or draining. Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.|備好油、鹽和胡椒。重量以未煮或未瀝乾計。罐頭魚、豆類及粟米要瀝乾。冷凍肉和魚要放雪櫃冷藏格解凍。
+Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.|備餐提示：分裝淺盒迅速放涼，一小時內放入 4°C 冷藏格。一天內食用或冷凍。只翻熱一次至冒熱氣，沙律和醬汁分開存放。
+Estimated checkout totals for whole packs. Best mix picks the cheaper pack combination per item. Tap an item you already have to exclude it.|按整包估算結帳總額。最抵組合按每種食材比較各店所需包裝的總價。點選家中已有的食材即可扣除。
+Kaifan compares one representative pack per ingredient at each store. Prices come from|開飯為每間超市的每種食材選一款包裝作比較。價格來自
+and|及
+for Lidl. Missing packs use labelled estimates. Garlic clove counts are approximate.|的 Lidl 資料。缺少資料的包裝會標示為估算。蒜瓣數量為約數。
+Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.|價格為資料快照。各店價格、優惠、庫存及貨架位置或有不同，請以店內標籤為準。預設家中已有油、鹽及胡椒。
+The smallest shelf label often shows the price per kilo. Use it to compare value, then check whether you can finish the larger pack.|留意價錢牌上的每公斤價格，比較後再考慮能否用完整個大包裝。
+Buy one, get one free. Check whether a loyalty card is required and whether you can freeze the extra pack.|買一送一。留意是否需要會員卡，以及多買的一包能否冷凍。
+Ten minste houdbaar tot is best before. Te gebruiken tot is use by, a safety deadline. Cook or freeze before it expires.|THT 是最佳食用日期。TGT 是安全食用期限，請於到期前煮熟或冷凍。
+An Asian grocer. A useful backup for sambal, noodles and soy sauce when your local discount shop has a limited range.|亞洲雜貨店。超市買不到辣椒醬、麵或豉油時可到這裏找。
+Save|收藏
+Unsave|取消收藏
+Close|關閉
+More servings|增加份量
+Fewer servings|減少份量
+Remove meal|移除餐點
+Pronounce word|播放讀音
+Search recipes|搜尋食譜`.split('\n').map(l=>l.split('|')))}
+export function translate(){
+ if(!zh)return
+ document.title='開飯 · 每日食譜'
+ document.documentElement.lang='zh-Hant-HK'
+ function tr(x:string){
+ const t=x.trim()
+ if(labels[t])return x.replace(t,labels[t])
+ if(t.startsWith('Estimates based'))return '食材用量估價以 '+(t.includes('ALDI')?'ALDI':'Lidl')+' 為準。購物車顯示整包價格。圖片只供參考。'
+ return x.replace(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/g,m=>labels[m]).replace('Pick for ','選擇').replace('Add to ','加入').replace('replace','取代').replace('Added to cart','已加入購物車').replace('meals in your cart · Edit servings','道菜 · 更改份量').replace('in ingredients','食材費用').replace(' servings',' 份').replace('/ serving','/ 份').replace(' min',' 分鐘').replace('Approx.','約').replace(' for ',' · 人數 ').replace('Nutrition per serving','每份營養').replace('g protein','克蛋白質').replace('kcal','千卡').replace('Up to','不超過').replace(/Show (\d+) recipes/,'顯示 $1 道食譜').replace('learned','已學會').replace('Next ·','下一區 ·').replace('Produce','蔬果').replace('Dry goods','乾糧').replace('Pantry & tins','醬料及罐頭').replace('Dairy & eggs','奶類及蛋').replace('Chilled','冷藏').replace('Frozen','冷凍').replace('Need','需要').replace('Estimated pack','估算包裝').replace(' est.',' 估算').replace(' pcs',' 件').replace(' bunch',' 扎').replace(' cloves',' 瓣')
+ }
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode()){
+ const node=walker.currentNode as Text
+ if(node.parentElement?.matches('script,.lang'))continue
+ const next=tr(node.data)
+ if(next!==node.data)node.data=next
+ }
+ for(const el of document.querySelectorAll('[aria-label],input'))for(const k of ['aria-label','placeholder'])if(el.hasAttribute(k))el.setAttribute(k,tr(el.getAttribute(k)!))
+}
