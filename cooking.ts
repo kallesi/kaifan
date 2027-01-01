@@ -7,6 +7,7 @@ type Meal=typeof meals[number]
 type Alarm={duration:number,remaining:number,end:number|null,done:boolean}
 type Session={id:number,n:number,index:number,checked:number[],alarms:Record<number,Alarm>}
 type Source={
+ useStock:(id:number,n:number)=>{message:string,apply:()=>void}|undefined
  instructions:(m:Meal,n:number,chinese:boolean)=>string[]
  ingredients:(m:Meal,n:number)=>string
  prep:(m:Meal,n:number)=>string
@@ -190,18 +191,21 @@ export function cooking(source:Source){
   session??={id,n,index:0,checked:[],alarms:{}}
   save();open();return true
  }
+ let deduction:ReturnType<Source["useStock"]>
  function finish(completed:boolean){
   if(!session)return
   if((!completed||alarms().length)&&!confirm(t('End cooking and clear all timers and progress?','結束烹調並清除計時及進度？')))return
+  deduction=completed?source.useStock(session.id,session.n):undefined
   session=undefined;save()
   if(!completed){dialog.close();return}
-  dialog.innerHTML=`<section class="served">${icon(Check,42)}<h2>${t('Enjoy your meal!','開飯啦！')}</h2>${button('min',t('Done','完成'),'','primary')}</section>`
+  dialog.innerHTML=`<section class="served">${icon(Check,42)}<h2>${t('Enjoy your meal!','開飯啦！')}</h2>${deduction?'<p>'+deduction.message+'</p>'+button('deduct',t('Update fridge','更新雪櫃')):''}${button('min',t('Done','完成'),'','primary')}</section>`
   update()
  }
  dialog.addEventListener('click',event=>{
   const target=(event.target as Element).closest<HTMLElement>('[data-cook]')
   if(!target)return
   const [action,value]=target.dataset.cook!.split(':')
+  if(action==='deduct'){deduction?.apply();deduction=undefined;dialog.close();return}
   if(action==='min'){dialog.close();return}
   if(!session)return
   const i=session.index,j=Number(value),alarm=session.alarms[j]

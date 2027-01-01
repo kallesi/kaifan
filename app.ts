@@ -1,10 +1,11 @@
+import {picture} from './art'
 import {cooking} from './cooking'
 import {cuisines,lazy,freeze,extraSteps,notes,pantry,workflow} from './extras'
 import {animate,pop,navigate,centerChip,installSheet} from './motion'
 import {refreshPrices,stores,storeIds,supermarkets,getPack,supermarketPack,type Prices} from "./prices"
 import {zh,dishes,foods,steps,translate} from './zh'
 import {meals} from './meals'
-import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
+import {Refrigerator,RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
 type Meal=typeof meals[number]
 type Entry={id:number,n:number,day?:string}
 type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],owned:string[],store:number}
@@ -119,7 +120,7 @@ function instructions(m:Meal,n:number,chinese=zh){
  return s
 }
 function ingredients(m:Meal,n:number){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small></span></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
  ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${pantry(m,n)}
 `
@@ -189,15 +190,86 @@ function quickList(){
  ${group('Snacks',list.filter(m=>m.flags.includes('S')))}
  </section>`)
 }
-function basket(){
+const stock:Record<string,{have:number,target:number}>=JSON.parse(localStorage.kaifanStock||'{}')
+const saveStock=()=>localStorage.kaifanStock=JSON.stringify(stock)
+let fridge=false,stockFilter=0,stockQuery=''
+const titleOf=(k:string)=>zh?foods[prices[k][0]]:prices[k][0]
+function demand(){
  const totals:Record<string,number>={}
  for(const e of state.cart)for(const [k,v] of Object.entries(meals[e.id].ingredients))totals[k]=(totals[k]||0)+Number(v)*e.n/2
- return Object.entries(totals).map(([k,v])=>{
+ return totals
+}
+function balance(k:string,planned:number){
+ const {have=0,target=0}=stock[k]||{}
+ const goal=Math.max(target,planned)
+ return {have,target,goal,v:fmt(Math.max(0,goal-have))}
+}
+function stockTabs(){
+ const missing=basket().filter(r=>r.v).length
+ return '<div class="stockTabs">'+btn('view:0',icon(ShoppingBasket,18)+(zh?'要買':'To buy')+' · '+missing,!fridge?'selected':'')+btn('view:1',icon(Refrigerator,18)+(zh?'我的雪櫃':'My fridge'),fridge?'selected':'')+'</div>'
+}
+function stockPage(){
+ const totals=demand()
+ main.innerHTML+=`<div class="search"><label>${icon(Search)}<input id="findFood" type="search" placeholder="${zh?'搜尋食材或荷蘭文名稱':'Search groceries or Dutch names'}" aria-label="${zh?'搜尋食材':'Find groceries'}"></label></div>
+ <div class="chips stockFilters">${(zh?['全部','要補貨','家中有','餐單所需']:['All','Stock up','In stock','For meals']).map((s,i)=>btn('filterStock:'+i,s,i===stockFilter?'selected':'')).join('')}</div>
+ <div id="stockGrid"></div>`
+ const input=$('#findFood') as HTMLInputElement
+ function draw(){
+  const groups=zones.map(()=>[] as string[])
+  for(const [k,[en,nl,zone]] of Object.entries(prices)){
+   const need=totals[k]||0,{v,have,goal}=balance(k,need)
+   if(![true,v>0,have>0,need>0][stockFilter]||![en,nl,foods[en]].join(' ').toLowerCase().includes(stockQuery.trim().toLowerCase()))continue
+   groups[zone].push(btn('stock:'+k,picture(k)+'<span>'+titleOf(k)+'<small>'+nl+'</small></span><strong>'+(have||goal?qty(k,have):'+ '+(zh?'數量':'Set amount'))+'</strong>'+(goal?'<meter min="0" max="'+goal+'" value="'+Math.min(goal,have)+'"></meter><small>'+(v?(zh?'欠 ':'Short ')+qty(k,v):(zh?'足夠':'Enough'))+'</small>':''),'foodTile '+(v?'short':'')))
+  }
+  $('#stockGrid').innerHTML=groups.map((g,i)=>g.length?'<h3>'+zones[i]+'</h3><div class="foodGrid">'+g.join('')+'</div>':'').join('')||'<p>'+(stockQuery?(zh?'找不到食材':'No matching groceries'):stockFilter===1?(zh?'沒有需要補貨的食材':'Nothing to top up'):(zh?'在「全部」選擇食材或加入餐單。':'Choose groceries in All or add meals to your cart.') )+'</p>'
+  translate()
+ }
+ input.value=stockQuery
+ input.oninput=()=>{stockQuery=input.value;draw()}
+ draw()
+}
+function editStock(k:string){
+ const need=demand()[k]||0,{have,target}=balance(k,need)
+ const pack=basket().find(r=>r.k===k&&r.v)?.q??supermarketPack(prices[k],state.store||2)[0]
+ const field=(id:string,label:string,value:number)=>`<label class="quantity">${label}<span><input id="${id}" type="number" step="any" min="0" max="999999" required inputmode="decimal" value="${value}">${(zh?({pcs:'件',cloves:'瓣',bunch:'扎'} as Record<string,string>)[prices[k][3]]:null)||prices[k][3]}</span></label>`
+ show(`<section class="stockEdit">${picture(k)}<h2>${titleOf(k)}</h2><small>${prices[k][1]}</small>
+ ${field('have',zh?'現有數量':'At home',have)}
+ <div class="adjust">${btn('amount:0','0')}${need?btn('amount:'+need,zh?'剛好足夠':'Match meals'):''}${btn('plusPack:'+pack,'+ '+qty(k,pack))}</div>
+ ${field('target',zh?'最低存量':'Stock target',target)}
+ <p>${zh?'按餐單和最低存量中較高的數量補貨。設為 0 即只按餐單購買。':'Buy up to the higher of your meal needs and stock target. Set 0 to shop for meals only.'}</p>
+ <div class="stockResult"></div>${btn('saveStock:'+k,zh?'儲存':'Save amounts','primary')}</section>`)
+ const h=$('#have') as HTMLInputElement,t=$('#target') as HTMLInputElement
+ const preview=()=>$('.stockResult').textContent=(zh?'餐單需要 ':'Meals ')+qty(k,need)+(zh?' · 要買 ':' · To buy ')+qty(k,Math.max(0,need-Number(h.value),Number(t.value)-Number(h.value)))
+ for(const input of [h,t]){input.oninput=preview;input.onfocus=()=>input.select()}
+ preview()
+}
+function setStock(k:string,have:number,target:number){
+ stock[k]={have,target}
+ state.done=state.done.filter(x=>!x.startsWith(k)||!/^\d/.test(x.slice(k.length)))
+ saveStock()
+}
+function useStock(id:number,n:number){
+ const used=Object.entries(meals[id].ingredients).filter(([k])=>stock[k]?.have)
+ if(!used.length)return
+ const entry=state.cart.find(e=>e.id===id&&e.n===n)
+ const message=(zh?'扣除今餐用過的食材':'Subtract ingredients used from your fridge')+
+  (entry?(zh?'，並從購物車移除一份相同餐單。':' and remove one matching meal from your cart.'):(zh?'。':'.'))
+ return {message,apply(){
+  for(const [k,v] of used)setStock(k,Math.max(0,fmt(stock[k].have-Number(v)*n/2)),stock[k].target)
+  if(entry)state.cart=state.cart.filter(e=>e!==entry)
+  render();translate();toast(zh?'已更新雪櫃':'Fridge updated')
+ }}
+}
+function basket(){
+ const totals=demand()
+ for(const k of Object.keys(stock))if(stock[k].target>stock[k].have&&prices[k])totals[k]??=0
+ return Object.entries(totals).map(([k,planned])=>{
+ const {v,have}=balance(k,planned)
  const offers=storeIds.flatMap(s=>{
   const pack=getPack(prices[k],s)
   if(!pack)return []
   const [q,p,name,id,size]=pack,count=Math.ceil(v/q)
-  return [{s,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}]
+  return [{s,q,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}]
  })
  const best=offers.reduce((a,b)=>a.price<b.price||a.price===b.price&&!a.estimate?a:b)
  const o=offers.find(item=>item.s===state.store)??best
@@ -205,7 +277,7 @@ function basket(){
  if(k==='salmon')zone=[3,5].includes(o.s)?5:4
  if(k==='shrimp')zone=[3].includes(o.s)?5:4
  if(k==='edamame'&&o.s>=3&&o.s<=5)zone=2
- return {k,v,offers,best,...o,zone,owned:state.owned.includes(k),checked:state.done.includes(k+o.s+'-'+o.count)}
+ return {k,v,have,offers,best,...o,zone,owned:v===0,checked:state.done.includes(k+o.s+'-'+o.count)}
  }).sort((a,b)=>a.zone-b.zone)
 }
 function cart(){
@@ -217,21 +289,23 @@ function cart(){
  const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
  const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
- main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):rows.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
+ main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:fridge?(zh?'我的雪櫃':'My fridge'):'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):!fridge&&state.cart.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
+ if(!shopping)main.innerHTML+=stockTabs()
+ if(fridge)return stockPage()
  if(!rows.length){main.innerHTML+=`<section><h2>Your cart is empty</h2><p>Add a recipe or plan your week to build a shopping list.</p>${btn('reset','Find recipes','primary')}</section>`;return}
- if(!shopping)main.innerHTML+=`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>
+ if(!shopping)main.innerHTML+=(state.cart.length?`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>`:'')+`
  <div class="stores">${[0,...storeIds].map(i=>btn('store:'+i,brand(i)+(i===6?tokoLabel:stores[i])+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
  <div class="storeNote">${coverage} ${state.store===6?tokoInfo:''}</div>
- <p>Estimated checkout totals for whole packs. Best mix picks the cheaper pack combination per item. Tap an item you already have to exclude it. ${btn('sources','Price details','link')}</p>
- ${rows.some(r=>r.owned)?'<h3>Already at home</h3>'+rows.filter(r=>r.owned).map(r=>btn('own:'+r.k,prices[r.k][0]+icon(X,14))).join(''):''}`
- else main.innerHTML+=`<div class="panel next">${icon(MapPin)} ${next?'Next · '+zones[next.zone]:'All picked up!'} <small>${active.filter(r=>r.checked).length} / ${active.length}</small></div>`
+ <p>${zh?'已扣除家中存量，按整包估價。點選食材更新數量。':'Whole packs after subtracting home stock. Tap a grocery to edit your supply.'} ${btn('sources','Price details','link')}</p>
+ ${rows.some(r=>r.owned)?'<h3>Already at home</h3>'+rows.filter(r=>r.owned).map(r=>btn('stock:'+r.k,picture(r.k)+titleOf(r.k)+' · '+qty(r.k,r.have),'covered')).join(''):''}`
+ else main.innerHTML+=`<div class="panel next">${icon(MapPin)} ${next?'Next · '+zones[next.zone]:'All picked up!'} <small>${active.filter(r=>r.checked).length} / ${active.length}</small></div>${active.some(r=>r.checked)?btn('unpack',icon(Refrigerator)+(zh?'將已選整包加入雪櫃':'Add checked packs to fridge'),'primary unpack'):''}`
  for(const s of (state.store===6?[6,...supermarkets]:storeIds)){
  const items=list.filter(r=>r.s===s)
  if(!items.length||shopping&&shopping!==s)continue
  main.innerHTML+=`<section class="panel"><div class="row storeHeading"><h2>${stores[s]} · ${money(sum(items.map(r=>r.price)))}</h2>${shopping?'':btn('shop:'+s,'Start shop'+icon(ArrowRight,16),'primary')}</div>
  ${items.map((r,i)=>{
  const alt=r.offers.filter(o=>o.s!==s).sort((a,b)=>a.price-b.price)[0]
- return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'own:'+r.k),`${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.estimate?' · Estimated pack':''}</small>${shopping?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
+ return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'stock:'+r.k),`${picture(r.k)}${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.have?' · '+qty(r.k,r.have)+(zh?' 在家':' at home'):''}${r.estimate?' · Estimated pack':''}</small>${shopping?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
  }).join('')}</section>`
  }
 }
@@ -301,13 +375,32 @@ document.addEventListener('click',ev=>{
  }
  case 'pick':day=v;reset();scrollTo(0,0);break
  case 'fill':fillWeek();break
- case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
+ case 'sendWeek':fridge=false;state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
  case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===3)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
  case 'weekDel':case 'cartDel':(a==='weekDel'?state.week:state.cart).splice(i,1);break
  case 'shop':shopping=i;scrollTo(0,0);break
  case 'store':state.store=i;break
- case 'own':state.owned=toggle(state.owned,v);break
+ case 'view':fridge=!!i;stockQuery='';stockFilter=0;scrollTo(0,0);break
+ case 'filterStock':stockFilter=i;scrollTo(0,0);break
+ case 'stock':return editStock(v)
+ case 'amount':case 'plusPack':{
+  const input=$('#have') as HTMLInputElement
+  input.value=String(a==='amount'?i:fmt(Number(input.value)+i))
+  input.dispatchEvent(new Event('input'));return
+ }
+ case 'saveStock':{
+  const h=$('#have') as HTMLInputElement,t=$('#target') as HTMLInputElement
+  if(!h.reportValidity()||!t.reportValidity())return
+  setStock(v,fmt(h.valueAsNumber),fmt(t.valueAsNumber))
+  break
+ }
+ case 'unpack':{
+  const bought=basket().filter(r=>r.s===shopping&&r.checked&&r.v)
+  for(const r of bought)setStock(r.k,fmt(r.have+r.count*r.q),stock[r.k]?.target||0)
+  shopping=0;scrollTo(0,0);toast(zh?'已加入雪櫃':'Added to fridge');break
+ }
+
  case 'check':state.done=toggle(state.done,v);break
  case 'clear':return show('<section><h2>Clear shopping cart?</h2><p>Your week and saved recipes will stay.</p>'+btn('empty','Clear cart','primary')+'</section>')
  case 'empty':state.cart=[];state.done=[];state.owned=[];break
@@ -325,13 +418,16 @@ document.addEventListener('click',ev=>{
  }
  const expanded=page===3&&$('details')?.hasAttribute('open')
  modal.close();render()
+ if(a==='saveStock'&&fridge)document.querySelector<HTMLElement>('[data-a="stock:'+v+'"]')?.scrollIntoView({block:'nearest'})
  if(expanded&&$('details'))$('details').setAttribute('open','')
  if(a==='check')pop(document.querySelector('[data-a="check:'+v+'"] b'))
 })
 document.addEventListener('click',translate)
 modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()}
 fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
- guide=cooking({icon,instructions,ingredients,prep:workflow})
+ for(const k of state.owned)if(prices[k]&&!stock[k])stock[k]={have:demand()[k]||0,target:0}
+ if(state.owned.length){saveStock();state.owned=[]}
+ guide=cooking({useStock,icon,instructions,ingredients,prep:workflow})
  for(const [k,p,s=2] of JSON.parse(localStorage.kaifanOffers||localStorage.lidl||'[]')){
  const a=s>=2&&s<=5&&prices[k]&&getPack(prices[k],s)
  if(a&&a[3]&&a[3]===p[3]&&a[4]===p[4]&&Number.isFinite(p[1]))a[1]=p[1]
