@@ -86,6 +86,7 @@ Object.assign(foods,{"Grana Padano cheese": "格拉娜帕達諾芝士", "Unsalte
 Object.assign(foods,{"Tortilla chips": "原味粟米片", "Cheddar cheese": "車打芝士", "Sour cream": "酸忌廉", "Avocado": "牛油果", "Tomato salsa": "番茄莎莎醬"})
 Object.assign(foods,{"Semi-skimmed milk": "半脫脂奶", "Cocoa powder": "無糖可可粉", "Baked brownies": "朱古力布朗尼", "Dark chocolate": "黑朱古力", "Banana": "香蕉", "Walnuts": "合桃", "Instant coffee": "即溶咖啡", "Spiced biscuits": "荷蘭香料餅", "Cherries": "車厘子", "Stroopwafels": "荷蘭焦糖窩夫餅"})
 Object.assign(foods,{"Penne": "長通粉", "Chestnut mushrooms": "啡蘑菇", "Tomato paste": "濃縮番茄膏", "Smoked paprika": "煙燻紅椒粉", "Dried thyme": "乾百里香", "Chicken stock cubes": "雞湯粒", "Light cream cheese": "低脂忌廉芝士", "Sweet chilli sauce": "甜辣醬", "Jerk seasoning": "牙買加香料粉"})
+foods['Xanthan gum']='黃原膠'
 export function steps(id:number,key:string,g:Record<string,string>,n:number){
  const s=[]
  if(g.rice)s.push('用現成白飯。若要煮飯，按所列生米份量洗米，按電飯煲刻度加水，另預留十五至三十分鐘。')

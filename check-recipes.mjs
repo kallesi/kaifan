@@ -7,6 +7,7 @@ const {foods,dishes}=await import('./zh.ts')
 
 assert.equal(meals.length,dishes.length)
 for(const m of meals){
+  if(m.flags.includes('K'))assert.equal(m.ingredients.xanthan,'0.4',m.name)
   const text=m.finish.toLowerCase()
   for(const [key,amount] of Object.entries(m.ingredients)){
     const row=prices[key]

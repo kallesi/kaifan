@@ -56,7 +56,7 @@ function render(){
  if(chip){const active=$('.chips [data-a="chip:'+chip+'"]'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
 }
-const aliases=(k:string)=>k==='chips'?'nachos tex-mex mexican guacamole pico de gallo 墨西哥粟米片 牛油果醬':k==='grana'?'parmesan parmigiano 帕馬森 巴馬臣':''
+const aliases=(k:string)=>k==='xanthan'?'xantham gum xantaangom xanthaangom e415 黃原膠粉':k==='chips'?'nachos tex-mex mexican guacamole pico de gallo 墨西哥粟米片 牛油果醬':k==='grana'?'parmesan parmigiano 帕馬森 巴馬臣':''
 let fromFridge=false
 function fridgeMatch(m:Meal,servings:number){
  const rows=Object.entries(m.ingredients).map(([k,v])=>{
@@ -165,9 +165,16 @@ function rastaAmount(k:string,n:number){
  const units:Record<string,string>={onion:q(1)+(zh?' 個大洋葱':' large'),pepper:q(1)+(zh?' 個':' pepper'),jerk:q(2)+(zh?' 湯匙':' tbsp'),olive:q(4)+(zh?' 茶匙':' tsp'),thyme:q(.5)+(zh?' 茶匙':' tsp'),flakes:q(.5)+(zh?' 茶匙':' tsp'),paste:q(1.5)+(zh?' 湯匙':' tbsp'),sweetchili:q(1)+(zh?' 湯匙':' tbsp')}
  return units[k]?' ≈ '+units[k]:''
 }
+const gumNote=zh?'黃原膠的包裝和價格只作預算，未確認分店有售。':'Xanthan gum uses a budget estimate. Store availability and pack size are unverified.'
+function xanthanSpoon(n:number){
+ let top=n,bottom=16
+ while(top%2===0&&bottom>1){top/=2;bottom/=2}
+ return ' ≈ '+top+'/'+bottom+(zh?' 茶匙':' tsp')
+}
 function ingredients(m:Meal,n:number,showStock=false){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
  ${m.id===78||m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
+ ${m.ingredients.xanthan?'<p>'+gumNote+'</p>':''}
  ${pantry(m,n)}
 `
 }
@@ -301,7 +308,7 @@ function editStock(k:string){
  const unit=prices[k][3]
  const base=(zh?({pcs:'件',cloves:'瓣',bunch:'扎'} as Record<string,string>)[unit]:null)||unit
  const large=unit==='g'?'kg':unit==='ml'?'L':''
- const step=large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'?0.25:1
+ const step=k==='xanthan'?0.1:large?(pack<=50?1:pack<=200?10:pack<=500?25:50):unit==='bunch'?0.25:1
  const field=(id:string,label:string,value:number)=>`<div class="quantity">
  <div class="row"><label for="${id}">${label}</label>${large?`<div class="unitToggle"><button type="button" data-scale="1" aria-pressed="true">${base}</button><button type="button" data-scale="1000" aria-pressed="false">${large}</button></div>`:''}</div>
  <div class="amountBox"><button type="button" data-delta="${-step}" aria-label="${label} − ${step} ${base}">${icon(Minus)}</button>
@@ -420,7 +427,7 @@ function cookTrip(m:Meal,n:number,checked:number[],store=0,picked:string[]=[]){
  <div class="row tripChoice">${brand(s)}<strong>${stores[s]} · ${money(total)}</strong>
  <button data-cook="stores">${zh?'轉店':'Change'}${icon(ChevronDown,15)}</button></div>
  <div class="tripOptions" hidden>${options.map(o=>`<button data-cook="choose:${o.s}" class="${s===o.s?'selected':''}">${brand(o.s)}${stores[o.s]}<strong>${money(o.total)}</strong></button>`).join('')}</div>
- <small>${options.length>1&&s===options[0].s?(zh?'最低整單估價。':'Lowest estimated total. '):''}${zh?'整包估價，分店存貨或有不同。':'Whole packs. Stock varies by branch.'}${s===2?(zh?'採用 Lidl 價格。':' Uses Lidl prices.') :''}</small>
+ <small>${rows.some(r=>r.k==='xanthan')?gumNote+' ':''}${options.length>1&&s===options[0].s?(zh?'最低整單估價。':'Lowest estimated total. '):''}${zh?'整包估價，分店存貨或有不同。':'Whole packs. Stock varies by branch.'}${s===2?(zh?'採用 Lidl 價格。':' Uses Lidl prices.') :''}</small>
  ${rows.map((r,i)=>`${rows[i-1]?.zone===r.zone?'':'<h3>'+zones[r.zone]+'</h3>'}
  <button data-cook="pick:${r.k}" aria-pressed="${picked.includes(r.k)}" class="item ${picked.includes(r.k)?'checked':''}"><b>${picked.includes(r.k)?icon(Check,17):''}</b>${picture(r.k)}<div>${titleOf(r.k)} · ${qty(r.k,r.v)}<small>${r.count} × ${r.name.replaceAll('_',' ')} · ${r.size}${r.estimate?(zh?' · 估算包裝':' · Estimated pack'):''}</small></div><strong>${money(r.price)}</strong></button>`).join('')}`
  function unpack(){
@@ -435,7 +442,7 @@ function cart(){
  const total=(s:number)=>money(sum(list.map(r=>(r.offers.find(x=>x.s===s)??r.best).price)))
  const tokoItems=list.filter(r=>r.offers.some(x=>x.s===6))
  const tokoTotal=money(sum(tokoItems.map(r=>r.offers.find(x=>x.s===6)!.price)))
- const coverage=(list.some(r=>r.k==='jerk')?(zh?'牙買加香料粉按 Albert Heijn 估價，其他超市總額亦包括此項。':'Jerk seasoning uses an Albert Heijn estimate in every basket. '):'')+(zh?'Lidl/ALDI 採用 Lidl 價格，ALDI 實價可能不同。':'Lidl/ALDI uses Lidl prices. ALDI shelf prices may differ.')
+ const coverage=(list.some(r=>r.k==='xanthan')?gumNote+' ':'')+(list.some(r=>r.k==='jerk')?(zh?'牙買加香料粉按 Albert Heijn 估價，其他超市總額亦包括此項。':'Jerk seasoning uses an Albert Heijn estimate in every basket. '):'')+(zh?'Lidl/ALDI 採用 Lidl 價格，ALDI 實價可能不同。':'Lidl/ALDI uses Lidl prices. ALDI shelf prices may differ.')
  const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
  const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
@@ -455,7 +462,7 @@ function cart(){
  main.innerHTML+=`<section class="panel"><div class="row storeHeading"><h2>${stores[s]} · ${money(sum(items.map(r=>r.price)))}</h2>${shopping?'':btn('shop:'+s,'Start shop'+icon(ArrowRight,16),'primary')}</div>
  ${items.map((r,i)=>{
  const alt=r.offers.filter(o=>o.s!==s).sort((a,b)=>a.price-b.price)[0]
- return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'stock:'+r.k),`${picture(r.k)}${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.have?' · '+qty(r.k,r.have)+(zh?' 在家':' at home'):''}${r.estimate?' · Estimated pack':''}</small>${shopping||!alt?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
+ return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'stock:'+r.k),`${picture(r.k)}${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.have?' · '+qty(r.k,r.have)+(zh?' 在家':' at home'):''}${r.estimate?' · Estimated pack':''}</small>${shopping||!alt||r.k==='xanthan'?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
  }).join('')}</section>`
  }
 }

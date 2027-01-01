@@ -58,7 +58,9 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
  if(m.flags.includes('K')){
   const [mix,serve]=finish.split('~')
   const tubs=Math.ceil(n/2)
-  const steps=[mix,
+  // Keep the freeze and resume steps at their existing indices for saved batches.
+  const gum=Number((Number(g.xanthan)*n/2).toFixed(2))
+  const steps=[mix+t(` With the food processor running, slowly sprinkle ${gum} g xanthan gum into the moving base. Blend for 20 seconds until smooth and lump-free.`,`開動食物處理器，邊攪拌邊慢慢撒入 ${gum} 克黃原膠。攪打二十秒至順滑無結塊。`),
    t(`${tubs===1?'Pour the smooth base into one Creami tub':'Divide the smooth base between '+tubs+' Creami tubs'}. Stay below MAX FILL. Leave space for the chunks. Fit lids and freeze upright on a level shelf for at least 24 hours.`,`將幼滑基底分入 ${tubs} 個適用的 Creami 杯，低於 MAX FILL 線，預留配料空間。蓋好放平直立冷凍至少 24 小時。`),
    t('Check the frozen surface is flat. If tilted or uneven, thaw in the fridge, stir and refreeze level for 24 hours before spinning.','確認冰面平坦。若傾斜或凹凸不平，放雪櫃冷藏解凍，攪勻再放平冷凍 24 小時才打。'),
    t('Remove the storage lid and assemble the tub, outer bowl and paddle per your manual. On Deluxe, choose FULL. Run LITE ICE CREAM. If powdery, RE-SPIN once before adding chunks.','取下儲存蓋，按說明書裝好杯、外碗及攪拌刀。選 LITE ICE CREAM（Deluxe 選 FULL）。如呈粉狀，加配料前先 RE-SPIN 一次。')]

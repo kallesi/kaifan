@@ -3723,5 +3723,32 @@
    "Jerk kruiden"
   ],
   null
+ ],
+ "xanthan": [
+  "Xanthan gum",
+  "Xanthaangom (E415)",
+  2,
+  "g",
+  [
+   100,
+   5.99,
+   "Xanthaangom (E415)"
+  ],
+  [
+   100,
+   5.99,
+   "Xanthaangom (E415)"
+  ],
+  [
+   100,
+   5.99,
+   "Xanthaangom (E415)"
+  ],
+  [
+   100,
+   5.99,
+   "Xanthaangom (E415)"
+  ],
+  null
  ]
 }
