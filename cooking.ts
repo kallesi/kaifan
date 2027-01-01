@@ -7,6 +7,8 @@ type Meal=typeof meals[number]
 type Alarm={duration:number,remaining:number,end:number|null,done:boolean}
 type Session={id:number,n:number,index:number,checked:number[],ingredientKeys?:string[],lastStore?:number,trip?:{store:number,picked:string[]},alarms:Record<number,Alarm>}
 type Source={
+ refresh:()=>void
+ frozenAt:(id:number)=>string
  cookTrip:(m:Meal,n:number,checked:number[],store?:number,picked?:string[])=>{launch:string,html:string,s:number,count:number,unpack:()=>number[],bought:number}
  useStock:(id:number,n:number)=>{message:string,apply:()=>void}|undefined
  instructions:(m:Meal,n:number,chinese:boolean)=>string[]
@@ -27,6 +29,7 @@ function durations(text:string){
 function makeSteps(m:Meal,n:number,source:Source){
  const english=source.instructions(m,n,false)
  const chinese=source.instructions(m,n,true)
+ if(m.flags.includes('K'))return english.map((en,i)=>({text:zh?chinese[i]:en,times:[] as number[],range:false}))
  return english.flatMap((en,i)=>{
   const cn=chinese[i]
   const a=en.split(/(?<=\.)\s+/),b=cn.split(/(?<=。)/)
@@ -150,8 +153,9 @@ export function cooking(source:Source){
   const all=alarms().sort((x,y)=>Number(y.a.done)-Number(x.a.done))
   const preset=step?.times[0]||300
   const active=session.alarms[i]
+  const creami=m.flags.includes('K')
   dialog.innerHTML=`<div class="cookLayout">
-   <div class="cookTop"><div class="row"><img alt="" src="${id}.webp"><div><strong>${name(m)}</strong><small>${n} ${t('servings','份')} · ${m.time} ${t('min','分鐘')}</small></div>
+   <div class="cookTop"><div class="row"><img alt="" src="${id}.webp"><div><strong>${name(m)}</strong><small>${n} ${t('servings','份')} · ${m.time} ${t('min','分鐘')}${creami?t(' + 24 h',' + 24 小時'):''}</small></div>
     ${button('min',icon(ChevronDown),t('Minimize','縮小'))}</div>
     <div class="track"><div style="width:${100*(i+1)/(steps.length+1)}%"></div></div></div>
    <div class="cookContent">
@@ -162,7 +166,7 @@ export function cooking(source:Source){
     <div class="cookCopy">
     <div class="stepTag">${i?stepLabel(i)+' / '+steps.length:t('Before you start','開始前')}</div>
     ${i?`<h2 tabindex="-1">${step.text}</h2>
-      ${active?'':`<div class="timerSetup">
+      ${creami?(i===2?button('freeze',t('Save batch · Freeze 24 h','儲存此批 · 冷凍 24 小時'),'','fridgeIdeas'):i===3?source.frozenAt(id):''):active?'':`<div class="timerSetup">
       ${step.times.length>1?'<div class="preset">'+step.times.map(s=>button('preset:'+s,time(s))).join('')+'</div>':''}
       <div class="row">${button('less',icon(Minus),t('Subtract 30 seconds','減三十秒'))}<b id="duration" data-duration="${preset}">${time(preset)}</b>${button('more',icon(Plus),t('Add 30 seconds','加三十秒'))}
       ${button('start',icon(Play,16)+t('Start timer','開始計時'),'','primary')}</div>
@@ -170,7 +174,7 @@ export function cooking(source:Source){
       <details ${expanded?'open':''}><summary>${icon(ListChecks)}${t('Ingredients & seasoning','食材及調味')}</summary>${ingredients}</details>`:
       `<h2 tabindex="-1">${t('Get everything ready','備好食材')}</h2>${source.prep(m,n)}${ingredients}`}
     </div>
-    <small class="cookHint">${t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>
+    <small class="cookHint">${creami?t('Save at the freezer step and reopen this recipe tomorrow.','在冷凍步驟儲存，明天再開啟此食譜。'):t('Keep Kaifan open for timer alerts. Check doneness before serving.','請保持開飯在前景以接收計時提示，上桌前檢查熟度。')}</small>
    </div>
    <div class="cookBottom">${i?button('back',icon(ArrowLeft,18),t('Back','返回'),'stepBack'):''}
    ${button('end',t('End cooking','結束烹調'),'','endCook')}
@@ -208,6 +212,9 @@ export function cooking(source:Source){
    if(!confirm(t('Replace your current cooking session and stop its timers?','取代目前烹調進度並停止計時？')))return false
    session=undefined
   }
+  if(!session&&localStorage['kaifan.freeze.'+id]){
+   session=JSON.parse(localStorage['kaifan.batch.'+id]||'null')||undefined
+  }
   session??={id,n,index:0,checked:[],alarms:{}}
   save();open();return true
  }
@@ -215,6 +222,11 @@ export function cooking(source:Source){
  function finish(completed:boolean){
   if(!session)return
   if((!completed||alarms().length)&&!confirm(t('End cooking and clear all timers and progress?','結束烹調並清除計時及進度？')))return
+  if(completed&&meals[session.id].flags.includes('K')){
+   localStorage.removeItem('kaifan.freeze.'+session.id)
+   localStorage.removeItem('kaifan.batch.'+session.id)
+   source.refresh()
+  }
   deduction=completed?source.useStock(session.id,session.n):undefined
   session=undefined;save()
   if(!completed){dialog.close();return}
@@ -258,8 +270,19 @@ export function cooking(source:Source){
     }
     delete session.trip;move=true;break
    }
+   case 'freeze':{
+    const id=session.id
+    if(localStorage['kaifan.freeze.'+id]&&!confirm(t('Restart the 24-hour freeze for this flavour?','此口味重新冷凍 24 小時？')))return
+    localStorage['kaifan.batch.'+id]=JSON.stringify({...session,index:3})
+    localStorage['kaifan.freeze.'+id]=String(Date.now()+86400000)
+    session=undefined;save();dialog.close();source.refresh();return
+   }
    case 'back':session.index--;move=true;break
-   case 'next':session.index++;move=true;break
+   case 'next':
+    if(i===3&&Number(localStorage['kaifan.freeze.'+session.id])>Date.now()){
+     alert(t('Wait for the full 24 hours before spinning.','請冷凍滿 24 小時才攪拌。'));return
+    }
+    session.index++;move=true;break
    case 'goto':delete session.trip;session.index=j;move=true;break
    case 'preset':case 'more':case 'less':{
     const next=action==='preset'?j:Math.max(5,Math.min(7200,seconds+(action==='more'?30:-30)))

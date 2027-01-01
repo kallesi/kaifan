@@ -288,3 +288,5 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .matchBox .groceryArt{background:white;border-radius:50%;width:30px;height:30px;margin-right:-5px;padding:2px;border:1px solid #d5e8d9}
 .matchBox small{display:block;color:#365b42;margin-top:3px}
 .matchBox.lowCoverage{background:#f6f3ed;color:#635c50}.matchBox.lowCoverage small{color:#635c50}
+.recipeFilters [data-a="ideas"]{order:-2}
+.recipeFilters [data-a="chip:2"]{order:-1}

@@ -23,8 +23,8 @@ const tabs=['Discover','My week','Saved','Cart'],icons=[Compass,CalendarDays,Hea
 const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
 
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
-const chips=['All recipes','Extremely lazy','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian','Snacks']
-const emoji=['','🛋️','⚡','💪','🌱','🍱','🥢','🔥','🥬','🍎']
+const chips=['All recipes','Extremely lazy','Ninja CREAMi','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian','Snacks']
+const emoji=['','🛋️','🍨','⚡','💪','🌱','🍱','🥢','🔥','🥬','🍎']
 const veggies='lettuce celery redonion napa sour aub bok white leek broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
 let selected:number[]=[],frozen=false
 let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
@@ -50,7 +50,7 @@ function render(){
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
  ${btn('veg',icon(Carrot)+(veg?prices[veg][0]:'Vegetables')+icon(ChevronDown,16),veg?'on':'')}
  ${btn('filter',icon(SlidersHorizontal)+'Filters'+(sort||limit||selected.length||frozen?' •':''),sort||limit||selected.length||frozen?'on':'')}</div>
- <div class="chips">${btn('ideas',icon(Refrigerator,17)+(zh?'雪櫃煮意':'Cook from fridge'),fromFridge?'selected':'')}${btn('cuisine',(zh?'菜系':'Cuisine')+(selected.length?' · '+selected.length:'')+icon(ChevronDown,14),selected.length?'selected':'')}${btn('frozen','<span>❄️</span>Freezer friendly',frozen?'selected':'')}${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i&&(i>0||(!fromFridge&&!frozen&&!selected.length))?'selected':'')).join('')}</div>${fromFridge?`<div class="matchIntro"><span>${zh?'按現有食材佔餐費的比例排序。估價只計所需份量。':'Ranked by cost covered at home. Estimates cover only the quantities used.'}</span>${btn('manageFridge',zh?'管理雪櫃':'Edit fridge','link')}</div>`:''}<div id="grid"></div>`
+ <div class="chips recipeFilters">${btn('ideas',icon(Refrigerator,17)+(zh?'雪櫃煮意':'Cook from fridge'),fromFridge?'selected':'')}${btn('cuisine',(zh?'菜系':'Cuisine')+(selected.length?' · '+selected.length:'')+icon(ChevronDown,14),selected.length?'selected':'')}${btn('frozen','<span>❄️</span>Freezer friendly',frozen?'selected':'')}${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i&&(i>0||(!fromFridge&&!frozen&&!selected.length))?'selected':'')).join('')}</div>${fromFridge?`<div class="matchIntro"><span>${zh?'按現有食材佔餐費的比例排序。估價只計所需份量。':'Ranked by cost covered at home. Estimates cover only the quantities used.'}</span>${btn('manageFridge',zh?'管理雪櫃':'Edit fridge','link')}</div>`:''}<div id="grid"></div>`
  const input=$('input') as HTMLInputElement
  if(chip){const active=$('.chips [data-a="chip:'+chip+'"]'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
@@ -81,8 +81,8 @@ function matchSummary(m:Meal,servings:number,full=false){
 function results(){
  const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg])&&(!limit||cost(m)<=limit)&&
  (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
- [true,!!lazy[m.id],m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ [true,!!lazy[m.id],m.flags.includes('K'),m.time<=20&&!m.flags.includes('K'),m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S')][chip]&&
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.flags.includes('K')?'ninja creami ice cream dessert ben jerry frozen yogurt 雪糕 冰淇淋':'',m.name,m.name.replaceAll(' ',''),m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
  if(fromFridge&&page!==1){
   const ranked=list.map(m=>({m,...fridgeMatch(m,state.portions)})).filter(r=>r.used.length)
   return ranked.sort((a,b)=>b.share-a.share||a.remaining-b.remaining||a.m.time-b.m.time).map(r=>r.m)
@@ -92,13 +92,19 @@ function results(){
 }
 const heart=(m:Meal)=>btn('save:'+m.id,icon(Heart,21),'heart '+(state.saved.includes(m.id)?'liked':''),state.saved.includes(m.id)?'Unsave':'Save')
 const stats=(m:Meal)=>`<div class="stats">${icon(Dumbbell,17)}${m.protein}g protein <i></i>${icon(Flame,17)}${m.kcal} kcal</div>`
+function frozenAt(id:number){
+ if(!meals[id].flags.includes('K'))return ''
+ const due=Number(localStorage['kaifan.freeze.'+id])
+ if(!due)return ''
+ return '<div class="matchBox">'+(due<=Date.now()?(zh?'可以打雪糕了':'Ready to spin'):(zh?'可攪拌時間 ':'Spin after ')+new Date(due).toLocaleString(zh?'zh-HK':'en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}))+'</div>'
+}
 function grid(){
  const list=results()
  if(fromFridge&&!list.length){
   $('#grid').innerHTML='<section><h2>'+(zh?'未有配對食譜':'No fridge matches yet')+'</h2><p>'+(zh?'加入家中食材或重設篩選。':'Add what you have at home or clear your filters.')+'</p>'+btn('manageFridge',zh?'管理雪櫃':'Edit fridge','primary')+btn('reset','Browse all recipes','link')+'</section>'
   return
  }
- $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}${matchSummary(m,state.portions)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
+ $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''}</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}${frozenAt(m.id)}${matchSummary(m,state.portions)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
 document.addEventListener('keydown',e=>{if(e.key==='Tab')modal.classList.add('tabbing')},true)
 document.addEventListener('pointerdown',()=>modal.classList.remove('tabbing'),true)
@@ -152,18 +158,20 @@ function instructions(m:Meal,n:number,chinese=zh){
 }
 function ingredients(m:Meal,n:number,showStock=false){
  return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
- ${m.id===65||m.id===71?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
+ ${m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${pantry(m,n)}
 `
 }
 let guide:ReturnType<typeof cooking>
 function detail(){
  const m=meals[current]
- show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
- <div class="row"><strong>Servings</strong>${stepper('n',n)}</div>
- ${btn('cook',icon(ChefHat)+(guide.matching(current,n)?(zh?'繼續烹調':'Resume cooking'):(zh?'跟着煮':'Start cooking')),'primary startCook')}
+ const batch=JSON.parse(localStorage['kaifan.batch.'+current]||'null')
+ if(batch)n=batch.n
+ show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''} · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
+ <div class="row"><strong>Servings</strong>${batch?n+btn('forgetBatch',zh?'清除記錄':'Clear batch','link'):stepper('n',n)}</div>
+ ${btn('cook',icon(ChefHat)+(localStorage['kaifan.freeze.'+current]?(zh?'繼續製作雪糕':'Resume frozen batch'):guide.matching(current,n)?(zh?'繼續烹調':'Resume cooking'):(zh?'跟着煮':'Start cooking')),'primary startCook')}
  <div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
- ${matchSummary(m,n,true)}${workflow(m,n)}${notes(m.id)}
+ ${matchSummary(m,n,true)}${workflow(m,n)}${notes(m.id)}${frozenAt(m.id)}
  ${ingredients(m,n)}
  <h3>How to cook</h3>${instructions(m,n).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
  ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
@@ -215,7 +223,7 @@ function fillWeek(){
 }
 function quickList(){
  const list=meals.filter(m=>lazy[m.id]).sort((a,b)=>a.time-b.time)
- const group=(title:string,items:Meal[])=>'<h3>'+title+'</h3>'+items.map(m=>btn('open:'+m.id,`<img alt="" src="${m.id}.webp"><span>${zh?dishes[m.id][0]:m.name}<small>${m.time} min · ${m.protein}g protein · ${money(cost(m))}</small></span>${icon(ChevronRight,17)}`,'quickRow')).join('')
+ const group=(title:string,items:Meal[])=>'<h3>'+title+'</h3>'+items.map(m=>btn('open:'+m.id,`<img alt="" src="${m.id}.webp"><span>${zh?dishes[m.id][0]:m.name}<small>${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''} · ${m.protein}g protein · ${money(cost(m))}</small></span>${icon(ChevronRight,17)}`,'quickRow')).join('')
  show(`<section><h2>Super lazy</h2><p>${zh?'動手約五分鐘。下列時間包括烹煮，飯類需備好熟飯。':'About five minutes hands-on. Times include cooking and assume rice is ready.'}</p>
  ${group(zh?'肉類主餐':'Meat meals',list.filter(meat))}
  ${group('Snacks',list.filter(m=>m.flags.includes('S')))}
@@ -438,8 +446,14 @@ document.addEventListener('click',ev=>{
  return
  case 'quick':return quickList()
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
+ case 'forgetBatch':
+  if(confirm(zh?'清除此口味的冷凍記錄？':'Clear the saved freeze time and batch for this flavour?')){
+   localStorage.removeItem('kaifan.freeze.'+current);localStorage.removeItem('kaifan.batch.'+current)
+   render();detail()
+  }
+  return
  case 'cook':if(guide.begin(current,n))modal.close();return
- case 'open':current=i;n=w?+w:meals[i].ingredients.chips?state.portions:day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
+ case 'open':current=i;n=w?+w:meals[i].ingredients.chips||meals[i].flags.includes('K')?state.portions:day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
  case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return planPicker()
  case 'assign':{
@@ -505,7 +519,7 @@ modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect(
 fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
  for(const k of state.owned)if(prices[k]&&!stock[k])stock[k]={have:demand()[k]||0,target:0}
  if(state.owned.length){saveStock();state.owned=[]}
- guide=cooking({cookTrip,useStock,icon,instructions,ingredients:(m,n)=>ingredients(m,n,true),prep:workflow})
+ guide=cooking({frozenAt,refresh:()=>{render();translate()},cookTrip,useStock,icon,instructions,ingredients:(m,n)=>ingredients(m,n,true),prep:workflow})
  for(const [k,p,s=2] of JSON.parse(localStorage.kaifanOffers||localStorage.lidl||'[]')){
  const a=s>=2&&s<=5&&prices[k]&&getPack(prices[k],s)
  if(a&&a[3]&&a[3]===p[3]&&a[4]===p[4]&&Number.isFinite(p[1]))a[1]=p[1]

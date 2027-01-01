@@ -7,7 +7,7 @@ const categories:[string,string,number[]][]=[
  ['Dongbei','東北菜',[52,53,54,55]],
  ['Chinese','中式',[3,8,11,12,19,21,28,36,37,41,43,45,6,13,15,52,53,54,55,56,57,58,59]],
  ['Finnish','芬蘭菜',[18,60,61,62,63]],
- ['Dutch','荷蘭菜',[39,44]],
+ ['Dutch','荷蘭菜',[39,44,75,77]],
  ['Italian','意式',[14,20,25,34,40,38,64]],
  ['Indian','印度菜',[9,22,46]],
  ['Indonesian','印尼風味',[17,32,47]],
@@ -29,7 +29,9 @@ export const lazy:Record<number,string[]>={
  34:['Use ready-minced garlic. Drain the pasta and warm the sauce in the same pot before returning the pasta.','用現成蒜蓉。意粉瀝乾後用同一鍋煮汁，再放回意粉。']
 }
 for(const id of [64,65,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
+export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
+ [creamiIds,'Freeze level for at least 24 hours.','放平冷凍至少 24 小時。'],
  [[48,49,50,51],'Freeze the cooked broth, vegetables and protein only. Keep the udon and spring onion separate.','只冷凍煮好的湯底、蔬菜和肉或豆腐。烏冬和葱分開存放。'],
  [[3,21,24,25,32,34,37,52,53],'Freeze the cooked sauce or soup with the protein. Cook noodles or pasta fresh when serving.','冷凍煮好的肉和醬汁或湯底，食用時才煮麵。'],
  [[0,8,12,19,36,45,56,57,58],'Freeze the cooked meat and sauce together. Prepare rice and any crisp greens fresh.','熟肉連汁冷凍，食用時另煮飯和新鮮蔬菜。'],
@@ -40,6 +42,7 @@ const freezes:[number[],string,string][]=[
 export const freeze=(id:number)=>freezes.find(([ids])=>ids.includes(id))?.[zh?2:1]
 const t=(en:string,cn:string)=>zh?cn:en
 export function notes(id:number){
+ if(creamiIds.includes(id))return '<h3>Ninja CREAMi</h3><p>'+t('10 minutes active + 24 hours freezing. Two servings make one small batch for a 473 ml standard or 709 ml Deluxe tub. Use the tub made for your model. Add chunks only after spinning.','動手十分鐘，另加冷凍 24 小時。兩份為一小批，適用於 473 毫升標準杯或 709 毫升 Deluxe 杯。使用對應型號的杯，打好後才加配料。')+'</p>'
  const tip=freeze(id)
  return (lazy[id]?'<h3>'+t('Extremely lazy · ~5 min hands-on','極懶料理 · 動手約五分鐘')+'</h3><p>'+lazy[id][+zh]+'</p>':'')+
  (tip?'<h3>'+t('Freezer friendly','適合冷凍')+'</h3><p>'+tip+t(' Cool in shallow containers within one hour and freeze at −18°C. Thaw in the fridge. Reheat once to 75°C.',' 一小時內分裝淺盒放涼，放入 −18°C 冰格。冷藏解凍，翻熱一次至 75°C。')+'</p>':'')
@@ -47,6 +50,17 @@ export function notes(id:number){
 export function extraSteps(m:Meal,n:number,zh:boolean){
  const t=(en:string,cn:string)=>zh?cn:en
  const id=m.id,g=m.ingredients,finish=zh?dishes[id][1]:m.finish
+ if(m.flags.includes('K')){
+  const [mix,serve]=finish.split('~')
+  const tubs=Math.ceil(n/2)
+  const steps=[mix,
+   t(`${tubs===1?'Pour the smooth base into one Creami tub':'Divide the smooth base between '+tubs+' Creami tubs'}. Stay below MAX FILL. Leave space for the chunks. Fit lids and freeze upright on a level shelf for at least 24 hours.`,`將幼滑基底分入 ${tubs} 個適用的 Creami 杯，低於 MAX FILL 線，預留配料空間。蓋好放平直立冷凍至少 24 小時。`),
+   t('Check the frozen surface is flat. If tilted or uneven, thaw in the fridge, stir and refreeze level for 24 hours before spinning.','確認冰面平坦。若傾斜或凹凸不平，放雪櫃冷藏解凍，攪勻再放平冷凍 24 小時才打。'),
+   t('Remove the storage lid and assemble the tub, outer bowl and paddle per your manual. On Deluxe, choose FULL. Run LITE ICE CREAM. If powdery, RE-SPIN once before adding chunks.','取下儲存蓋，按說明書裝好杯、外碗及攪拌刀。選 LITE ICE CREAM（Deluxe 選 FULL）。如呈粉狀，加配料前先 RE-SPIN 一次。')]
+  if(serve.includes('MIX-IN'))steps.push(t('Make a 4 cm wide hole in the centre all the way to the bottom. Put the chocolate or nuts in this hole in the next step.','在中心挖一個約 4 厘米闊、深至杯底的洞。下一步將朱古力或果仁放入洞內。'))
+  steps.push(serve)
+  return steps
+ }
  const s:string[]=[]
  if(g.rice&&id!==60)s.push(t('Start with cooked rice or allow 15–30 minutes extra. Rinse the dry rice and follow the rice cooker markings.','使用熟飯或另預留十五至三十分鐘。生米洗淨後按電飯煲刻度加水。'))
  if(g.udon){
@@ -61,7 +75,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 }
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
- if(id===65||id===66||id===71)return ""
+ if(m.flags.includes('K')||id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
  const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
  const pepper=([15,23].includes(id)?6:2)*n

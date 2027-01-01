@@ -18,6 +18,13 @@ const loaf=(c:string)=>tilt(38,box(c,21,2,22,60,11)+[14,27,40].map(y=>path(milk,
 const cut=(c:string,fat:string)=>tilt(-23,path(fat,'M6 32Q8 10 34 12Q58 13 58 38Q55 57 38 51L14 47Q4 44 6 32')+oval(c,31,31,23,15)+path(fat,'M28 15Q22 28 46 43Q19 35 28 15'))
 const head=(c:string,vein:string)=>oval(c,32,32,24)+path(vein,'M10 21Q30 28 37 53L32 54Q26 31 10 21M53 20Q35 28 33 42Q28 29 53 20M21 15Q34 17 35 29Z')
 const art:Record<string,string>={
+ milk:bottle('#ede7d3','#65b3dc'),cocoa:jar('#60331d',brown,brown),brownie:tilt(-12,box('#653121',9,16,46,34)+box('#894b2c',9,12,46,21)+oval('#4a2012',21,22,4)+oval('#4a2012',40,19,3)),
+ banana:tilt(-28,path(gold,'M9 10Q19 52 54 28L57 34Q8 79 9 10')+box(brown,7,6,6,8)),
+ choc:tilt(28,box('#562719',13,6,38,52)+[10,26,42].map(y=>box(brown,16,y,14,13)+box(brown,33,y,14,13)).join('')),
+ walnut:pieces('#ab723b',8),coffee:jar('#573221','#431f0e','#693925'),
+ biscuit:tilt(26,box('#b26b35',15,6,34,52)+box(cream,18,9,28,46)+box('#c98140',20,11,24,42)),
+ cherry:oval('#c42746',20,43,13)+oval('#9c2141',45,43,13)+path(leaf,'M19 32L31 5L46 32L40 32L31 11L23 32'),
+ waffle:tilt(36,oval('#bd672e',32,32,25)+[18,25,32,39,46].map(v=>box('#e9a850',v,13,2,38)+box('#e9a850',13,v,38,2)).join('')),
  chips:tilt(-12,path('#ea9034','M4 23L37 6L41 49Z')+path('#ffc443','M10 50L42 11L60 55Z')+oval(brown,38,34,1.4)+oval(brown,29,44,1)+oval(brown,46,46,1.5)),
  cheddar:tilt(-10,box('#eb8726',9,23,46,26)+path(gold,'M9 23L37 10L55 23Z')+oval('#ffc461',21,33,5)+oval('#ffc461',42,40,4)),
  avocado:tilt(28,oval('#3e713e',32,32,20,29)+oval('#bedb58',32,32,17,26)+oval('#f5ed9c',32,37,14,18)+oval(brown,32,40,10)),
