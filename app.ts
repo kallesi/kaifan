@@ -1,5 +1,6 @@
+import {cuisines,lazy,freeze,extraSteps,notes,pantry,workflow} from './extras'
 import {animate,pop,navigate,centerChip,installSheet} from './motion'
-import {refreshLidl,type Prices} from "./prices"
+import {refreshPrices,stores,storeIds,getPack,type Prices} from "./prices"
 import {zh,dishes,foods,steps,translate} from './zh'
 import {meals} from './meals'
 import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
@@ -17,14 +18,15 @@ const money=(n:number)=>'€'+n.toFixed(2), sum=(a:number[])=>a.reduce((x,y)=>x+
 const fmt=(n:number)=>Number(n.toFixed(2))
 const tabs=['Discover','My week','Saved','Cart'],icons=[Compass,CalendarDays,Heart,ShoppingBasket]
 const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
-const stores=['Best mix','ALDI','Lidl']
+
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
-const chips=['All recipes','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian']
-const emoji=['','⚡','💪','🌱','🍱','🥢','🔥','🥬']
-const veggies='broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
+const chips=['All recipes','Extremely lazy','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian']
+const emoji=['','🛋️','⚡','💪','🌱','🍱','🥢','🔥','🥬']
+const veggies='napa sour aub bok white leek broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
+let selected:number[]=[],frozen=false
 let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
 let prices:Prices
-const pack=(k:string,s:number)=>prices[k][s===1?4:5]
+const pack=(k:string,s:number)=>getPack(prices[k],s)
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=pack(k,state.store||1);return Number(v)*p/q/2}))
 const qty=(k:string,v:number)=>fmt(v)+' '+prices[k][3]
 const toggle=<T,>(a:T[],v:T)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
@@ -42,16 +44,17 @@ function render(){
  <div class="search"><label>${icon(Search,21)}<input type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes"></label>
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
  ${btn('veg',icon(Carrot)+(veg?prices[veg][0]:'Vegetables')+icon(ChevronDown,16),veg?'on':'')}
- ${btn('filter',icon(SlidersHorizontal)+'Filters'+(sort||limit?' •':''),sort||limit?'on':'')}</div>
- <div class="chips">${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i?'selected':'')).join('')}</div><div id="grid"></div>`
+ ${btn('filter',icon(SlidersHorizontal)+'Filters'+(sort||limit||selected.length||frozen?' •':''),sort||limit||selected.length||frozen?'on':'')}</div>
+ <div class="chips">${btn('cuisine',(zh?'菜系':'Cuisine')+(selected.length?' · '+selected.length:'')+icon(ChevronDown,14),selected.length?'selected':'')}${btn('frozen','<span>❄️</span>Freezer friendly',frozen?'selected':'')}${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i&&(i>0||(!frozen&&!selected.length))?'selected':'')).join('')}</div><div id="grid"></div>`
  const input=$('input') as HTMLInputElement
- if(chip){const active=$('.chips .selected'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
+ if(chip){const active=$('.chips [data-a="chip:'+chip+'"]'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
 }
 function results(){
  const list=meals.filter(m=>(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg])&&(!limit||cost(m)<=limit)&&
- [true,m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
+ [true,!!lazy[m.id],m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V')][chip]&&
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
  return sort===1?list.sort((a,b)=>cost(a)-cost(b)):sort===2?list.sort((a,b)=>a.time-b.time):sort===3?list.sort((a,b)=>b.protein-a.protein):list
 }
 const heart=(m:Meal)=>btn('save:'+m.id,icon(Heart,21),'heart '+(state.saved.includes(m.id)?'liked':''),state.saved.includes(m.id)?'Unsave':'Save')
@@ -61,27 +64,41 @@ function grid(){
  $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
 function show(html:string){
- modal.innerHTML='<div class="grip" aria-hidden="true"></div>'+btn('close',icon(X),'close','Close')+html
+ modal.innerHTML='<div class="grip" aria-hidden="true"></div>'+btn('close',icon(X),'close','Close')+'<div class="sheetBody">'+html+'</div>'
  if(!modal.open)modal.showModal()
- modal.scrollTop=0
+ const body=modal.querySelector<HTMLElement>('.sheetBody')!
+ modal.classList.remove('reading')
+ modal.querySelector('.readingTitle')?.remove()
+ if(body.querySelector('.hero')){
+  const title=document.createElement('strong')
+  title.className='readingTitle'
+  title.textContent=body.querySelector('h2')!.textContent
+  modal.prepend(title)
+  body.onscroll=()=>modal.classList.toggle('reading',body.scrollTop>120)
+ }
+ body.scrollTop=0
 }
 function picker(title:string,options:string[],a:string,v:string,labels=options){
  show(`<section><h2>${title}</h2><div class="choices">${options.map((o,i)=>btn(a+':'+o,labels[i]||'Any',v===o?'selected':'')).join('')}</div></section>`)
 }
+function cuisinePicker(){
+ show(`<section><h2>${zh?'菜系':'Cuisine'}</h2><p>${zh?'可選多種風味，包括以荷蘭食材改編的菜式。':'Choose one or more cooking styles, including Dutch supermarket adaptations.'}</p><div class="choices">${cuisines.map((c,i)=>btn('selectCuisine:'+i,c.name,selected.includes(i)?'selected':'')).join('')}</div>${btn('clearCuisine','Clear all')} ${btn('apply','Show '+results().length+' recipes','primary')}</section>`)
+}
 function filters(){
- show(`<section><h2>Filters</h2><h3>Sort by</h3><div class="choices">${['Recommended','Lowest cost','Fastest','Most protein'].map((t,i)=>btn('sort:'+i,t,sort===i?'selected':'')).join('')}</div><h3>Budget per serving</h3><div class="choices">${[0,2,3,4].map(v=>btn('limit:'+v,v?'Up to €'+v:'Any',limit===v?'selected':'')).join('')}</div><p>Quick meals take up to 20 min with rice ready. High protein means 35 g or more per serving. Gut friendly highlights fibre from beans, vegetables or both.</p>${btn('reset','Clear all')} ${btn('apply','Show '+results().length+' recipes','primary')}</section>`)
+ show(`<section><h2>Filters</h2><div class="choices">${btn('cuisine',zh?'菜系':'Cuisine',selected.length?'selected':'')}${btn('freezerFilter','Freezer friendly',frozen?'selected':'')}</div><h3>Sort by</h3><div class="choices">${['Recommended','Lowest cost','Fastest','Most protein'].map((t,i)=>btn('sort:'+i,t,sort===i?'selected':'')).join('')}</div><h3>Budget per serving</h3><div class="choices">${[0,2,3,4].map(v=>btn('limit:'+v,v?'Up to €'+v:'Any',limit===v?'selected':'')).join('')}</div><p>Quick meals take up to 20 min with rice ready. High protein means 35 g or more per serving. Gut friendly highlights fibre from beans, vegetables or both.</p>${btn('reset','Clear all')} ${btn('apply','Show '+results().length+' recipes','primary')}</section>`)
 }
 function stepper(a:string,v:number){
  return `<div class="step">${btn(a+':-1',icon(Minus,16),'','Fewer servings')}${v}${btn(a+':1',icon(Plus,16),'','More servings')}</div>`
 }
 function instructions(m:Meal){
+ if(m.id>=48)return extraSteps(m,n)
  const g=m.ingredients,s=[];if(zh)return steps(m.id,m.key,g,n)
- if(g.rice)s.push('Start with cooked rice. For fresh rice, rinse the dry amount listed and follow your rice cooker markings. Allow an extra 15–30 minutes.')
- if(g.potato)s.push(m.id===44?'Dice potatoes into 2 cm cubes. Boil in salted water for 12–15 minutes until fork-tender.':'Cut potatoes into thin wedges, toss with a little oil and salt. Air-fry at 200°C for 18–22 minutes, shaking halfway. Cook in batches if crowded.')
+ if(g.rice)s.push('Use cooked rice. For fresh rice, rinse the dry amount listed and follow your rice cooker markings. Allow an extra 15–30 minutes.')
+ if(g.potato)s.push(m.id===44||m.id===39?'Dice potatoes into 2 cm cubes. Boil in salted water for 12–15 minutes until fork-tender.':'Cut potatoes into thin wedges, toss with the measured oil and salt. Air-fry at 200°C for 18–22 minutes, shaking halfway. Cook in batches if crowded.')
  if(g.noodle||g.pasta)s.push('Boil '+(g.noodle?'noodles':'spaghetti')+' following the pack time. Save a cup of cooking water and drain.')
  if(g.green||g.broccoli||g.peas||g.edamame)s.push('Boil '+(g.green?'trimmed green beans for 10–12 minutes':g.broccoli?'small broccoli florets for 3–4 minutes':'the frozen vegetables for the time on the pack until piping hot')+' and drain.')
  const cook:Record<string,string>={
- chicken:'Dice chicken into 2 cm pieces. Pan-fry in a little oil over medium-high heat for 7–10 minutes, turning until golden and cooked through (75°C inside).',
+ chicken:'Dice chicken into 2 cm pieces. Pan-fry in the measured oil over medium-high heat for 7–10 minutes, turning until golden and cooked through (75°C inside).',
  steak:'Pat steak dry and season. Sear in a hot oiled pan for 2–4 minutes per side depending on thickness, to 63°C inside. Rest 5 minutes. Slice across the grain.',
  salmon:'Pat thawed salmon dry. Air-fry at 190°C for 8–12 minutes or pan-fry over medium heat for 4–6 minutes per side until it flakes (63°C).',
  tofu:'Pat tofu dry, cube and fry in a thin layer of hot oil for 8–10 minutes. Turn to crisp all sides.',
@@ -96,10 +113,12 @@ function detail(){
  const m=meals[current]
  show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
  <div class="row"><strong>Servings</strong>${stepper('n',n)}</div><div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day:'Plan meal'))}</div>
- <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}</strong></div>`).join('')}
- <p>Have oil, salt and pepper handy. Weights are before cooking or draining. Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>
+ ${workflow(m,n)}${notes(m.id)}
+ <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ <p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>
+ ${pantry(m,n)}
  <h3>How to cook</h3>${instructions(m).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
- ${m.flags.includes('M')?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
+ ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
  <small>Estimates based on ingredient use at ${stores[state.store||1]}. Pack costs appear in your cart. Photos are illustrative.</small></section>`)
 }
 function entry(e:Entry,i:number,week=false){
@@ -116,11 +135,14 @@ function basket(){
  const totals:Record<string,number>={}
  for(const e of state.cart)for(const [k,v] of Object.entries(meals[e.id].ingredients))totals[k]=(totals[k]||0)+Number(v)*e.n/2
  return Object.entries(totals).map(([k,v])=>{
- const offers=[1,2].map(s=>{const [q,p,name,id,size]=pack(k,s),count=Math.ceil(v/q)
- return {s,count,name,size:size||qty(k,q),price:count*p,estimate:!id}})
- const best=offers[0].price<=offers[1].price?0:1
+ const offers=storeIds.map(s=>{const [q,p,name,id,size]=pack(k,s),count=Math.ceil(v/q)
+ return {s,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}})
+ const best=offers.reduce((lowest,o,j)=>o.price<offers[lowest].price?j:lowest,0)
  const o=offers[state.store?state.store-1:best]
- const zone=o.s===2&&['salmon','shrimp'].includes(k)?4:prices[k][2]
+ let zone=prices[k][2]
+ if(k==='salmon')zone=[1,3,5].includes(o.s)?5:4
+ if(k==='shrimp')zone=[1,3].includes(o.s)?5:4
+ if(k==='edamame'&&o.s>=3)zone=2
  return {k,v,offers,...o,zone,owned:state.owned.includes(k),checked:state.done.includes(k+o.s+'-'+o.count)}
  }).sort((a,b)=>a.zone-b.zone)
 }
@@ -135,17 +157,17 @@ function cart(){
  <p>Estimated checkout totals for whole packs. Best mix picks the cheaper pack combination per item. Tap an item you already have to exclude it. ${btn('sources','Price details','link')}</p>
  ${rows.some(r=>r.owned)?'<h3>Already at home</h3>'+rows.filter(r=>r.owned).map(r=>btn('own:'+r.k,prices[r.k][0]+icon(X,14))).join(''):''}`
  else main.innerHTML+=`<div class="panel next">${icon(MapPin)} ${next?'Next · '+zones[next.zone]:'All picked up!'} <small>${active.filter(r=>r.checked).length} / ${active.length}</small></div>`
- for(const s of [1,2]){
+ for(const s of storeIds){
  const items=list.filter(r=>r.s===s)
  if(!items.length||shopping&&shopping!==s)continue
  main.innerHTML+=`<section class="panel"><div class="row"><h2>${stores[s]} · ${money(sum(items.map(r=>r.price)))}</h2>${shopping?'':btn('shop:'+s,'Start shop'+icon(ArrowRight,16),'primary')}</div>
  ${items.map((r,i)=>{
- const alt=r.offers[2-s]
- return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'own:'+r.k),`${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')} · ${r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.estimate?' · Estimated pack':''}</small>${shopping?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
+ const alt=r.offers.filter(o=>o.s!==s).sort((a,b)=>a.price-b.price)[0]
+ return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'own:'+r.k),`${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.estimate?' · Estimated pack':''}</small>${shopping?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
  }).join('')}</section>`
  }
 }
-function reset(){chip=limit=sort=0;query=protein=veg='';page=0}
+function reset(){selected=[];frozen=false;chip=limit=sort=0;query=protein=veg='';page=0}
 function change(v:number,d:number){return Math.max(1,Math.min(12,v+d))}
 document.addEventListener('click',ev=>{
  const el=(ev.target as HTMLElement).closest<HTMLElement>('[data-a]')
@@ -169,10 +191,15 @@ document.addEventListener('click',ev=>{
   return
  }
  case 'reset':reset();break
- case 'chip':chip=i;document.querySelectorAll('.chips button').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
+ case 'cuisine':return cuisinePicker()
+ case 'selectCuisine':selected=toggle(selected,i);render();return cuisinePicker()
+ case 'clearCuisine':selected=[];render();return cuisinePicker()
+ case 'freezerFilter':frozen=!frozen;render();return filters()
+ case 'frozen':frozen=!frozen;render();return
+ case 'chip':chip=i;if(!chip){selected=[];frozen=false;render();return}document.querySelectorAll('.chips [data-a^="chip:"]').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
  animate($('#grid'),[{opacity:.4,translate:'0 8px'},{opacity:1,translate:'0 0'}])
  return
- case 'protein':return picker('Choose protein',['',...new Set(meals.map(m=>m.type))],'p',protein)
+ case 'protein':return picker('Choose protein',['',...new Set(meals.map(m=>m.type).filter(x=>x!=='Vegetables'))],'p',protein)
  case 'veg':return picker('Choose a vegetable',['',...veggies],'v',veg,['',...veggies.map(k=>prices[k][0])])
  case 'p':protein=v;break
  case 'v':veg=v;break
@@ -191,11 +218,11 @@ document.addEventListener('click',ev=>{
  return
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
  case 'open':current=i;n=state.portions;return detail()
- case 'n':{const offset=modal.scrollTop;n=change(n,i);detail();modal.scrollTop=offset;pop(modal.querySelector('.step'));return}
+ case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return picker('Choose a day',days,'assign','',days.map(d=>d+(state.week.some(e=>e.day===d)?' · replace':'')))
  case 'assign':state.week=state.week.filter(e=>e.day!==(day||v));state.week.push({id:current,n,day:day||v});page=1;day='';scrollTo(0,0);break
  case 'pick':day=v;reset();scrollTo(0,0);break
- case 'fill':{const pool=meals.filter(m=>!state.week.some(e=>e.id===m.id)&&cost(m)<3.5);for(const d of days)if(!state.week.some(e=>e.day===d))state.week.push({id:pool.splice(Math.floor(Math.random()*pool.length),1)[0].id,n:state.portions,day:d});break}
+ case 'fill':{const pool=results().filter(m=>!state.week.some(e=>e.id===m.id)).sort((a,b)=>cost(a)-cost(b));if(!pool.length)return toast(zh?'請重設篩選':'Clear filters for more meals');for(const d of days)if(pool.length&&!state.week.some(e=>e.day===d))state.week.push({id:pool.splice(Math.floor(Math.random()*Math.min(25,pool.length)),1)[0].id,n:state.portions,day:d});break}
  case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
  case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===3)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
@@ -209,13 +236,13 @@ document.addEventListener('click',ev=>{
  case 'refresh':{
  el.innerText=zh?'更新中…':'Updating…'
  ;(el as HTMLButtonElement).disabled=true
- refreshLidl(prices).then(count=>{
- localStorage.lidl=JSON.stringify(Object.entries(prices).map(([k,row])=>[k,row[5]]))
- modal.close();render();translate();toast(zh?'已更新 '+count+' 款 Lidl 包裝':count+' Lidl packs refreshed')
+ refreshPrices(prices).then(count=>{
+ localStorage.kaifanOffers=JSON.stringify(Object.entries(prices).flatMap(([k,row])=>storeIds.slice(1).map(s=>[k,getPack(row,s),s])))
+ modal.close();render();translate();toast(zh?'已更新 '+count+' 款包裝':count+' packs refreshed')
  }).catch(()=>{el.innerText=zh?'無法更新，重試':'Unavailable · Retry';(el as HTMLButtonElement).disabled=false})
  return
  }
- case 'sources':return show(`<section><h2>Pack prices</h2><p>Kaifan compares one representative pack per ingredient at each store. Prices come from <a href="https://www.aldi.nl/producten.html">ALDI NL</a> and <a href="https://www.checkjebon.nl">Checkjebon</a> for Lidl. Missing packs use labelled estimates. Garlic clove counts are approximate.</p><p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新 Lidl 價格（約 10 MB）':'Refresh Lidl prices (~10 MB)','primary')}</section>`)
+ case 'sources':return show(`<section><h2>Pack prices</h2><p>Kaifan compares one representative pack per ingredient at each store. Prices come from <a href="https://www.aldi.nl/producten.html">ALDI NL</a> and <a href="https://www.checkjebon.nl">Checkjebon</a> for Lidl, Jumbo, Dirk and Albert Heijn. Missing packs use labelled estimates. Counts, loose produce weights and drained tuna yields are approximate.</p><p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新四間超市價格（約 10 MB）':'Refresh 4 stores (~10 MB)','primary')}</section>`)
  }
  const expanded=page===3&&$('details')?.hasAttribute('open')
  modal.close();render()
@@ -225,8 +252,8 @@ document.addEventListener('click',ev=>{
 document.addEventListener('click',translate)
 modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()}
 fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
- if(localStorage.lidl)for(const [k,p] of JSON.parse(localStorage.lidl)){
- const a=prices[k]?.[5]
+ for(const [k,p,s=2] of JSON.parse(localStorage.kaifanOffers||localStorage.lidl||'[]')){
+ const a=prices[k]&&getPack(prices[k],s)
  if(a&&a[3]&&a[3]===p[3]&&a[4]===p[4]&&Number.isFinite(p[1]))a[1]=p[1]
  }
  render();translate()}).catch(()=>main.innerText='Unable to load meals. Reconnect and refresh.')

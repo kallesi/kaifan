@@ -1,1 +1,2361 @@
-{"chicken": ["Chicken breast", "Kipfilet", 4, "g", [500.0, 6.9, "Kipfilet", "1221414", "500 g", "vlees-vis-vega_kip"], [1000.0, 8.99, "Kipfilet", "128018", "1000 g"]], "steak": ["Steak", "Kogelbiefstuk", 4, "g", [250.0, 4.99, "Kogelbiefstuk", "1203369", "2 stuks, 250 g", "vlees-vis-vega_rundvlees"], [350.0, 8.39, "Kogelbiefstuk", "6609303", "350 g"]], "salmon": ["Salmon", "Zalmfilet", 5, "g", [250.0, 3.19, "Wilde zalmfilets", "1221811", "250 g", "diepvries_vis"], [250.0, 4.99, "Zalmfilet ASC", "158756", "250 g"]], "beef": ["Beef mince", "Rundergehakt", 4, "g", [300.0, 4.25, "Rundergehakt", "1215076", "300 g", "vlees-vis-vega_rundvlees"], [300.0, 4.69, "Rundergehakt", "6610869", "300 g"]], "tofu": ["Firm tofu", "Tofu", 4, "g", [500.0, 1.81, "Biologische tofu", "1217335", "500 g", "vlees-vis-vega_vegetarisch-en-vegan"], [360.0, 1.3, "Tofu", "7509034", "360 g"]], "shrimp": ["Shrimp", "Wokgarnalen", 5, "g", [400.0, 6.39, "Roerbakgarnalen naturel", "1209911", "400 g", "diepvries_vis"], [250.0, 3.99, "Wokgarnalen", "127674", "250 g"]], "pork": ["Lean pork", "Hamlappen", 4, "g", [500.0, 4.99, "Verse hamlappen", "1235371", "Inhoud: 4 stuks, 500 g", "vlees-vis-vega_varkensvlees"], [600.0, 5.97, "Hamlappen", "6601831", "600 g"]], "tuna": ["Tuna", "Tonijn", 2, "g", [195.0, 1.79, "Tonijnfilets in eigen vocht", "1225669", "195 g", "soepen-sauzen-smaakmakers-conserven_visconserven"], [160.0, 1.65, "Tonijn"]], "egg": ["Eggs", "Eieren", 3, "pcs", [10.0, 3.2, "Eieren"], [10.0, 3.3, "Eieren"]], "beans": ["White beans", "Witte bonen", 2, "g", [400.0, 0.99, "Witte_bonen"], [540.0, 1.49, "Witte bonen", "5901206", "540 g"]], "lentils": ["Lentils", "Linzen", 2, "g", [400.0, 0.99, "Linzen", "1200277", "400 g", "soepen-sauzen-smaakmakers-conserven_groenteconserven"], [400.0, 0.89, "Linzen", "178921", "400 g"]], "chickpeas": ["Chickpeas", "Kikkererwten", 2, "g", [400.0, 0.99, "Kikkererwten", "1200258", "400 g", "soepen-sauzen-smaakmakers-conserven_groenteconserven"], [400.0, 0.62, "Kikkererwten", "92959", "400 g"]], "broccoli": ["Broccoli", "Broccoli", 0, "g", [500.0, 1.29, "Broccoli", "1219260", "500 g", "aardappels-groente-fruit_groenten"], [400.0, 2.05, "Broccoliroosjes", "6604598", "400 g"]], "cucumber": ["Cucumber", "Komkommer", 0, "pcs", [1.0, 0.69, "Komkommer", "1219603", "Per stuk", "aardappels-groente-fruit_groenten"], [1.0, 0.85, "Komkommer"]], "edamame": ["Edamame", "Sojabonen", 5, "g", [400.0, 2.19, "Sojabonen"], [400.0, 1.49, "Edamame sojabonen", "134827", "400 g"]], "cabbage": ["Red cabbage", "Rode kool", 0, "pcs", [1.0, 1.49, "Rode kool", "1219699", "Per stuk", "aardappels-groente-fruit_groenten"], [1.0, 1.59, "Rode_kool"]], "carrot": ["Carrots", "Wortels", 0, "g", [1000.0, 0.89, "Wortels", "1219340", "1 kg", "aardappels-groente-fruit_groenten"], [1000.0, 1.29, "Wortels", "82761", "1 kg"]], "tomato": ["Tomatoes", "Tomaten", 0, "g", [500.0, 1.89, "Ronde tomaten", "1219299", "500 g", "aardappels-groente-fruit_groenten"], [1000.0, 1.69, "Tomaten", "82487", "1000 g"]], "spinach": ["Spinach", "Spinazie", 0, "g", [450.0, 1.79, "Spinazie", "1212537", "450 g", "aardappels-groente-fruit_vers-gesneden-groenten-fruit-en-sla"], [450.0, 1.99, "Spinazie", "82318", "450 g"]], "green": ["Green beans", "Sperziebonen", 0, "g", [500.0, 2.19, "Sperziebonen", "1219272", "500 g", "aardappels-groente-fruit_groenten"], [500.0, 1.89, "Sperziebonen", "82212", "500 g"]], "pepper": ["Bell peppers", "Paprika", 0, "g", [500.0, 1.69, "Zoete puntpaprika's", "1232015", "500 g", "aardappels-groente-fruit_groenten"], [500.0, 1.65, "Paprikamix", "82586", "500 g"]], "mush": ["Mushrooms", "Champignons", 0, "g", [250.0, 1.09, "Champignons", "1220386", "250 g", "aardappels-groente-fruit_groenten"], [250.0, 1.05, "Champignons", "83015", "250 g"]], "corn": ["Sweetcorn", "Maïs", 2, "g", [450.0, 2.05, "3-pack maïskorrels", "1209731", "3x150 g", "soepen-sauzen-smaakmakers-conserven_groenteconserven"], [300.0, 1.15, "Maïs"]], "peas": ["Peas", "Tuinerwten", 5, "g", [450.0, 0.65, "Tuinerwten", "1219236", "450 g", "diepvries_groenten-fruit"], [450.0, 1.19, "Tuinerwten"]], "scallion": ["Spring onions", "Bosui", 0, "bunch", [1.0, 0.89, "Bosui", "1220494", "Per bos", "aardappels-groente-fruit_groenten"], [1.0, 0.85, "Bosui"]], "garlic": ["Garlic", "Knoflook", 0, "cloves", [20.0, 0.99, "Knoflook", "1218816", "2 stuks", "aardappels-groente-fruit_groenten"], [40.0, 1.49, "Knoflook", "82711", "200 g"]], "onion": ["Onions", "Gele uien", 0, "g", [1000.0, 0.89, "Gele uien", "1232384", "1 kg", "aardappels-groente-fruit_groenten"], [2000.0, 1.69, "Uien geel", "83333", "2000 g"]], "potato": ["Potatoes", "Kruimige aardappelen", 0, "g", [1000.0, 1.29, "Kruimige aardappelen", "1220801", "1 kg", "aardappels-groente-fruit_aardappelen"], [3000.0, 4.39, "Aardappelen", "84663", "3 kg"]], "rocket": ["Rocket", "Rucola", 0, "g", [85.0, 0.98, "Rucola", "1211003", "85 g", "aardappels-groente-fruit_vers-gesneden-groenten-fruit-en-sla"], [85.0, 0.99, "Rucolasla", "7408551", "85 g"]], "rice": ["Rice", "Rijst", 1, "g", [1000.0, 1.99, "Pandanrijst", "1219731", "1 kg", "pasta-rijst-internationale-keuken_rijst"], [400.0, 0.45, "Rijst", "229756", "400 g"]], "noodle": ["Noodles", "Mie", 1, "g", [500.0, 1.17, "Mie nestjes", "1219686", "500 g", "pasta-rijst-internationale-keuken_mie--miehoen"], [500.0, 1.17, "Mienestjes", "5201588", "500 g"]], "pasta": ["Spaghetti", "Spaghetti", 1, "g", [500.0, 0.45, "Spaghetti", "1211282", "500 g", "pasta-rijst-internationale-keuken_pasta"], [500.0, 0.29, "Spaghetti", "1274", "500 g"]], "wrap": ["Tortillas", "Wraps", 1, "pcs", [6.0, 0.95, "Volkoren tortilla wraps", "1227039", "Inhoud: 6 stuks, 370 g", "pasta-rijst-internationale-keuken_couscous--wraps"], [6.0, 1.49, "Wraps"]], "yogurt": ["Plain yogurt", "Yoghurt", 3, "g", [500.0, 0.99, "Yoghurt"], [500.0, 0.74, "Roeryoghurt", "1090", "500 g"]], "peanut": ["Peanut butter", "Pindakaas", 2, "g", [350.0, 2.09, "Pindakaas"], [600.0, 1.23, "Pindakaas", "6605161", "600 g"]], "soy": ["Soy sauce", "Sojasaus", 2, "ml", [150.0, 1.39, "Sojasaus"], [150.0, 1.29, "Sojasaus", "6609146", "150 ml"]], "honey": ["Honey", "Honing", 2, "g", [350.0, 2.49, "Honing"], [250.0, 3.49, "Honing", "122116", "250 g"]], "lemon": ["Lemon", "Citroen", 0, "pcs", [1.0, 0.59, "Citroen met eetbare schil", "1216156", "Per stuk", "aardappels-groente-fruit_fruit"], [1.0, 0.65, "Citroen"]], "parsley": ["Parsley", "Peterselie", 0, "g", [30.0, 0.99, "Peterselie"], [30.0, 1.1, "Peterselie"]], "can": ["Chopped tomatoes", "Tomatenblokjes", 2, "g", [400.0, 0.44, "Tomatenblokjes", "1229073", "400 g", "soepen-sauzen-smaakmakers-conserven_groenteconserven"], [400.0, 1.29, "Tomatenblokjes", "126007", "400 g"]], "ginger": ["Ginger", "Gember", 0, "g", [100.0, 0.75, "Gember"], [200.0, 1.99, "Bio gember", "84623", "200 g"]], "curry": ["Curry powder", "Kerrie", 2, "g", [45.0, 0.89, "Kerrie"], [45.0, 0.53, "Kerriekruiden", "1205", "45 g"]], "chili": ["Chili paste", "Sambal oelek", 2, "g", [200.0, 1.15, "Sambal_oelek"], [560.0, 1.99, "Sambal Oelek", "6607295", "560 g"]], "sesame": ["Sesame seeds", "Sesamzaad", 2, "g", [50.0, 1.29, "Sesamzaad"], [50.0, 1.39, "Sesamzaad"]]}
+{
+ "chicken": [
+  "Chicken breast",
+  "Kipfilet",
+  4,
+  "g",
+  [
+   500.0,
+   6.9,
+   "Kipfilet",
+   "1221414",
+   "500 g",
+   "vlees-vis-vega_kip"
+  ],
+  [
+   1000.0,
+   8.99,
+   "Kipfilet",
+   "128018",
+   "1000 g"
+  ],
+  [
+   600,
+   7.91,
+   "Jumbo Kipfiletblokjes 600 g",
+   "jumbo-kipfiletblokjes-600-g-515014BAK",
+   "600 g"
+  ],
+  [
+   800,
+   9.29,
+   "Vleeschmeesters Kipfilet",
+   "112179",
+   "800 g"
+  ],
+  [
+   400,
+   5.99,
+   "Wahid Kipfilet",
+   "wi513753/wahid-kipfilet",
+   "ca. 400 g"
+  ]
+ ],
+ "steak": [
+  "Steak",
+  "Kogelbiefstuk",
+  4,
+  "g",
+  [
+   250.0,
+   4.99,
+   "Kogelbiefstuk",
+   "1203369",
+   "2 stuks, 250 g",
+   "vlees-vis-vega_rundvlees"
+  ],
+  [
+   350.0,
+   8.39,
+   "Kogelbiefstuk",
+   "6609303",
+   "350 g"
+  ],
+  [
+   270,
+   9.85,
+   "Jumbo Kogelbiefstuk Nederlands 2 Stuks ca. 270 g",
+   "jumbo-kogelbiefstuk-nederlands-2-stuks-ca-270-g-709275KGR",
+   ""
+  ],
+  [
+   150,
+   5.49,
+   "Bio+ Biefstuk",
+   "103116",
+   "150 g"
+  ],
+  [
+   260,
+   7.51,
+   "AH Kogelbiefstuk",
+   "wi123836/ah-kogelbiefstuk",
+   "ca. 260 g"
+  ]
+ ],
+ "salmon": [
+  "Salmon",
+  "Zalmfilet",
+  5,
+  "g",
+  [
+   250.0,
+   3.19,
+   "Wilde zalmfilets",
+   "1221811",
+   "250 g",
+   "diepvries_vis"
+  ],
+  [
+   250.0,
+   4.99,
+   "Zalmfilet ASC",
+   "158756",
+   "250 g"
+  ],
+  [
+   250,
+   3.19,
+   "Jumbo Wilde Zalmfilet 2 x 125 g",
+   "jumbo-wilde-zalmfilet-2-x-125-g-76159PAK",
+   "2 x 125 g"
+  ],
+  [
+   250,
+   5.99,
+   "Zalmfilet op huid 2 st.",
+   "120263",
+   "250 g"
+  ],
+  [
+   250,
+   4.59,
+   "AH Zalmfilet",
+   "wi135757/ah-zalmfilet",
+   "250 g"
+  ]
+ ],
+ "beef": [
+  "Beef mince",
+  "Rundergehakt",
+  4,
+  "g",
+  [
+   300.0,
+   4.25,
+   "Rundergehakt",
+   "1215076",
+   "300 g",
+   "vlees-vis-vega_rundvlees"
+  ],
+  [
+   300.0,
+   4.69,
+   "Rundergehakt",
+   "6610869",
+   "300 g"
+  ],
+  [
+   1000,
+   10.45,
+   "Jumbo Rundergehakt 1 Kg",
+   "jumbo-rundergehakt-1-kg-629761TRA",
+   "1000 g"
+  ],
+  [
+   300,
+   4.12,
+   "Bio+ Rundergehakt 300 gram",
+   "102725",
+   "300 g"
+  ],
+  [
+   300,
+   4.99,
+   "AH Rundergehakt",
+   "wi4004/ah-rundergehakt",
+   "300 g"
+  ]
+ ],
+ "tofu": [
+  "Firm tofu",
+  "Tofu",
+  4,
+  "g",
+  [
+   500.0,
+   1.81,
+   "Biologische tofu",
+   "1217335",
+   "500 g",
+   "vlees-vis-vega_vegetarisch-en-vegan"
+  ],
+  [
+   360.0,
+   1.3,
+   "Tofu",
+   "7509034",
+   "360 g"
+  ],
+  [
+   280,
+   2.19,
+   "Vivera Stevige Tofu 280 g",
+   "vivera-stevige-tofu-280-g-763544TRA",
+   "280 g"
+  ],
+  [
+   450,
+   2.19,
+   "Vivera Tofu",
+   "94125",
+   "450 g"
+  ],
+  [
+   325,
+   1.35,
+   "AH Terra Biologische tofu",
+   "wi564897/ah-terra-biologische-tofu",
+   "325 g"
+  ]
+ ],
+ "shrimp": [
+  "Shrimp",
+  "Wokgarnalen",
+  5,
+  "g",
+  [
+   400.0,
+   6.39,
+   "Roerbakgarnalen naturel",
+   "1209911",
+   "400 g",
+   "diepvries_vis"
+  ],
+  [
+   250.0,
+   3.99,
+   "Wokgarnalen",
+   "127674",
+   "250 g"
+  ],
+  [
+   450,
+   9.69,
+   "Jumbo Wokgarnalen ASC 450 g",
+   "jumbo-wokgarnalen-asc-450-g-494145ZK",
+   "450 g"
+  ],
+  [
+   150,
+   3.49,
+   "Vis Marine Wokgarnalen naturel groot",
+   "90936",
+   "150 g"
+  ],
+  [
+   200,
+   5.49,
+   "AH Garnalen",
+   "wi523283/ah-garnalen",
+   "200 g"
+  ]
+ ],
+ "pork": [
+  "Lean pork",
+  "Hamlappen",
+  4,
+  "g",
+  [
+   500.0,
+   4.99,
+   "Verse hamlappen",
+   "1235371",
+   "Inhoud: 4 stuks, 500 g",
+   "vlees-vis-vega_varkensvlees"
+  ],
+  [
+   600.0,
+   5.97,
+   "Hamlappen",
+   "6601831",
+   "600 g"
+  ],
+  [
+   600,
+   5.97,
+   "Jumbo Hamlappen ca. 600 g",
+   "jumbo-hamlappen-ca-600-g-589506KGR",
+   ""
+  ],
+  [
+   350,
+   3.65,
+   "Vleeschmeesters Hamlap 2 st.",
+   "99023",
+   "350 g"
+  ],
+  [
+   500,
+   5.75,
+   "AH Magere hamlap",
+   "wi561365/ah-magere-hamlap",
+   "ca. 500 g"
+  ]
+ ],
+ "tuna": [
+  "Tuna",
+  "Tonijn",
+  2,
+  "g",
+  [
+   136,
+   1.79,
+   "Tonijnfilets in eigen vocht",
+   "1225669",
+   "195 g",
+   "soepen-sauzen-smaakmakers-conserven_visconserven"
+  ],
+  [
+   112,
+   1.65,
+   "Tonijn",
+   null,
+   "160.0 g"
+  ],
+  [
+   112,
+   2.09,
+   "Jumbo Tonijnstukken in Water 160 g",
+   "jumbo-tonijnstukken-in-water-160-g-373238BLK",
+   "160 g"
+  ],
+  [
+   102,
+   2.49,
+   "Princes Tonijnstukken in water",
+   "75279",
+   "145 g"
+  ],
+  [
+   112,
+   2.39,
+   "Princes Tonijnmoot in water",
+   "wi476981/princes-tonijnmoot-in-water",
+   "160 g"
+  ]
+ ],
+ "egg": [
+  "Eggs",
+  "Eieren",
+  3,
+  "pcs",
+  [
+   10.0,
+   3.2,
+   "Eieren"
+  ],
+  [
+   10.0,
+   3.3,
+   "Eieren"
+  ],
+  [
+   6,
+   2.55,
+   "Jumbo Scharreleieren M/L 6 Stuks",
+   "jumbo-scharreleieren-ml-6-stuks-140911KRT",
+   ""
+  ],
+  [
+   10,
+   3.69,
+   "1 de Beste Scharreleieren L",
+   "66956",
+   "10 stuks"
+  ],
+  [
+   12,
+   3.19,
+   "AH Scharreleieren",
+   "wi588275/ah-scharreleieren",
+   "12 stuks"
+  ]
+ ],
+ "beans": [
+  "White beans",
+  "Witte bonen",
+  2,
+  "g",
+  [
+   400.0,
+   0.99,
+   "Witte_bonen"
+  ],
+  [
+   540.0,
+   1.49,
+   "Witte bonen",
+   "5901206",
+   "540 g"
+  ],
+  [
+   340,
+   1.19,
+   "Jumbo Witte Bonen 340 g",
+   "jumbo-witte-bonen-340-g-203674POT",
+   "340 g"
+  ],
+  [
+   340,
+   1.19,
+   "1 de Beste Witte bonen",
+   "114445",
+   "340 g"
+  ],
+  [
+   365,
+   2.19,
+   "Hak Witte bonen",
+   "wi202197/hak-witte-bonen",
+   "365 g"
+  ]
+ ],
+ "lentils": [
+  "Lentils",
+  "Linzen",
+  2,
+  "g",
+  [
+   400.0,
+   0.99,
+   "Linzen",
+   "1200277",
+   "400 g",
+   "soepen-sauzen-smaakmakers-conserven_groenteconserven"
+  ],
+  [
+   400.0,
+   0.89,
+   "Linzen",
+   "178921",
+   "400 g"
+  ],
+  [
+   380,
+   1.49,
+   "Hak Linzen 380 g",
+   "hak-linzen-380-g-599245PAK",
+   ""
+  ],
+  [
+   380,
+   1.15,
+   "Hak Linzen",
+   "112873",
+   "380 g"
+  ],
+  [
+   400,
+   1.09,
+   "AH Terra Linzen",
+   "wi167872/ah-terra-linzen",
+   "400 g"
+  ]
+ ],
+ "chickpeas": [
+  "Chickpeas",
+  "Kikkererwten",
+  2,
+  "g",
+  [
+   400.0,
+   0.99,
+   "Kikkererwten",
+   "1200258",
+   "400 g",
+   "soepen-sauzen-smaakmakers-conserven_groenteconserven"
+  ],
+  [
+   400.0,
+   0.62,
+   "Kikkererwten",
+   "92959",
+   "400 g"
+  ],
+  [
+   380,
+   1.49,
+   "Hak Kikkererwten 380 g",
+   "hak-kikkererwten-380-g-599258PAK",
+   "380 g"
+  ],
+  [
+   410,
+   0.92,
+   "1 de Beste Kikkererwten",
+   "113984",
+   "410 g"
+  ],
+  [
+   380,
+   1.25,
+   "Hak Kikkererwten",
+   "wi569513/hak-kikkererwten",
+   "380 g"
+  ]
+ ],
+ "broccoli": [
+  "Broccoli",
+  "Broccoli",
+  0,
+  "g",
+  [
+   500.0,
+   1.29,
+   "Broccoli",
+   "1219260",
+   "500 g",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   400.0,
+   2.05,
+   "Broccoliroosjes",
+   "6604598",
+   "400 g"
+  ],
+  [
+   500,
+   1.35,
+   "Jumbo Broccoli 500 g",
+   "jumbo-broccoli-500-g-479521STK",
+   ""
+  ],
+  [
+   1000,
+   1.98,
+   "Broccoli los",
+   "4431",
+   "1 kg (ca. 2 stuks)"
+  ],
+  [
+   500,
+   1.05,
+   "AH Broccoli",
+   "wi4177/ah-broccoli",
+   "500 g"
+  ]
+ ],
+ "cucumber": [
+  "Cucumber",
+  "Komkommer",
+  0,
+  "pcs",
+  [
+   1.0,
+   0.69,
+   "Komkommer",
+   "1219603",
+   "Per stuk",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   1.0,
+   0.85,
+   "Komkommer"
+  ],
+  [
+   1,
+   0.79,
+   "Jumbo Komkommer",
+   "jumbo-komkommer-302238STK",
+   ""
+  ],
+  [
+   1,
+   0.79,
+   "Komkommer",
+   "4463",
+   "Per stuk"
+  ],
+  [
+   1,
+   0.85,
+   "AH Komkommer",
+   "wi54074/ah-komkommer",
+   "per stuk"
+  ]
+ ],
+ "edamame": [
+  "Edamame",
+  "Sojabonen",
+  5,
+  "g",
+  [
+   400.0,
+   2.19,
+   "Sojabonen"
+  ],
+  [
+   400.0,
+   1.49,
+   "Edamame sojabonen",
+   "134827",
+   "400 g"
+  ],
+  [
+   190,
+   1.09,
+   "Jumbo Edamamebonen 190 g",
+   "jumbo-edamamebonen-190-g-705375PAK",
+   "190 g"
+  ],
+  [
+   300,
+   3.09,
+   "Bonduelle Edamamebonen",
+   "68498",
+   "300 g"
+  ],
+  [
+   200,
+   1.59,
+   "AH Terra Edamame",
+   "wi585659/ah-terra-edamame",
+   "200 g"
+  ]
+ ],
+ "cabbage": [
+  "Red cabbage",
+  "Rode kool",
+  0,
+  "pcs",
+  [
+   1.0,
+   1.49,
+   "Rode kool",
+   "1219699",
+   "Per stuk",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   1.0,
+   1.59,
+   "Rode_kool"
+  ],
+  [
+   1.0,
+   1.49,
+   "Rode kool"
+  ],
+  [
+   1,
+   1.49,
+   "Rode kool",
+   "71718",
+   "Per stuk"
+  ],
+  [
+   1.0,
+   1.49,
+   "Rode kool"
+  ]
+ ],
+ "carrot": [
+  "Carrots",
+  "Wortels",
+  0,
+  "g",
+  [
+   1000.0,
+   0.89,
+   "Wortels",
+   "1219340",
+   "1 kg",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   1000.0,
+   1.29,
+   "Wortels",
+   "82761",
+   "1 kg"
+  ],
+  [
+   1000,
+   1.39,
+   "Jumbo Wortelen 1 kg",
+   "jumbo-wortelen-1-kg-196113ZK",
+   "1 KILO"
+  ],
+  [
+   350,
+   1.59,
+   "1 de Beste Wortelsnack",
+   "43421",
+   "350 g"
+  ],
+  [
+   1000,
+   1.05,
+   "AH Winterpeen",
+   "wi4076/ah-winterpeen",
+   "1 kg"
+  ]
+ ],
+ "tomato": [
+  "Tomatoes",
+  "Tomaten",
+  0,
+  "g",
+  [
+   500.0,
+   1.89,
+   "Ronde tomaten",
+   "1219299",
+   "500 g",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   1000.0,
+   1.69,
+   "Tomaten",
+   "82487",
+   "1000 g"
+  ],
+  [
+   500,
+   1.99,
+   "Jumbo Tomaten 500g",
+   "jumbo-tomaten-500g-780798BAK",
+   ""
+  ],
+  [
+   500,
+   2.49,
+   "Bio trostomaten",
+   "120710",
+   "500 g"
+  ],
+  [
+   500,
+   1.55,
+   "AH Tomaten",
+   "wi4088/ah-tomaten",
+   "500 g"
+  ]
+ ],
+ "spinach": [
+  "Spinach",
+  "Spinazie",
+  0,
+  "g",
+  [
+   450.0,
+   1.79,
+   "Spinazie",
+   "1212537",
+   "450 g",
+   "aardappels-groente-fruit_vers-gesneden-groenten-fruit-en-sla"
+  ],
+  [
+   450.0,
+   1.99,
+   "Spinazie",
+   "82318",
+   "450 g"
+  ],
+  [
+   100,
+   1.39,
+   "Jumbo Baby Spinazie 100 g",
+   "jumbo-baby-spinazie-100-g-362303ZK",
+   "100 GRAM"
+  ],
+  [
+   600,
+   2.89,
+   "1 de Beste Spinazie gewassen",
+   "62924",
+   "600 g"
+  ],
+  [
+   400,
+   1.99,
+   "AH Spinazie",
+   "wi395960/ah-spinazie",
+   "400 g"
+  ]
+ ],
+ "green": [
+  "Green beans",
+  "Sperziebonen",
+  0,
+  "g",
+  [
+   500.0,
+   2.19,
+   "Sperziebonen",
+   "1219272",
+   "500 g",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   500.0,
+   1.89,
+   "Sperziebonen",
+   "82212",
+   "500 g"
+  ],
+  [
+   500,
+   2.19,
+   "Jumbo Sperziebonen 500 g",
+   "jumbo-sperziebonen-500-g-302252ZK",
+   "500 G"
+  ],
+  [
+   1000,
+   3.38,
+   "Sperziebonen",
+   "4437",
+   "1 kg"
+  ],
+  [
+   500,
+   2.05,
+   "AH Sperziebonen",
+   "wi231530/ah-sperziebonen",
+   "los per 500 g"
+  ]
+ ],
+ "pepper": [
+  "Bell peppers",
+  "Paprika",
+  0,
+  "g",
+  [
+   500.0,
+   1.69,
+   "Zoete puntpaprika's",
+   "1232015",
+   "500 g",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   500.0,
+   1.65,
+   "Paprikamix",
+   "82586",
+   "500 g"
+  ],
+  [
+   450,
+   1.99,
+   "Jumbo Paprika Mix 3 Stuks",
+   "jumbo-paprika-mix-3-stuks-302241PAK",
+   ""
+  ],
+  [
+   450,
+   1.79,
+   "Paprikamix",
+   "4464",
+   "3 stuks"
+  ],
+  [
+   450,
+   1.99,
+   "AH Paprika mix",
+   "wi41194/ah-paprika-mix",
+   "3 stuks"
+  ]
+ ],
+ "mush": [
+  "Mushrooms",
+  "Champignons",
+  0,
+  "g",
+  [
+   250.0,
+   1.09,
+   "Champignons",
+   "1220386",
+   "250 g",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   250.0,
+   1.05,
+   "Champignons",
+   "83015",
+   "250 g"
+  ],
+  [
+   250,
+   1.09,
+   "Jumbo Fijne Champignons 250 g",
+   "jumbo-fijne-champignons-250-g-304662PAK",
+   "250 GRAM"
+  ],
+  [
+   250,
+   1.79,
+   "1 de Beste Kastanje champignons gesneden",
+   "103736",
+   "250 g"
+  ],
+  [
+   250,
+   1.89,
+   "AH Champignons gesneden",
+   "wi378693/ah-champignons-gesneden",
+   "250 g"
+  ]
+ ],
+ "corn": [
+  "Sweetcorn",
+  "Maïs",
+  2,
+  "g",
+  [
+   450.0,
+   2.05,
+   "3-pack maïskorrels",
+   "1209731",
+   "3x150 g",
+   "soepen-sauzen-smaakmakers-conserven_groenteconserven"
+  ],
+  [
+   300.0,
+   1.15,
+   "Maïs"
+  ],
+  [
+   150,
+   0.99,
+   "Jumbo Maïskorrels 150 g",
+   "jumbo-maiskorrels-150-g-213718STK",
+   "150 g"
+  ],
+  [
+   300,
+   0.99,
+   "1 de Beste Crispy maiskorrels",
+   "112457",
+   "300 g"
+  ],
+  [
+   150,
+   1.49,
+   "Bonduelle Crispy maïs",
+   "wi3537/bonduelle-crispy-mais",
+   "150 g"
+  ]
+ ],
+ "peas": [
+  "Peas",
+  "Tuinerwten",
+  5,
+  "g",
+  [
+   450.0,
+   0.65,
+   "Tuinerwten",
+   "1219236",
+   "450 g",
+   "diepvries_groenten-fruit"
+  ],
+  [
+   450.0,
+   1.19,
+   "Tuinerwten"
+  ],
+  [
+   450,
+   1.59,
+   "Jumbo Biologisch Tuinerwten 450 g",
+   "jumbo-biologisch-tuinerwten-450-g-621522ZK",
+   "450 g"
+  ],
+  [
+   450.0,
+   0.65,
+   "Tuinerwten"
+  ],
+  [
+   450,
+   1.19,
+   "AH Tuinerwten fijn",
+   "wi788/ah-tuinerwten-fijn",
+   "450 g"
+  ]
+ ],
+ "scallion": [
+  "Spring onions",
+  "Bosui",
+  0,
+  "bunch",
+  [
+   1.0,
+   0.89,
+   "Bosui",
+   "1220494",
+   "Per bos",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   1.0,
+   0.85,
+   "Bosui"
+  ],
+  [
+   1,
+   0.99,
+   "Jumbo Bosui",
+   "jumbo-bosui-302248STK",
+   ""
+  ],
+  [
+   1,
+   0.79,
+   "Bosui",
+   "4462",
+   "Per bos"
+  ],
+  [
+   1,
+   0.85,
+   "AH Bosui",
+   "wi169813/ah-bosui",
+   "per bosje"
+  ]
+ ],
+ "garlic": [
+  "Garlic",
+  "Knoflook",
+  0,
+  "cloves",
+  [
+   20.0,
+   0.99,
+   "Knoflook",
+   "1218816",
+   "2 stuks",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   40.0,
+   1.49,
+   "Knoflook",
+   "82711",
+   "200 g"
+  ],
+  [
+   10,
+   2.29,
+   "Jumbo Knoflook 50 g",
+   "jumbo-knoflook-50-g-721526BUS",
+   "50 g"
+  ],
+  [
+   30,
+   1.49,
+   "Knoflook",
+   "120714",
+   "3 Stuks"
+  ],
+  [
+   20,
+   1.29,
+   "AH Knoflook",
+   "wi4160/ah-knoflook",
+   "2 stuks"
+  ]
+ ],
+ "onion": [
+  "Onions",
+  "Gele uien",
+  0,
+  "g",
+  [
+   1000.0,
+   0.89,
+   "Gele uien",
+   "1232384",
+   "1 kg",
+   "aardappels-groente-fruit_groenten"
+  ],
+  [
+   2000.0,
+   1.69,
+   "Uien geel",
+   "83333",
+   "2000 g"
+  ],
+  [
+   1000,
+   0.89,
+   "Jumbo Gele Uien van Goede Aarde 1 kg",
+   "jumbo-gele-uien-van-goede-aarde-1-kg-213007NET",
+   "1 KG"
+  ],
+  [
+   2000,
+   0.99,
+   "1 de Beste Uien",
+   "116187",
+   "2 kg"
+  ],
+  [
+   1000,
+   0.99,
+   "AH Gele uien",
+   "wi4083/ah-gele-uien",
+   "1 kg"
+  ]
+ ],
+ "potato": [
+  "Potatoes",
+  "Kruimige aardappelen",
+  0,
+  "g",
+  [
+   1000.0,
+   1.29,
+   "Kruimige aardappelen",
+   "1220801",
+   "1 kg",
+   "aardappels-groente-fruit_aardappelen"
+  ],
+  [
+   3000.0,
+   4.39,
+   "Aardappelen",
+   "84663",
+   "3 kg"
+  ],
+  [
+   1000,
+   1.39,
+   "Jumbo Aardappelen Kruimig 1 kg",
+   "jumbo-aardappelen-kruimig-1-kg-383444ZK",
+   "1 kg"
+  ],
+  [
+   1000,
+   1.98,
+   "Aardappelen kruimig los",
+   "25561",
+   "1 kg"
+  ],
+  [
+   1000,
+   1.65,
+   "AH Kruimige aardappelen",
+   "wi123955/ah-kruimige-aardappelen",
+   "1 kg"
+  ]
+ ],
+ "rocket": [
+  "Rocket",
+  "Rucola",
+  0,
+  "g",
+  [
+   85.0,
+   0.98,
+   "Rucola",
+   "1211003",
+   "85 g",
+   "aardappels-groente-fruit_vers-gesneden-groenten-fruit-en-sla"
+  ],
+  [
+   85.0,
+   0.99,
+   "Rucolasla",
+   "7408551",
+   "85 g"
+  ],
+  [
+   150,
+   1.79,
+   "Jumbo Rucola 150 g",
+   "jumbo-rucola-150-g-465536ZK",
+   "150 GRAM"
+  ],
+  [
+   85,
+   0.99,
+   "1 de Beste Rucola",
+   "84861",
+   "85 g"
+  ],
+  [
+   85,
+   1.09,
+   "AH Rucola",
+   "wi111767/ah-rucola",
+   "85 g"
+  ]
+ ],
+ "rice": [
+  "Rice",
+  "Rijst",
+  1,
+  "g",
+  [
+   1000.0,
+   1.99,
+   "Pandanrijst",
+   "1219731",
+   "1 kg",
+   "pasta-rijst-internationale-keuken_rijst"
+  ],
+  [
+   400.0,
+   0.45,
+   "Rijst",
+   "229756",
+   "400 g"
+  ],
+  [
+   1000,
+   1.99,
+   "Jumbo Pandanrijst Voordeelverpakking 1 kg",
+   "jumbo-pandanrijst-voordeelverpakking-1-kg-391720STK",
+   "1 kg"
+  ],
+  [
+   1000,
+   2.79,
+   "Pandanrijst",
+   "112246",
+   "1 kg"
+  ],
+  [
+   1000,
+   3.69,
+   "Alesie Pandanrijst",
+   "wi199424/alesie-pandanrijst",
+   "1 kg"
+  ]
+ ],
+ "noodle": [
+  "Noodles",
+  "Mie",
+  1,
+  "g",
+  [
+   500.0,
+   1.17,
+   "Mie nestjes",
+   "1219686",
+   "500 g",
+   "pasta-rijst-internationale-keuken_mie--miehoen"
+  ],
+  [
+   500.0,
+   1.17,
+   "Mienestjes",
+   "5201588",
+   "500 g"
+  ],
+  [
+   500,
+   1.19,
+   "Jumbo Original Mie Nestjes 500 g",
+   "jumbo-original-mie-nestjes-500-g-220714PAK",
+   "500 g"
+  ],
+  [
+   500,
+   1.18,
+   "1 de Beste Mie nestjes",
+   "51253",
+   "500 g"
+  ],
+  [
+   500,
+   1.19,
+   "AH Mie nestjes",
+   "wi944/ah-mie-nestjes",
+   "500 g"
+  ]
+ ],
+ "pasta": [
+  "Spaghetti",
+  "Spaghetti",
+  1,
+  "g",
+  [
+   500.0,
+   0.45,
+   "Spaghetti",
+   "1211282",
+   "500 g",
+   "pasta-rijst-internationale-keuken_pasta"
+  ],
+  [
+   500.0,
+   0.29,
+   "Spaghetti",
+   "1274",
+   "500 g"
+  ],
+  [
+   500,
+   1.19,
+   "Jumbo's Spaghetti 500 g",
+   "jumbo-s-spaghetti-500-g-710328ZK",
+   "500 g"
+  ],
+  [
+   500,
+   0.85,
+   "1 de Beste Spaghetti volkoren",
+   "109387",
+   "500 g"
+  ],
+  [
+   500,
+   1.39,
+   "AH Spaghetti met ei",
+   "wi421620/ah-spaghetti-met-ei",
+   "500 g"
+  ]
+ ],
+ "wrap": [
+  "Tortillas",
+  "Wraps",
+  1,
+  "pcs",
+  [
+   6.0,
+   0.95,
+   "Volkoren tortilla wraps",
+   "1227039",
+   "Inhoud: 6 stuks, 370 g",
+   "pasta-rijst-internationale-keuken_couscous--wraps"
+  ],
+  [
+   6.0,
+   1.49,
+   "Wraps"
+  ],
+  [
+   8,
+   2.65,
+   "Santa Maria Tortilla Wraps Medium 8 Stuks 320 g",
+   "santa-maria-tortilla-wraps-medium-8-stuks-320-g-81319ZK",
+   "320 g"
+  ],
+  [
+   8,
+   1.49,
+   "Santa Maria Tortilla soft",
+   "854",
+   "8 stuks"
+  ],
+  [
+   6,
+   0.95,
+   "AH Tortilla wraps volkoren large",
+   "wi453733/ah-tortilla-wraps-volkoren-large",
+   "370 g"
+  ]
+ ],
+ "yogurt": [
+  "Plain yogurt",
+  "Yoghurt",
+  3,
+  "g",
+  [
+   500.0,
+   0.99,
+   "Yoghurt"
+  ],
+  [
+   500.0,
+   0.74,
+   "Roeryoghurt",
+   "1090",
+   "500 g"
+  ],
+  [
+   1000,
+   1.35,
+   "Volle Yoghurt 1 L",
+   "volle-yoghurt-1-l-619640PAK",
+   "1 L"
+  ],
+  [
+   1000,
+   1.38,
+   "1 de Beste Volle yoghurt",
+   "71988",
+   "1 liter"
+  ],
+  [
+   500,
+   0.99,
+   "AH Volle yoghurt",
+   "wi33712/ah-volle-yoghurt",
+   "0,5 l"
+  ]
+ ],
+ "peanut": [
+  "Peanut butter",
+  "Pindakaas",
+  2,
+  "g",
+  [
+   350.0,
+   2.09,
+   "Pindakaas"
+  ],
+  [
+   600.0,
+   1.23,
+   "Pindakaas",
+   "6605161",
+   "600 g"
+  ],
+  [
+   600,
+   1.35,
+   "Jumbo Pindakaas Naturel 600 g",
+   "jumbo-pindakaas-naturel-600-g-618591POT",
+   "600 g"
+  ],
+  [
+   600,
+   1.48,
+   "1 de Beste Pindakaas",
+   "113398",
+   "600 g"
+  ],
+  [
+   350,
+   2.49,
+   "AH Smeuïge pindakaas",
+   "wi1589/ah-smeuige-pindakaas",
+   "350 g"
+  ]
+ ],
+ "soy": [
+  "Soy sauce",
+  "Sojasaus",
+  2,
+  "ml",
+  [
+   150.0,
+   1.39,
+   "Sojasaus"
+  ],
+  [
+   150.0,
+   1.29,
+   "Sojasaus",
+   "6609146",
+   "150 ml"
+  ],
+  [
+   150,
+   1.49,
+   "Jumbo Sojasaus 150 ml",
+   "jumbo-sojasaus-150-ml-348749FLS",
+   "150 ml"
+  ],
+  [
+   150,
+   1.12,
+   "Inproba Sojasaus",
+   "8355",
+   "150 ml"
+  ],
+  [
+   250,
+   1.89,
+   "AH Sojasaus",
+   "wi496227/ah-sojasaus",
+   "250 ml"
+  ]
+ ],
+ "honey": [
+  "Honey",
+  "Honing",
+  2,
+  "g",
+  [
+   350.0,
+   2.49,
+   "Honing"
+  ],
+  [
+   250.0,
+   3.49,
+   "Honing",
+   "122116",
+   "250 g"
+  ],
+  [
+   350,
+   1.65,
+   "Jumbo Bloemenhoning 350 g",
+   "jumbo-bloemenhoning-350-g-777685FLS",
+   "350 g"
+  ],
+  [
+   350,
+   1.69,
+   "1 de Beste Honing vloeibaar",
+   "49807",
+   "350 g"
+  ],
+  [
+   350,
+   1.75,
+   "AH Honing",
+   "wi479788/ah-honing",
+   "350 g"
+  ]
+ ],
+ "lemon": [
+  "Lemon",
+  "Citroen",
+  0,
+  "pcs",
+  [
+   1.0,
+   0.59,
+   "Citroen met eetbare schil",
+   "1216156",
+   "Per stuk",
+   "aardappels-groente-fruit_fruit"
+  ],
+  [
+   1.0,
+   0.65,
+   "Citroen"
+  ],
+  [
+   4,
+   1.65,
+   "Jumbo Citroenen 500 g",
+   "jumbo-citroenen-500-g-764387STK",
+   "500 G"
+  ],
+  [
+   1,
+   0.49,
+   "Grote citroen",
+   "4594",
+   "Per stuk"
+  ],
+  [
+   1,
+   0.69,
+   "AH Citroen",
+   "wi230708/ah-citroen",
+   "per stuk"
+  ]
+ ],
+ "parsley": [
+  "Parsley",
+  "Peterselie",
+  0,
+  "g",
+  [
+   30.0,
+   0.99,
+   "Peterselie"
+  ],
+  [
+   30.0,
+   1.1,
+   "Peterselie"
+  ],
+  [
+   20,
+   1.35,
+   "Jumbo Platte Peterselie 20 g",
+   "jumbo-platte-peterselie-20-g-779305ZK",
+   "20 GRAM"
+  ],
+  [
+   30,
+   0.99,
+   "Peterselie krul",
+   "78697",
+   "30 g"
+  ],
+  [
+   30,
+   1.19,
+   "AH Peterselie",
+   "wi238970/ah-peterselie",
+   "30 g"
+  ]
+ ],
+ "can": [
+  "Chopped tomatoes",
+  "Tomatenblokjes",
+  2,
+  "g",
+  [
+   400.0,
+   0.44,
+   "Tomatenblokjes",
+   "1229073",
+   "400 g",
+   "soepen-sauzen-smaakmakers-conserven_groenteconserven"
+  ],
+  [
+   400.0,
+   1.29,
+   "Tomatenblokjes",
+   "126007",
+   "400 g"
+  ],
+  [
+   400,
+   0.33,
+   "Jumbo Tomatenblokjes 400 g",
+   "jumbo-tomatenblokjes-400-g-218376DS",
+   "400 g"
+  ],
+  [
+   400,
+   0.64,
+   "Bio+ Tomatenblokjes",
+   "74534",
+   "400 g"
+  ],
+  [
+   400,
+   0.59,
+   "AH Tomatenblokjes",
+   "wi30851/ah-tomatenblokjes",
+   "400 g"
+  ]
+ ],
+ "ginger": [
+  "Ginger",
+  "Gember",
+  0,
+  "g",
+  [
+   100.0,
+   0.75,
+   "Gember"
+  ],
+  [
+   200.0,
+   1.99,
+   "Bio gember",
+   "84623",
+   "200 g"
+  ],
+  [
+   100.0,
+   0.75,
+   "Gember"
+  ],
+  [
+   100.0,
+   0.75,
+   "Gember"
+  ],
+  [
+   150,
+   2.19,
+   "AH Biologisch Gember",
+   "wi104818/ah-biologisch-gember",
+   "150 g"
+  ]
+ ],
+ "curry": [
+  "Curry powder",
+  "Kerrie",
+  2,
+  "g",
+  [
+   45.0,
+   0.89,
+   "Kerrie"
+  ],
+  [
+   45.0,
+   0.53,
+   "Kerriekruiden",
+   "1205",
+   "45 g"
+  ],
+  [
+   40,
+   2.99,
+   "Verstegen Kerrie 40 g",
+   "verstegen-kerrie-40-g-237943STK",
+   "40 g"
+  ],
+  [
+   48,
+   0.72,
+   "1 de Beste Kerriepoeder",
+   "100686",
+   "48 g"
+  ],
+  [
+   49,
+   0.75,
+   "AH Kerrie gemalen",
+   "wi197972/ah-kerrie-gemalen",
+   "49 g"
+  ]
+ ],
+ "chili": [
+  "Chili paste",
+  "Sambal oelek",
+  2,
+  "g",
+  [
+   200.0,
+   1.15,
+   "Sambal_oelek"
+  ],
+  [
+   560.0,
+   1.99,
+   "Sambal Oelek",
+   "6607295",
+   "560 g"
+  ],
+  [
+   200,
+   0.99,
+   "Jumbo Sambal Oelek 200 g",
+   "jumbo-sambal-oelek-200-g-195809STK",
+   "200 g"
+  ],
+  [
+   200,
+   1.59,
+   "Conimex Sambal oelek",
+   "28871",
+   "200 g"
+  ],
+  [
+   280,
+   0.85,
+   "AH Sambal oelek",
+   "wi388294/ah-sambal-oelek",
+   "280 g"
+  ]
+ ],
+ "sesame": [
+  "Sesame seeds",
+  "Sesamzaad",
+  2,
+  "g",
+  [
+   50.0,
+   1.29,
+   "Sesamzaad"
+  ],
+  [
+   50.0,
+   1.39,
+   "Sesamzaad"
+  ],
+  [
+   44,
+   2.79,
+   "Verstegen Sesamzaad 44 g",
+   "verstegen-sesamzaad-44-g-143034POT",
+   "44 g"
+  ],
+  [
+   43,
+   2.59,
+   "Silvo Sesamzaad",
+   "1665",
+   "43 g"
+  ],
+  [
+   44,
+   2.79,
+   "Verstegen Sesamzaad",
+   "wi216622/verstegen-sesamzaad",
+   "44 g"
+  ]
+ ],
+ "udon": [
+  "Udon noodles",
+  "Udon noedels",
+  1,
+  "g",
+  [
+   300,
+   2.19,
+   "Udon noedels"
+  ],
+  [
+   300,
+   0.99,
+   "Udon noedels",
+   "149145",
+   "300 g"
+  ],
+  [
+   300,
+   1.79,
+   "Jumbo Udon Noodles 300 g",
+   "jumbo-udon-noodles-300-g-411788STK",
+   "300 g"
+  ],
+  [
+   300,
+   1.25,
+   "Ayuko Udon noedels",
+   "110635",
+   "300 g"
+  ],
+  [
+   300,
+   3.39,
+   "Saitaku Udon noodles",
+   "wi182990/saitaku-udon-noodles",
+   "300 g"
+  ]
+ ],
+ "napa": [
+  "Chinese cabbage",
+  "Chinese kool",
+  0,
+  "pcs",
+  [
+   1,
+   1.75,
+   "Chinese kool"
+  ],
+  [
+   1,
+   1.49,
+   "Chinese kool",
+   "8131413",
+   ""
+  ],
+  [
+   1,
+   1.95,
+   "Jumbo Chinese Kool 1 Stuk",
+   "jumbo-chinese-kool-1-stuk-285593STK",
+   ""
+  ],
+  [
+   1,
+   1.49,
+   "1 de Beste Chinese kool",
+   "4445",
+   "Per stuk"
+  ],
+  [
+   1,
+   1.65,
+   "AH Chinese kool",
+   "wi41186/ah-chinese-kool",
+   "per stuk"
+  ]
+ ],
+ "sour": [
+  "Sauerkraut",
+  "Zuurkool",
+  0,
+  "g",
+  [
+   500,
+   1.19,
+   "Zuurkool"
+  ],
+  [
+   500,
+   1.19,
+   "Zuurkool"
+  ],
+  [
+   250,
+   1.09,
+   "Jumbo Verse Zuurkool 250 g",
+   "jumbo-verse-zuurkool-250-g-212147STK",
+   "250 GRAM"
+  ],
+  [
+   500,
+   0.65,
+   "Zuurkool naturel",
+   "3461",
+   "500 g"
+  ],
+  [
+   500,
+   1.79,
+   "AH Biologisch Zuurkool",
+   "wi525272/ah-biologisch-zuurkool",
+   "500 g"
+  ]
+ ],
+ "aub": [
+  "Eggplant",
+  "Aubergine",
+  0,
+  "pcs",
+  [
+   1,
+   0.99,
+   "Aubergine"
+  ],
+  [
+   1,
+   0.89,
+   "Aubergine",
+   "82181",
+   ""
+  ],
+  [
+   1,
+   0.99,
+   "Jumbo Aubergine",
+   "jumbo-aubergine-302246STK",
+   ""
+  ],
+  [
+   1,
+   0.75,
+   "Aubergine",
+   "4465",
+   "Per stuk"
+  ],
+  [
+   1,
+   0.59,
+   "AH Aubergine",
+   "wi4180/ah-aubergine",
+   "per stuk"
+  ]
+ ],
+ "vermicelli": [
+  "Rice vermicelli",
+  "Mihoen",
+  1,
+  "g",
+  [
+   250,
+   1.59,
+   "Mihoen"
+  ],
+  [
+   800,
+   4.49,
+   "Mihoen",
+   "6605820",
+   "800 g"
+  ],
+  [
+   250,
+   1.69,
+   "Jumbo Mihoen 250 g",
+   "jumbo-mihoen-250-g-195428STK",
+   "250 g"
+  ],
+  [
+   250,
+   1.59,
+   "Mihoen"
+  ],
+  [
+   250,
+   1.49,
+   "AH Mihoen",
+   "wi553413/ah-mihoen",
+   "250 g"
+  ]
+ ],
+ "hoisin": [
+  "Hoisin sauce",
+  "Hoisinsaus",
+  2,
+  "ml",
+  [
+   200,
+   2.49,
+   "Hoisinsaus"
+  ],
+  [
+   200,
+   2.49,
+   "Hoisinsaus"
+  ],
+  [
+   200,
+   2.49,
+   "Hoisinsaus"
+  ],
+  [
+   250,
+   2.49,
+   "Kokki Djawa Hoisinsaus",
+   "95292",
+   "250 ml"
+  ],
+  [
+   175,
+   2.69,
+   "Conimex Woksaus hoisin",
+   "wi191724/conimex-woksaus-hoisin",
+   "175 ml"
+  ]
+ ],
+ "bok": [
+  "Bok choy",
+  "Paksoi",
+  0,
+  "pcs",
+  [
+   1,
+   1.69,
+   "Paksoi"
+  ],
+  [
+   1,
+   1.25,
+   "Paksoi",
+   "82973",
+   ""
+  ],
+  [
+   1,
+   1.59,
+   "Jumbo Paksoi 1 Stuk",
+   "jumbo-paksoi-1-stuk-221230STK",
+   ""
+  ],
+  [
+   1,
+   1.19,
+   "1 de Beste Paksoi",
+   "4441",
+   "Per stuk"
+  ],
+  [
+   1,
+   1.29,
+   "AH Paksoi",
+   "wi41219/ah-paksoi",
+   "per stuk"
+  ]
+ ],
+ "white": [
+  "White cabbage",
+  "Witte kool",
+  0,
+  "g",
+  [
+   1000,
+   1.69,
+   "Witte kool"
+  ],
+  [
+   1000,
+   1.49,
+   "Witte kool",
+   "82956",
+   ""
+  ],
+  [
+   1000,
+   1.99,
+   "Jumbo Biologische Witte Kool 1 Stuk",
+   "jumbo-biologische-witte-kool-1-stuk-159561STK",
+   ""
+  ],
+  [
+   1000,
+   1.49,
+   "Witte kool",
+   "71717",
+   "Per stuk"
+  ],
+  [
+   300,
+   1.99,
+   "AH Biologisch Witte kool",
+   "wi160716/ah-biologisch-witte-kool",
+   "300 g"
+  ]
+ ],
+ "cream": [
+  "Cooking cream",
+  "Kookroom",
+  3,
+  "ml",
+  [
+   250,
+   1.39,
+   "Kookroom"
+  ],
+  [
+   250,
+   0.97,
+   "Kookroom",
+   "69686",
+   "250 ml"
+  ],
+  [
+   200,
+   1.99,
+   "MinusL Kookroom 200 g",
+   "minusl-kookroom-200-g-214719PAK",
+   ""
+  ],
+  [
+   200,
+   1.69,
+   "Kookroom panna di cucina",
+   "117469",
+   "200 ml"
+  ],
+  [
+   250,
+   0.99,
+   "AH Kookroom",
+   "wi509631/ah-kookroom",
+   "250 ml"
+  ]
+ ],
+ "dill": [
+  "Dill",
+  "Dille",
+  0,
+  "g",
+  [
+   15,
+   1.29,
+   "Dille"
+  ],
+  [
+   15,
+   1.29,
+   "Dille"
+  ],
+  [
+   25,
+   1.35,
+   "Jumbo Dille 25 g",
+   "jumbo-dille-25-g-779291ZK",
+   "25 GRAM"
+  ],
+  [
+   15,
+   0.99,
+   "Dille",
+   "78691",
+   "15 g"
+  ],
+  [
+   15,
+   1.19,
+   "AH Dille",
+   "wi238966/ah-dille",
+   "15 g"
+  ]
+ ],
+ "leek": [
+  "Leek",
+  "Prei",
+  0,
+  "pcs",
+  [
+   1,
+   0.95,
+   "Prei"
+  ],
+  [
+   1,
+   0.55,
+   "Prei",
+   "82256",
+   ""
+  ],
+  [
+   1,
+   0.59,
+   "Jumbo Prei",
+   "jumbo-prei-543359STK",
+   ""
+  ],
+  [
+   1,
+   0.49,
+   "Prei",
+   "55927",
+   "Per stuk"
+  ],
+  [
+   1,
+   0.55,
+   "AH Prei",
+   "wi171425/ah-prei",
+   "per stuk"
+  ]
+ ],
+ "split": [
+  "Split peas",
+  "Spliterwten",
+  2,
+  "g",
+  [
+   500,
+   1.99,
+   "Biologische spliterwten",
+   "1238734",
+   "500 g",
+   "soepen-sauzen-smaakmakers-conserven_groenteconserven"
+  ],
+  [
+   500,
+   1.59,
+   "Spliterwten"
+  ],
+  [
+   1000,
+   1.99,
+   "Chan's Gele Spliterwten 1000 g",
+   "chan-s-gele-spliterwten-1000-g-593262ZK",
+   "1000 gram"
+  ],
+  [
+   500,
+   0.99,
+   "Brandwijk Spliterwten",
+   "22983",
+   "500 g"
+  ],
+  [
+   500,
+   2.39,
+   "Hak Spliterwten gedroogd",
+   "wi163791/hak-spliterwten-gedroogd",
+   "500 g"
+  ]
+ ],
+ "ham": [
+  "Diced ham",
+  "Hamblokjes",
+  4,
+  "g",
+  [
+   250,
+   3.25,
+   "Hamblokjes"
+  ],
+  [
+   300,
+   2.22,
+   "Hamblokjes",
+   "6602356",
+   "300 g"
+  ],
+  [
+   300,
+   2.39,
+   "Hamblokjes 300 g",
+   "hamblokjes-300-g-656348ZK",
+   "300 g"
+  ],
+  [
+   250,
+   1.95,
+   "Zalox Schouderhamblokjes",
+   "64534",
+   "250 g"
+  ],
+  [
+   250,
+   3.99,
+   "AH Hamblokjes",
+   "wi130251/ah-hamblokjes",
+   "250 g"
+  ]
+ ],
+ "crumb": [
+  "Breadcrumbs",
+  "Paneermeel",
+  1,
+  "g",
+  [
+   400,
+   1.39,
+   "Paneermeel"
+  ],
+  [
+   400,
+   0.74,
+   "Paneermeel",
+   "39783",
+   "400 g"
+  ],
+  [
+   150,
+   0.89,
+   "Jumbo Paneermeel Kruiden 150 g",
+   "jumbo-paneermeel-kruiden-150-g-302275DS",
+   "150 g"
+  ],
+  [
+   400,
+   0.74,
+   "Weltgold Paneermeel",
+   "593",
+   "400 g"
+  ],
+  [
+   150,
+   0.79,
+   "AH Paneermeel kruiden",
+   "wi164737/ah-paneermeel-kruiden",
+   "150 g"
+  ]
+ ],
+ "thigh": [
+  "Chicken thighs",
+  "Kipdijfilet",
+  4,
+  "g",
+  [
+   400,
+   4.89,
+   "Scharrelkipdijfilet",
+   "1215370",
+   "400 g",
+   "vlees-vis-vega_kip"
+  ],
+  [
+   400,
+   4.99,
+   "Kipdijfilet"
+  ],
+  [
+   380,
+   4.71,
+   "Jumbo Kipdijfilet ca. 380g",
+   "jumbo-kipdijfilet-ca-380g-790753KGR",
+   ""
+  ],
+  [
+   300,
+   7.05,
+   "Bio+ Kipdijfilet",
+   "112082",
+   "300 g"
+  ],
+  [
+   480,
+   6.24,
+   "AH Scharrel kipdijfilet",
+   "wi197231/ah-scharrel-kipdijfilet",
+   "ca. 480 g"
+  ]
+ ]
+}

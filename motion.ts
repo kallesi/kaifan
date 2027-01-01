@@ -32,13 +32,13 @@ export function centerChip(el: HTMLElement) {
   row.scrollTo({left,behavior:reduced.matches?'auto':'smooth'})
 }
 
-// Only the handle and photo capture vertical drags. Recipe text scrolls normally.
+// Only the handle captures drags. The photo and text scroll together.
 export function installSheet(sheet: HTMLDialogElement) {
   let drag: {id:number,y:number,time:number,delta:number}|undefined
   sheet.addEventListener('pointerdown', e=>{
     if (!mobile.matches || !e.isPrimary || e.button!==0 || sheet.scrollTop>0) return
     const target=e.target as Element
-    if (!target.closest('.grip,.hero') || target.closest('button')) return
+    if (!target.closest('.grip') || target.closest('button')) return
     drag={id:e.pointerId,y:e.clientY,time:e.timeStamp,delta:0}
     sheet.setPointerCapture(e.pointerId)
     sheet.classList.add('dragging')

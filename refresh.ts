@@ -1,5 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs'
-import {refreshLidl,type Prices} from './prices.ts'
+import {refreshPrices,type Prices} from './prices.ts'
 const file='prices.json'
 const prices:Prices=JSON.parse(readFileSync(file,'utf8'))
 function update(item:any,category:string){
@@ -21,7 +21,7 @@ async function refresh(){
   if(json)update(JSON.parse(json[1]),category)
   else console.warn('Using snapshot for',category)
  }
- console.log('Lidl matches',await refreshLidl(prices))
+ console.log('Checkjebon matches',await refreshPrices(prices))
  writeFileSync(file,JSON.stringify(prices,null,2))
 }
 refresh()
