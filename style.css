@@ -131,3 +131,9 @@ dialog.tabbing .close:focus-visible{outline:2px solid #a13218;outline-offset:2px
 }
 html,body,.chips,dialog{touch-action:pan-x pan-y}
 .search input{font-size:max(16px,1rem)}
+.storeLogo{display:flex;align-items:center;justify-content:center;height:34px;gap:3px;margin-bottom:3px}
+.storeLogo img{height:31px;width:31px;object-fit:contain;display:block;border-radius:5px}
+.storeNote{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.storeHeading .primary{flex-shrink:0}
+.storeHeading h2{flex:1}
+@media(max-width:420px){.storeHeading h2{font-size:18px}.stores button{font-size:13px}}

@@ -1,6 +1,6 @@
 import {cuisines,lazy,freeze,extraSteps,notes,pantry,workflow} from './extras'
 import {animate,pop,navigate,centerChip,installSheet} from './motion'
-import {refreshPrices,stores,storeIds,getPack,type Prices} from "./prices"
+import {refreshPrices,stores,storeIds,supermarkets,getPack,supermarketPack,type Prices} from "./prices"
 import {zh,dishes,foods,steps,translate} from './zh'
 import {meals} from './meals'
 import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
@@ -8,6 +8,7 @@ type Meal=typeof meals[number]
 type Entry={id:number,n:number,day?:string}
 type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],owned:string[],store:number}
 const state:State=JSON.parse(localStorage.kaifan||'null')||{saved:[],portions:2,cart:[],week:[],done:[],owned:[],store:0}
+if(state.store===1)state.store=2
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),modal=$('dialog') as HTMLDialogElement
 installSheet(modal)
@@ -26,8 +27,10 @@ const veggies='napa sour aub bok white leek broccoli cucumber edamame cabbage ca
 let selected:number[]=[],frozen=false
 let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
 let prices:Prices
-const pack=(k:string,s:number)=>getPack(prices[k],s)
-const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=pack(k,state.store||1);return Number(v)*p/q/2}))
+const logos:Record<number,string[]>={2:['lidl.svg','aldi.svg'],3:['jumbo.png'],4:['dirk.ico'],5:['ah.png'],6:['toko.svg']}
+const brand=(s:number)=>'<span class="storeLogo">'+(s===0?icon(ShoppingBasket,26):logos[s].map(f=>'<img alt="" src="logos/'+f+'">').join(''))+'</span>'
+const rateStore=()=>state.store===6?'Toko + Lidl/ALDI':stores[state.store||2]
+const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=supermarketPack(prices[k],state.store||2);return Number(v)*p/q/2}))
 const qty=(k:string,v:number)=>fmt(v)+' '+prices[k][3]
 const toggle=<T,>(a:T[],v:T)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
 let timer:number
@@ -124,7 +127,7 @@ function detail(){
  ${pantry(m,n)}
  <h3>How to cook</h3>${instructions(m).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
  ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
- <small>Estimates based on ingredient use at ${stores[state.store||1]}. Pack costs appear in your cart. Photos are illustrative.</small></section>`)
+ <small>Estimates based on ingredient use at ${rateStore()}. Pack costs appear in your cart. Photos are illustrative.</small></section>`)
 }
 function entry(e:Entry,i:number,week=false){
  const m=meals[e.id],a=week?'week':'cart'
@@ -182,32 +185,42 @@ function basket(){
  const totals:Record<string,number>={}
  for(const e of state.cart)for(const [k,v] of Object.entries(meals[e.id].ingredients))totals[k]=(totals[k]||0)+Number(v)*e.n/2
  return Object.entries(totals).map(([k,v])=>{
- const offers=storeIds.map(s=>{const [q,p,name,id,size]=pack(k,s),count=Math.ceil(v/q)
- return {s,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}})
- const best=offers.reduce((lowest,o,j)=>o.price<offers[lowest].price?j:lowest,0)
- const o=offers[state.store?state.store-1:best]
+ const offers=storeIds.flatMap(s=>{
+  const pack=getPack(prices[k],s)
+  if(!pack)return []
+  const [q,p,name,id,size]=pack,count=Math.ceil(v/q)
+  return [{s,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}]
+ })
+ const best=offers.reduce((a,b)=>a.price<b.price||a.price===b.price&&!a.estimate?a:b)
+ const o=offers.find(item=>item.s===state.store)??best
  let zone=prices[k][2]
- if(k==='salmon')zone=[1,3,5].includes(o.s)?5:4
- if(k==='shrimp')zone=[1,3].includes(o.s)?5:4
- if(k==='edamame'&&o.s>=3)zone=2
- return {k,v,offers,...o,zone,owned:state.owned.includes(k),checked:state.done.includes(k+o.s+'-'+o.count)}
+ if(k==='salmon')zone=[3,5].includes(o.s)?5:4
+ if(k==='shrimp')zone=[3].includes(o.s)?5:4
+ if(k==='edamame'&&o.s>=3&&o.s<=5)zone=2
+ return {k,v,offers,best,...o,zone,owned:state.owned.includes(k),checked:state.done.includes(k+o.s+'-'+o.count)}
  }).sort((a,b)=>a.zone-b.zone)
 }
 function cart(){
  const rows=basket(),list=rows.filter(r=>!r.owned)
- const total=(store:number)=>money(sum(list.map(r=>store?r.offers[store-1].price:r.price)))
+ const total=(s:number)=>money(sum(list.map(r=>(r.offers.find(x=>x.s===s)??r.best).price)))
+ const tokoItems=list.filter(r=>r.offers.some(x=>x.s===6))
+ const tokoTotal=money(sum(tokoItems.map(r=>r.offers.find(x=>x.s===6)!.price)))
+ const coverage=zh?'Lidl/ALDI 採用 Lidl 價格，ALDI 實價可能不同。':'Lidl/ALDI uses Lidl prices. ALDI shelf prices may differ.'
+ const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
+ const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
  main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):rows.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
  if(!rows.length){main.innerHTML+=`<section><h2>Your cart is empty</h2><p>Add a recipe or plan your week to build a shopping list.</p>${btn('reset','Find recipes','primary')}</section>`;return}
  if(!shopping)main.innerHTML+=`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>
- <div class="stores">${stores.map((s,i)=>btn('store:'+i,s+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
+ <div class="stores">${[0,...storeIds].map(i=>btn('store:'+i,brand(i)+(i===6?tokoLabel:stores[i])+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
+ <div class="storeNote">${coverage} ${state.store===6?tokoInfo:''}</div>
  <p>Estimated checkout totals for whole packs. Best mix picks the cheaper pack combination per item. Tap an item you already have to exclude it. ${btn('sources','Price details','link')}</p>
  ${rows.some(r=>r.owned)?'<h3>Already at home</h3>'+rows.filter(r=>r.owned).map(r=>btn('own:'+r.k,prices[r.k][0]+icon(X,14))).join(''):''}`
  else main.innerHTML+=`<div class="panel next">${icon(MapPin)} ${next?'Next · '+zones[next.zone]:'All picked up!'} <small>${active.filter(r=>r.checked).length} / ${active.length}</small></div>`
- for(const s of storeIds){
+ for(const s of (state.store===6?[6,...supermarkets]:storeIds)){
  const items=list.filter(r=>r.s===s)
  if(!items.length||shopping&&shopping!==s)continue
- main.innerHTML+=`<section class="panel"><div class="row"><h2>${stores[s]} · ${money(sum(items.map(r=>r.price)))}</h2>${shopping?'':btn('shop:'+s,'Start shop'+icon(ArrowRight,16),'primary')}</div>
+ main.innerHTML+=`<section class="panel"><div class="row storeHeading"><h2>${stores[s]} · ${money(sum(items.map(r=>r.price)))}</h2>${shopping?'':btn('shop:'+s,'Start shop'+icon(ArrowRight,16),'primary')}</div>
  ${items.map((r,i)=>{
  const alt=r.offers.filter(o=>o.s!==s).sort((a,b)=>a.price-b.price)[0]
  return (r.zone!==items[i-1]?.zone?'<h3>'+zones[r.zone]+'</h3>':'')+btn((shopping?'check:'+r.k+s+'-'+r.count:'own:'+r.k),`${shopping?'<b>'+(r.checked?icon(Check):'')+'</b>':''}<div>${r.count} × ${r.name.replaceAll('_',' ')}${r.size&&r.name.toLowerCase().replaceAll(' ','').includes(r.size.toLowerCase().replaceAll(' ',''))?'':' · '+r.size}<small>${zh?foods[prices[r.k][0]]:prices[r.k][0]} · Need ${qty(r.k,r.v)}${r.estimate?' · Estimated pack':''}</small>${shopping?'':'<small>'+stores[alt.s]+' '+money(alt.price)+(alt.estimate?' est.':'')+' · '+alt.count+' × '+alt.size+'</small>'}</div><strong>${money(r.price)}</strong>`,'item '+(shopping&&r.checked?'checked':''))
@@ -293,12 +306,13 @@ document.addEventListener('click',ev=>{
  el.innerText=zh?'更新中…':'Updating…'
  ;(el as HTMLButtonElement).disabled=true
  refreshPrices(prices).then(count=>{
- localStorage.kaifanOffers=JSON.stringify(Object.entries(prices).flatMap(([k,row])=>storeIds.slice(1).map(s=>[k,getPack(row,s),s])))
+ localStorage.kaifanOffers=JSON.stringify(Object.entries(prices).flatMap(([k,row])=>supermarkets.map(s=>[k,getPack(row,s),s])))
  modal.close();render();translate();toast(zh?'已更新 '+count+' 款包裝':count+' packs refreshed')
  }).catch(()=>{el.innerText=zh?'無法更新，重試':'Unavailable · Retry';(el as HTMLButtonElement).disabled=false})
  return
  }
- case 'sources':return show(`<section><h2>Pack prices</h2><p>Kaifan compares one representative pack per ingredient at each store. Prices come from <a href="https://www.aldi.nl/producten.html">ALDI NL</a> and <a href="https://www.checkjebon.nl">Checkjebon</a> for Lidl, Jumbo, Dirk and Albert Heijn. Missing packs use labelled estimates. Counts, loose produce weights and drained tuna yields are approximate.</p><p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新四間超市價格（約 10 MB）':'Refresh 4 stores (~10 MB)','primary')}</section>`)
+ case 'sources':{const tokoItems=basket().filter(r=>!r.owned&&prices[r.k][8]);return show(`<section><h2>Pack prices</h2><p>${zh?'Lidl/ALDI 採用 Lidl 的資料，並非 ALDI 的報價。四間超市的配對價格來自':'Lidl/ALDI uses Lidl listings as an estimate for ALDI. Refresh checks matched products at Lidl, Jumbo, Dirk and Albert Heijn via'} <a href="https://www.checkjebon.nl">Checkjebon</a>.</p><p>${zh?'亞洲超市採用東方行網店的價格快照，並不隨按鈕更新。':'Toko uses saved Amazing Oriental webshop prices. The refresh button does not update them.'}</p>
+ ${tokoItems.length?'<details><summary>'+(zh?'查看東方行商品':'View Toko products')+'</summary>'+tokoItems.map(r=>'<p><a target="_blank" rel="noopener" href="'+prices[r.k][8]![3]+'">'+prices[r.k][8]![2]+'</a></p>').join('')+'</details>':''}<p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新四間超市價格（約 10 MB）':'Refresh 4 stores (~10 MB)','primary')}</section>`)}
  }
  const expanded=page===3&&$('details')?.hasAttribute('open')
  modal.close();render()
@@ -309,7 +323,7 @@ document.addEventListener('click',translate)
 modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()}
 fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
  for(const [k,p,s=2] of JSON.parse(localStorage.kaifanOffers||localStorage.lidl||'[]')){
- const a=prices[k]&&getPack(prices[k],s)
+ const a=s>=2&&s<=5&&prices[k]&&getPack(prices[k],s)
  if(a&&a[3]&&a[3]===p[3]&&a[4]===p[4]&&Number.isFinite(p[1]))a[1]=p[1]
  }
  render();translate()}).catch(()=>main.innerText='Unable to load meals. Reconnect and refresh.')
