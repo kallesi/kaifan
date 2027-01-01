@@ -25,7 +25,7 @@ const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
 const chips=['All recipes','Extremely lazy','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian','Snacks']
 const emoji=['','🛋️','⚡','💪','🌱','🍱','🥢','🔥','🥬','🍎']
-const veggies='napa sour aub bok white leek broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
+const veggies='lettuce celery redonion napa sour aub bok white leek broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
 let selected:number[]=[],frozen=false
 let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
 let prices:Prices
@@ -50,16 +50,43 @@ function render(){
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
  ${btn('veg',icon(Carrot)+(veg?prices[veg][0]:'Vegetables')+icon(ChevronDown,16),veg?'on':'')}
  ${btn('filter',icon(SlidersHorizontal)+'Filters'+(sort||limit||selected.length||frozen?' •':''),sort||limit||selected.length||frozen?'on':'')}</div>
- <div class="chips">${btn('cuisine',(zh?'菜系':'Cuisine')+(selected.length?' · '+selected.length:'')+icon(ChevronDown,14),selected.length?'selected':'')}${btn('frozen','<span>❄️</span>Freezer friendly',frozen?'selected':'')}${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i&&(i>0||(!frozen&&!selected.length))?'selected':'')).join('')}</div><div id="grid"></div>`
+ <div class="chips">${btn('ideas',icon(Refrigerator,17)+(zh?'雪櫃煮意':'Cook from fridge'),fromFridge?'selected':'')}${btn('cuisine',(zh?'菜系':'Cuisine')+(selected.length?' · '+selected.length:'')+icon(ChevronDown,14),selected.length?'selected':'')}${btn('frozen','<span>❄️</span>Freezer friendly',frozen?'selected':'')}${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i&&(i>0||(!fromFridge&&!frozen&&!selected.length))?'selected':'')).join('')}</div>${fromFridge?`<div class="matchIntro"><span>${zh?'按現有食材佔餐費的比例排序。估價只計所需份量。':'Ranked by cost covered at home. Estimates cover only the quantities used.'}</span>${btn('manageFridge',zh?'管理雪櫃':'Edit fridge','link')}</div>`:''}<div id="grid"></div>`
  const input=$('input') as HTMLInputElement
  if(chip){const active=$('.chips [data-a="chip:'+chip+'"]'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
+}
+const aliases=(k:string)=>k==='grana'?'parmesan parmigiano 帕馬森 巴馬臣':''
+let fromFridge=false
+function fridgeMatch(m:Meal,servings:number){
+ const rows=Object.entries(m.ingredients).map(([k,v])=>{
+  const [size,price]=supermarketPack(prices[k],state.store||2)
+  const need=Number(v)*servings/2,have=Math.min(need,stock[k]?.have||0)
+  return {k,short:fmt(need-have),value:need*price/size,covered:have*price/size}
+ })
+ const total=sum(rows.map(r=>r.value)),covered=sum(rows.map(r=>r.covered))
+ const missing=rows.filter(r=>r.short>0).sort((a,b)=>(b.value-b.covered)-(a.value-a.covered))
+ const used=rows.filter(r=>r.covered>0).sort((a,b)=>b.covered-a.covered)
+ return {share:covered/total,missing,used,remaining:Math.max(0,total-covered)}
+}
+function matchSummary(m:Meal,servings:number,full=false){
+ if(!fromFridge)return ''
+ const {share,missing,used,remaining}=fridgeMatch(m,servings)
+ const top=used.slice(0,3).map(r=>picture(r.k)).join('')
+ const line=missing.length?(share<0.01?'&lt;1':Math.min(99,Math.round(share*100)))+(zh?'% 食材費用已涵蓋':'% of cost covered'):(zh?'食材已齊備':'All groceries on hand')
+ const short=missing.map(r=>titleOf(r.k)+(full?' '+qty(r.k,r.short):''))
+ return `<div class="matchBox${share<0.25?' lowCoverage':''}"><div>${top}<strong>${line}</strong></div>
+ ${missing.length?`<small>${zh?'尚欠':'Missing'} · ${(full?short:short.slice(0,2)).join(zh?'、':', ')}${!full&&short.length>2?' +'+(short.length-2):''}</small>
+ <small>${zh?'所欠用量估價':'Cost of missing quantities'} ≈ ${money(remaining)}</small>`:''}</div>`
 }
 function results(){
  const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg])&&(!limit||cost(m)<=limit)&&
  (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
  [true,!!lazy[m.id],m.time<=20,m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.name,m.name.replaceAll(' ',''),m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ if(fromFridge&&page!==1){
+  const ranked=list.map(m=>({m,...fridgeMatch(m,state.portions)})).filter(r=>r.used.length)
+  return ranked.sort((a,b)=>b.share-a.share||a.remaining-b.remaining||a.m.time-b.m.time).map(r=>r.m)
+ }
  if(day.endsWith(' Snack')&&!sort)list.sort((a,b)=>Number(b.flags.includes('S'))-Number(a.flags.includes('S')))
  return sort===1?list.sort((a,b)=>cost(a)-cost(b)):sort===2?list.sort((a,b)=>a.time-b.time):sort===3?list.sort((a,b)=>b.protein-a.protein):list
 }
@@ -67,7 +94,11 @@ const heart=(m:Meal)=>btn('save:'+m.id,icon(Heart,21),'heart '+(state.saved.incl
 const stats=(m:Meal)=>`<div class="stats">${icon(Dumbbell,17)}${m.protein}g protein <i></i>${icon(Flame,17)}${m.kcal} kcal</div>`
 function grid(){
  const list=results()
- $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
+ if(fromFridge&&!list.length){
+  $('#grid').innerHTML='<section><h2>'+(zh?'未有配對食譜':'No fridge matches yet')+'</h2><p>'+(zh?'加入家中食材或重設篩選。':'Add what you have at home or clear your filters.')+'</p>'+btn('manageFridge',zh?'管理雪櫃':'Edit fridge','primary')+btn('reset','Browse all recipes','link')+'</section>'
+  return
+ }
+ $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}${matchSummary(m,state.portions)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
 document.addEventListener('keydown',e=>{if(e.key==='Tab')modal.classList.add('tabbing')},true)
 document.addEventListener('pointerdown',()=>modal.classList.remove('tabbing'),true)
@@ -105,7 +136,7 @@ function instructions(m:Meal,n:number,chinese=zh){
  const g=m.ingredients,s=[];if(chinese)return steps(m.id,m.key,g,n)
  if(g.rice)s.push('Use cooked rice. For fresh rice, rinse the dry amount listed and follow your rice cooker markings. Allow an extra 15–30 minutes.')
  if(g.potato)s.push(m.id===44||m.id===39?'Dice potatoes into 2 cm cubes. Boil in salted water for 12–15 minutes until fork-tender.':'Cut potatoes into thin wedges, toss with the measured oil and salt. Air-fry at 200°C for 18–22 minutes, shaking halfway. Cook in batches if crowded.')
- if(g.noodle||g.pasta)s.push('Boil '+(g.noodle?'noodles':'spaghetti')+' following the pack time. Save a cup of cooking water and drain.')
+ if(g.noodle||g.pasta||g.mac)s.push('Boil '+(g.noodle?'noodles':g.mac?'macaroni':'spaghetti')+' following the pack time. Save a cup of cooking water and drain.')
  if(g.green||g.broccoli||g.peas||g.edamame)s.push('Boil '+(g.green?'trimmed green beans for 10–12 minutes':g.broccoli?'small broccoli florets for 3–4 minutes':'the frozen vegetables for the time on the pack until piping hot')+' and drain.')
  const cook:Record<string,string>={
  chicken:'Dice chicken into 2 cm pieces. Pan-fry in the measured oil over medium-high heat for 7–10 minutes, turning until golden and cooked through (75°C inside).',
@@ -120,7 +151,7 @@ function instructions(m:Meal,n:number,chinese=zh){
  return s
 }
 function ingredients(m:Meal,n:number,showStock=false){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
  ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${pantry(m,n)}
 `
@@ -132,7 +163,7 @@ function detail(){
  <div class="row"><strong>Servings</strong>${stepper('n',n)}</div>
  ${btn('cook',icon(ChefHat)+(guide.matching(current,n)?(zh?'繼續烹調':'Resume cooking'):(zh?'跟着煮':'Start cooking')),'primary startCook')}
  <div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
- ${workflow(m,n)}${notes(m.id)}
+ ${matchSummary(m,n,true)}${workflow(m,n)}${notes(m.id)}
  ${ingredients(m,n)}
  <h3>How to cook</h3>${instructions(m,n).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
  ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
@@ -216,7 +247,7 @@ function stockTabs(){
 }
 function stockPage(){
  const totals=demand()
- main.innerHTML+=`<div class="search"><label>${icon(Search)}<input id="findFood" type="search" placeholder="${zh?'搜尋食材或荷蘭文名稱':'Search groceries or Dutch names'}" aria-label="${zh?'搜尋食材':'Find groceries'}"></label></div>
+ main.innerHTML+=`${btn('ideas',icon(ChefHat)+(zh?'雪櫃煮意':'Cook from fridge')+icon(ArrowRight,18),'fridgeIdeas')}<div class="search"><label>${icon(Search)}<input id="findFood" type="search" placeholder="${zh?'搜尋食材或荷蘭文名稱':'Search groceries or Dutch names'}" aria-label="${zh?'搜尋食材':'Find groceries'}"></label></div>
  <div class="chips stockFilters">${(zh?['全部','要補貨','家中有','餐單所需']:['All','Stock up','In stock','For meals']).map((s,i)=>btn('filterStock:'+i,s,i===stockFilter?'selected':'')).join('')}</div>
  <div id="stockGrid"></div>`
  const input=$('#findFood') as HTMLInputElement
@@ -224,7 +255,7 @@ function stockPage(){
   const groups=zones.map(()=>[] as string[])
   for(const [k,[en,nl,zone]] of Object.entries(prices)){
    const need=totals[k]||0,{v,have,goal}=balance(k,need)
-   if(![true,v>0,have>0,need>0][stockFilter]||![en,nl,foods[en]].join(' ').toLowerCase().includes(stockQuery.trim().toLowerCase()))continue
+   if(![true,v>0,have>0,need>0][stockFilter]||![en,nl,foods[en],aliases(k)].join(' ').toLowerCase().includes(stockQuery.trim().toLowerCase()))continue
    groups[zone].push(btn('stock:'+k,picture(k)+'<span>'+titleOf(k)+'<small>'+nl+'</small></span><strong>'+(have||goal?qty(k,have):'+ '+(zh?'數量':'Set amount'))+'</strong>'+(goal?'<meter min="0" max="'+goal+'" value="'+Math.min(goal,have)+'"></meter><small>'+(v?(zh?'欠 ':'Short ')+qty(k,v):(zh?'足夠':'Enough'))+'</small>':''),'foodTile '+(v?'short':'')))
   }
   $('#stockGrid').innerHTML=groups.map((g,i)=>g.length?'<h3>'+zones[i]+'</h3><div class="foodGrid">'+g.join('')+'</div>':'').join('')||'<p>'+(stockQuery?(zh?'找不到食材':'No matching groceries'):stockFilter===1?(zh?'沒有需要補貨的食材':'Nothing to top up'):(zh?'在「全部」選擇食材或加入餐單。':'Choose groceries in All or add meals to your cart.') )+'</p>'
@@ -351,7 +382,7 @@ function cart(){
  }).join('')}</section>`
  }
 }
-function reset(){selected=[];frozen=false;chip=limit=sort=0;query=protein=veg='';page=0}
+function reset(){fromFridge=false;selected=[];frozen=false;chip=limit=sort=0;query=protein=veg='';page=0}
 function change(v:number,d:number){return Math.max(1,Math.min(12,v+d))}
 document.addEventListener('click',ev=>{
  const el=(ev.target as HTMLElement).closest<HTMLElement>('[data-a]')
@@ -368,19 +399,24 @@ document.addEventListener('click',ev=>{
    return
   }
   positions[page]=shopping||day?0:scrollY
-  page=i;day='';shopping=0
+  page=i;day='';shopping=0;fromFridge=false
   render();translate()
   scrollTo(0,positions[i]||0)
   navigate(previous,i)
   return
  }
+ case 'manageFridge':page=3;fridge=true;shopping=0;stockQuery='';stockFilter=0;day='';scrollTo(0,0);break
+ case 'ideas':
+  if(page===3){reset();fromFridge=true;scrollTo(0,0)}
+  else fromFridge=!fromFridge
+  sort=0;break
  case 'reset':reset();break
  case 'cuisine':return cuisinePicker()
  case 'selectCuisine':selected=toggle(selected,i);render();return cuisinePicker()
  case 'clearCuisine':selected=[];render();return cuisinePicker()
  case 'freezerFilter':frozen=!frozen;render();return filters()
  case 'frozen':frozen=!frozen;render();return
- case 'chip':chip=i;if(!chip){selected=[];frozen=false;render();return}document.querySelectorAll('.chips [data-a^="chip:"]').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
+ case 'chip':chip=i;if(!chip){fromFridge=false;selected=[];frozen=false;render();return}document.querySelectorAll('.chips [data-a^="chip:"]').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
  animate($('#grid'),[{opacity:.4,translate:'0 8px'},{opacity:1,translate:'0 0'}])
  return
  case 'protein':return picker('Choose protein',['',...new Set(meals.filter(m=>!needsMeat(day)||meat(m)).map(m=>m.type).filter(x=>x!=='Vegetables'))],'p',protein)
@@ -388,10 +424,10 @@ document.addEventListener('click',ev=>{
  case 'p':protein=v;break
  case 'v':veg=v;break
  case 'filter':return filters()
- case 'sort':sort=i;render();return filters()
+ case 'sort':sort=i;fromFridge=false;render();return filters()
  case 'limit':limit=i;render();return filters()
  case 'portion':return show('<section><h2>Default servings</h2><p>For new meals and cart additions</p>'+stepper('portionN',state.portions)+'<hr>'+btn('update',icon(RefreshCw,17)+(zh?'更新應用程式':'Update app'))+'</section>')
- case 'portionN':state.portions=change(state.portions,i);persist();header();el.closest('.step')!.outerHTML=stepper('portionN',state.portions);return
+ case 'portionN':state.portions=change(state.portions,i);persist();header();if(fromFridge&&(page===0||page===2)){grid();translate()}el.closest('.step')!.outerHTML=stepper('portionN',state.portions);return
  case 'save':state.saved=toggle(state.saved,i);persist()
  document.querySelectorAll('[data-a="save:'+i+'"]').forEach(button=>{
   button.classList.toggle('liked',state.saved.includes(i))

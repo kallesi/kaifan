@@ -5,7 +5,7 @@ import {animate} from './motion'
 
 type Meal=typeof meals[number]
 type Alarm={duration:number,remaining:number,end:number|null,done:boolean}
-type Session={id:number,n:number,index:number,checked:number[],lastStore?:number,trip?:{store:number,picked:string[]},alarms:Record<number,Alarm>}
+type Session={id:number,n:number,index:number,checked:number[],ingredientKeys?:string[],lastStore?:number,trip?:{store:number,picked:string[]},alarms:Record<number,Alarm>}
 type Source={
  cookTrip:(m:Meal,n:number,checked:number[],store?:number,picked?:string[])=>{launch:string,html:string,s:number,count:number,unpack:()=>number[],bought:number}
  useStock:(id:number,n:number)=>{message:string,apply:()=>void}|undefined
@@ -55,10 +55,23 @@ export function cooking(source:Source){
  document.body.append(dialog,dock)
  let session:Session|undefined=JSON.parse(localStorage.getItem(key)||'null')||undefined
  if(session&&!meals[session.id])session=undefined
+ // Older sessions used row positions, including pantry rows after the groceries.
+ // Prevent a checked seasoning from hiding a newly added grocery.
+ if(session){
+  const {id,checked,ingredientKeys}=session
+  const keys=Object.keys(meals[id].ingredients)
+  if(ingredientKeys){
+   session.checked=checked.map(i=>i<ingredientKeys.length?keys.indexOf(ingredientKeys[i]):keys.length+i-ingredientKeys.length).filter(i=>i>=0)
+  }else{
+   const previousCounts=[8,6,7,7,7,7,6,6,6,7,6,5,5,5,5,5,5,6,6,5,5,5,5,5,6,5,6,5,6,6,5,4,5,5,4,5,5,6,4,5,5,5,5,5,5,6,5,5,8,9,10,8,7,6,6,6,7,7,6,6,6,6,6,4,5,4,5,6,4,3,3]
+   const replaced:Record<number,number>={12:1,18:5,19:1,25:2,36:1,42:2}
+   session.checked=checked.filter(i=>i<previousCounts[id]&&i!==replaced[id])
+  }
+ }
  let wake:WakeLockSentinel|undefined
  let audio:AudioContext|undefined
  let ticker:number|undefined
- const save=()=>session?localStorage.setItem(key,JSON.stringify(session)):localStorage.removeItem(key)
+ const save=()=>session?localStorage.setItem(key,JSON.stringify({...session,ingredientKeys:Object.keys(meals[session.id].ingredients)})):localStorage.removeItem(key)
  const button=(action:string,text:string,label='',cls='')=>`<button data-cook="${action}" class="${cls}" ${label?'aria-label="'+label+'"':''}>${text}</button>`
  const alarms=()=>Object.entries(session?.alarms||{}).map(([k,a])=>({i:Number(k),a}))
  async function keepAwake(){

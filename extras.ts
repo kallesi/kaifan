@@ -73,7 +73,6 @@ export function pantry(m:Meal,n:number){
  line(t('Fine salt','幼鹽'),salt?measure(salt/16)+tsp+' ≈ '+salt+turns:t('0 · no added salt','0 · 不用加鹽'))+
  line(t('Black pepper','黑胡椒'),measure(pepper/32)+tsp+' ≈ '+pepper+turns)+
  (oil?line(t('Cooking oil','食油'),oil*5+' ml · '+oil+tsp):'')+
- (id===1?line(t('Butter','牛油'),5*n+' g'):'')+
  (fluid?line(t('Water for sauce','醬汁用水'),(id===62?40:15)*n+' ml'):'')+
  '<p>'+t('Total for the whole recipe. Divide oil between cooking steps. Stir seasoning in before serving. Grinder output varies, so use the spoon measure when possible.','以上為全份用量。食油分次使用，上桌前拌入調味料。研磨器出量不一，建議以量匙為準。')+'</p>'
 }
@@ -84,7 +83,7 @@ export function workflow(m:Meal,n:number){
  if(g.rice&&id!==60&&id!==56) tips.push(t('Start the rice cooker first or use cooked rice. Make the topping while the rice cooks.','先用電飯煲煮飯或用熟飯。煮飯時同步做配菜。'))
  if(g.potato&&id<48&&id!==44&&id!==39)tips.push(t('Start the wedges first. Cook the protein in a pan during the last 10 minutes.','先氣炸薯角，最後十分鐘用平底鑊煮肉或魚。'))
  if(id===39)tips.push(t('Run one air-fryer basket for meatballs. Boil potato chunks 15 minutes instead of air-frying wedges.','氣炸鍋只做肉丸，同時薯仔切塊烚十五分鐘，不用氣炸。'))
- if(g.noodle||g.pasta||g.vermicelli)tips.push(t('Heat noodle water first. Prep the sauce while it heats and time the noodles to finish with the sauce.','先煲水，等水滾時準備醬汁，按包裝時間倒推下麵時間，與醬汁同時完成。'))
+ if(g.noodle||g.pasta||g.mac||g.vermicelli)tips.push(t('Heat noodle water first. Prep the sauce while it heats and time the noodles to finish with the sauce.','先煲水，等水滾時準備醬汁，按包裝時間倒推下麵時間，與醬汁同時完成。'))
  if(id===59)tips.push(t('Pulse mushrooms and ginger first, then pulse cold diced pork in the food processor to mince. Wash all parts after raw meat.','攪拌機先切碎蘑菇和薑，再用點動模式攪碎冷豬肉粒。接觸生肉後徹底清洗。'))
  else if(g.cabbage||g.white||g.onion&&g.carrot||id===62)tips.push(t('Use the food processor to shred or pulse the vegetables before cooking. Keep ingredients with different cooking times separate.','用食物處理器切絲或點動切碎蔬菜，煮食時間不同的材料分開放。'))
  if(g.udon)tips.push(t('Use a pot for the broth and a pan for the protein at the same time. Skip noodles entirely on freezer prep day.','湯鍋煮湯同時用平底鑊煎主料。冷凍備餐當天不用煮烏冬。'))
