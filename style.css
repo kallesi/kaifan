@@ -302,7 +302,7 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .trip .storeLogo{max-width:60px}
 .trip .item{gap:7px;font-size:15px}
 .trip .item small{font-size:13px}
-.trip .item.checked b{color:white;background:#287553;border-color:#287553}
+.trip .item[aria-pressed=true] b{color:white;background:#287553;border-color:#287553}
 .cookBottom button:disabled{opacity:.5}
 .fridgeIdeas{width:100%;margin-bottom:14px;max-width:510px;background:#e6f3e7;color:#23593a;border-color:#cfe4d2}
 .fridgeIdeas svg:last-child{margin-left:auto}

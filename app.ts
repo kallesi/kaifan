@@ -8,8 +8,10 @@ import {meals} from './meals'
 import {Refrigerator,RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
 type Meal=typeof meals[number]
 type Entry={id:number,n:number,day?:string}
-type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],owned:string[],store:number}
+type State={saved:number[],portions:number,cart:Entry[],extras:(Entry & {k:string})[],week:Entry[],done:string[],owned:string[],store:number}
 const state:State=JSON.parse(localStorage.kaifan||'null')||{saved:[],portions:2,cart:[],week:[],done:[],owned:[],store:0}
+state.extras??=[]
+const cartCount=()=>state.cart.length+state.extras.length
 if(state.store===1)state.store=2
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),modal=$('dialog') as HTMLDialogElement
@@ -38,9 +40,13 @@ const qty=(k:string,v:number)=>fmt(v)+' '+(k==='microwave'?(zh?'袋':v===1?'bag'
 const toggle=<T,>(a:T[],v:T)=>a.includes(v)?a.filter(x=>x!==v):[...a,v]
 let timer:number
 function toast(t:string){$('#toast').innerText=t;$('#toast').className='show';clearTimeout(timer);timer=window.setTimeout(()=>$('#toast').className='',2300)}
-function persist(){localStorage.kaifan=JSON.stringify(state)}
+function persist(){
+ // A full meal already includes any individual items selected for it.
+ state.extras=state.extras.filter(x=>meals[x.id]?.ingredients[x.k]&&!state.cart.some(e=>e.id===x.id&&e.n===x.n))
+ localStorage.kaifan=JSON.stringify(state)
+}
 function header(){
- $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===4&&state.cart.length?`<sup>${state.cart.length}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('update',icon(RefreshCw,17),'update',zh?'更新應用程式':'Update app')}${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
+ $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===4&&cartCount()?`<sup>${cartCount()}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('update',icon(RefreshCw,17),'update',zh?'更新應用程式':'Update app')}${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
 }
 function render(){
  persist();header()
@@ -270,6 +276,8 @@ const titleOf=(k:string)=>zh?foods[prices[k][0]]:prices[k][0]
 function demand(){
  const totals:Record<string,number>={}
  for(const e of state.cart)for(const [k,v] of Object.entries(meals[e.id].ingredients))totals[k]=(totals[k]||0)+Number(v)*e.n/2
+ // Use full recipe quantities here. balance() subtracts fridge stock once.
+ for(const {id,n,k} of state.extras)totals[k]=(totals[k]||0)+Number(meals[id].ingredients[k])*n/2
  return totals
 }
 function balance(k:string,planned:number){
@@ -407,6 +415,7 @@ function useStock(id:number,n:number){
   (entry?(zh?'，並從購物車移除一份相同餐單。':' and remove one matching meal from your cart.'):(zh?'。':'.'))
  return {message,apply(){
   for(const [k,v] of used)setStock(k,Math.max(0,fmt(stock[k].have-Number(v)*n/2)))
+  state.extras=state.extras.filter(x=>x.id!==id||x.n!==n)
   if(entry)state.cart=state.cart.filter(e=>e!==entry)
   render();translate();toast(zh?'已更新雪櫃':'Fridge updated')
  }}
@@ -434,7 +443,6 @@ function packRow(k:string,v:number,have:number,store:number){
  return {k,v,have,offers,best,...o,zone,owned:v===0,checked:state.done.includes(k+o.s+'-'+o.count)}
 }
 function cookTrip(m:Meal,n:number,checked:number[],store=0,picked:string[]=[]){
- const keys=Object.keys(m.ingredients)
  const missing=Object.entries(m.ingredients).flatMap(([k,v],i)=>{
   const have=stock[k]?.have||0,short=fmt(+v*n/2-have)
   return checked.includes(i)||short<=0?[]:[{k,have,v:short}]
@@ -447,24 +455,27 @@ function cookTrip(m:Meal,n:number,checked:number[],store=0,picked:string[]=[]){
  }).sort((a,b)=>a.total-b.total)
  const selected=options.find(o=>o.s===store)??options[0]
  const {rows,s,total}=selected
- const bought=rows.filter(r=>picked.includes(r.k))
+ const chosen=rows.filter(r=>picked.includes(r.k))
  const count=rows.length
  const launch=count?`<button class="tripLaunch" data-cook="shop">${icon(ShoppingBasket)}${zh?'購買缺少的食材':'Shop missing items'} · ${count}${icon(ChevronRight,17)}</button>
  <small>${zh?'已扣除雪櫃存量和已勾選的食材。':'Excludes checked items and subtracts fridge stock.'}</small>`:`<small class="tripReady">${icon(Check,16)}${zh?'食材已齊備':'All ingredients covered'}</small>`
- const html=`<div class="stepTag">${zh?'一次買齊':'One store'} · ${bought.length} / ${count}</div>
+ const html=`<div class="stepTag">${zh?'一次買齊':'One store'} · ${chosen.length} / ${count}</div>
  <h2 tabindex="-1">${zh?'購買缺少的食材':'Shop missing items'}</h2>
  <div class="row tripChoice">${brand(s)}<strong>${stores[s]} · ${money(total)}</strong>
  <button data-cook="stores">${zh?'轉店':'Change'}${icon(ChevronDown,15)}</button></div>
  <div class="tripOptions" hidden>${options.map(o=>`<button data-cook="choose:${o.s}" class="${s===o.s?'selected':''}">${brand(o.s)}${stores[o.s]}<strong>${money(o.total)}</strong></button>`).join('')}</div>
  <small>${rows.some(r=>r.k==='xanthan')?gumNote+' ':''}${options.length>1&&s===options[0].s?(zh?'最低整單估價。':'Lowest estimated total. '):''}${zh?'整包估價，分店存貨或有不同。':'Whole packs. Stock varies by branch.'}${s===2?(zh?'採用 Lidl 價格。':' Uses Lidl prices.') :''}</small>
  ${rows.map((r,i)=>`${rows[i-1]?.zone===r.zone?'':'<h3>'+zones[r.zone]+'</h3>'}
- <button data-cook="pick:${r.k}" aria-pressed="${picked.includes(r.k)}" class="item ${picked.includes(r.k)?'checked':''}"><b>${picked.includes(r.k)?icon(Check,17):''}</b>${picture(r.k)}<div>${titleOf(r.k)} · ${qty(r.k,r.v)}<small>${r.count} × ${r.name.replaceAll('_',' ')} · ${r.size}${r.estimate?(zh?' · 估算包裝':' · Estimated pack'):''}</small></div><strong>${money(r.price)}</strong></button>`).join('')}`
- function unpack(){
-  for(const r of bought)setStock(r.k,fmt(r.have+r.q*r.count))
-  render();translate()
-  return bought.map(r=>keys.indexOf(r.k))
+ <button data-cook="pick:${r.k}" aria-pressed="${picked.includes(r.k)}" class="item"><b>${picked.includes(r.k)?icon(Check,17):''}</b>${picture(r.k)}<div>${titleOf(r.k)} · ${qty(r.k,r.v)}<small>${r.count} × ${r.name.replaceAll('_',' ')} · ${r.size}${r.estimate?(zh?' · 估算包裝':' · Estimated pack'):''}</small></div><strong>${money(r.price)}</strong></button>`).join('')}`
+ function addToCart(){
+  for(const {k} of chosen){
+   if(!state.extras.some(x=>x.id===m.id&&x.n===n&&x.k===k))state.extras.push({id:m.id,n,k})
+  }
+  state.store=s
+  page=4;shopping=0;day='';fromFridge=false
+  render();translate();scrollTo(0,0)
  }
- return {launch,html,s,count,unpack,bought:bought.length}
+ return {launch,html,s,count,addToCart,chosen:chosen.length}
 }
 function cart(){
  const rows=basket(),list=rows.filter(r=>!r.owned)
@@ -475,9 +486,11 @@ function cart(){
  const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
  const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
- main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):state.cart.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
+ main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):cartCount()?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
  if(!rows.length){main.innerHTML+=`<section><h2>Your cart is empty</h2><p>Add a recipe or plan your week to build a shopping list.</p>${btn('reset','Find recipes','primary')}</section>`;return}
  if(!shopping)main.innerHTML+=(state.cart.length?`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>`:'')+`
+ ${state.extras.length?`<details class="panel"><summary>${zh?'烹調時加入的食材':'Items from cooking'} · ${state.extras.length}</summary>
+ ${state.extras.map(({k,id,n},i)=>`<div class="row"><span>${titleOf(k)}<small> · ${zh?dishes[id][0]:meals[id].name} × ${n}</small></span>${btn('extraDel:'+i,icon(Trash2,16),'',zh?'移除'+titleOf(k):'Remove '+titleOf(k))}</div>`).join('')}</details>`:''}
  <div class="stores">${[0,...storeIds].map(i=>btn('store:'+i,brand(i)+(i===6?tokoLabel:stores[i]+(i&&list.some(r=>!r.offers.some(x=>x.s===i))?' + mix':''))+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
  <div class="storeNote">${coverage} ${state.store===6?tokoInfo:''}</div>
  <p>${zh?'已扣除家中存量，按整包估價。點選食材更新數量。':'Whole packs after subtracting home stock. Tap a grocery to edit your supply.'} ${btn('sources','Price details','link')}</p>
@@ -579,6 +592,7 @@ document.addEventListener('click',ev=>{
  case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=4;scrollTo(0,0);break
  case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===4)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
+ case 'extraDel':state.extras.splice(i,1);break
  case 'weekDel':case 'cartDel':(a==='weekDel'?state.week:state.cart).splice(i,1);break
  case 'shop':shopping=i;scrollTo(0,0);break
  case 'store':state.store=i;break
@@ -593,12 +607,13 @@ document.addEventListener('click',ev=>{
  case 'unpack':{
   const bought=basket().filter(r=>r.s===shopping&&r.checked&&r.v)
   for(const r of bought)setStock(r.k,fmt(r.have+r.count*r.q))
+  state.extras=state.extras.filter(x=>!bought.some(r=>r.k===x.k))
   shopping=0;scrollTo(0,0);toast(zh?'已加入雪櫃':'Added to fridge');break
  }
 
  case 'check':state.done=toggle(state.done,v);break
  case 'clear':return show('<section><h2>Clear shopping cart?</h2><p>Your week and saved recipes will stay.</p>'+btn('empty','Clear cart','primary')+'</section>')
- case 'empty':state.cart=[];state.done=[];state.owned=[];break
+ case 'empty':state.cart=[];state.extras=[];state.done=[];state.owned=[];break
  case 'refresh':{
  el.innerText=zh?'更新中…':'Updating…'
  ;(el as HTMLButtonElement).disabled=true

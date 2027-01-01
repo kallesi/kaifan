@@ -10,7 +10,7 @@ type Session={id:number,n:number,index:number,checked:number[],ingredientKeys?:s
 type Source={
  refresh:()=>void
  frozenAt:(id:number)=>string
- cookTrip:(m:Meal,n:number,checked:number[],store?:number,picked?:string[])=>{launch:string,html:string,s:number,count:number,unpack:()=>number[],bought:number}
+ cookTrip:(m:Meal,n:number,checked:number[],store?:number,picked?:string[])=>{launch:string,html:string,s:number,count:number,addToCart:()=>void,chosen:number}
  useStock:(id:number,n:number)=>{message:string,apply:()=>void}|undefined
  instructions:(m:Meal,n:number,chinese:boolean)=>string[]
  ingredients:(m:Meal,n:number)=>string
@@ -166,7 +166,7 @@ export function cooking(source:Source){
     ${all.map(({i,a})=>alarmCard(i,a)).join('')}
     ${shopping?`<div class="cookCopy trip">${shop.html}</div></div>
     <div class="cookBottom">${button('return',icon(ArrowLeft,18)+t('Back','返回'))}
-     <button class="primary" data-cook="unpack" ${shop.bought?'':'disabled'}>${t('Add to fridge','加入雪櫃')} · ${shop.bought}</button></div>`:`
+     <button class="primary" data-cook="addToCart" ${shop.chosen?'':'disabled'}>${t('Add to cart','加入購物車')} · ${shop.chosen}</button></div>`:`
     <div class="cookCopy">
     <div class="stepTag">${i?stepLabel(i)+' / '+steps.length:t('Before you start','開始前')}</div>
     ${i?`<h2 tabindex="-1">${step.text}</h2>
@@ -267,12 +267,16 @@ export function cooking(source:Source){
     session.trip.picked=list.includes(value)?list.filter(k=>k!==value):[...list,value]
     break
    }
-   case 'unpack':case 'return':{
-    if(action==='return'&&session.trip?.picked.length&&!confirm(t('Go back without adding the picked packs?','不加入已選商品並返回？')))return
-    if(action==='unpack'&&session.trip){
-     const {store,picked}=session.trip
-     session.checked.push(...source.cookTrip(meals[session.id],session.n,session.checked,store,picked).unpack())
-    }
+   case 'addToCart':{
+    if(!session.trip)return
+    const {store,picked}=session.trip
+    const trip=source.cookTrip(meals[session.id],session.n,session.checked,store,picked)
+    if(!trip.chosen)return
+    delete session.trip
+    save();dialog.close();trip.addToCart();return
+   }
+   case 'return':{
+    if(session.trip?.picked.length&&!confirm(t('Go back without adding the selected items?','不加入已選商品並返回？')))return
     delete session.trip;move=true;break
    }
    case 'freeze':{
