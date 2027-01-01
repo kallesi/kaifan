@@ -30,7 +30,8 @@ export const lazy:Record<number,string[]>={
  31:['Use washed spinach and ready-minced garlic. Everything cooks in one lidded pan.','使用已洗菠菜和現成蒜蓉，一個有蓋平底鑊便夠。'],
  34:['Use ready-minced garlic. Drain the pasta and warm the sauce in the same pot before returning the pasta.','用現成蒜蓉。意粉瀝乾後用同一鍋煮汁，再放回意粉。']
 }
-for(const id of [64,65,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
+for(const id of [64,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
+lazy[65]=['Use a shallow air-fryer-safe dish for the apple topping. Keep the kwark out of the air fryer.','用氣炸鍋適用的淺盤做蘋果燕麥配料。低脂凝乳不用加熱。']
 export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
  [[78],'Freeze in portions. Thaw in the fridge. '+rasta(4,false).reheat,'分份冷凍，冷藏解凍。'+rasta(4,true).reheat],
