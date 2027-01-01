@@ -18,6 +18,10 @@ const loaf=(c:string)=>tilt(38,box(c,21,2,22,60,11)+[14,27,40].map(y=>path(milk,
 const cut=(c:string,fat:string)=>tilt(-23,path(fat,'M6 32Q8 10 34 12Q58 13 58 38Q55 57 38 51L14 47Q4 44 6 32')+oval(c,31,31,23,15)+path(fat,'M28 15Q22 28 46 43Q19 35 28 15'))
 const head=(c:string,vein:string)=>oval(c,32,32,24)+path(vein,'M10 21Q30 28 37 53L32 54Q26 31 10 21M53 20Q35 28 33 42Q28 29 53 20M21 15Q34 17 35 29Z')
 const art:Record<string,string>={
+ chips:tilt(-12,path('#ea9034','M4 23L37 6L41 49Z')+path('#ffc443','M10 50L42 11L60 55Z')+oval(brown,38,34,1.4)+oval(brown,29,44,1)+oval(brown,46,46,1.5)),
+ cheddar:tilt(-10,box('#eb8726',9,23,46,26)+path(gold,'M9 23L37 10L55 23Z')+oval('#ffc461',21,33,5)+oval('#ffc461',42,40,4)),
+ avocado:tilt(28,oval('#3e713e',32,32,20,29)+oval('#bedb58',32,32,17,26)+oval('#f5ed9c',32,37,14,18)+oval(brown,32,40,10)),
+ salsa:jar(red,leaf,red),sourcream:tub('#3979a3'),
  grana:tilt(-12,path('#f4ba4e','M6 32L42 9L58 23V49L6 53Z')+path('#ffe1a0','M6 32L42 9L58 23L6 39Z')+box('#d9923d',7,47,51,5)+oval('#dc9837',38,35,3)),
  nuts:pieces('#cf9149',8),cilantro:greens('#278944','#9bc359'),lettuce:head('#8ccf47','#d6f1a3'),
  kidney:pieces('#932c39',8),redonion:fruit('#933775',path('#933775','M18 22L32 5L47 23Z'))+oval('#bc6699',32,36,10,19),

@@ -69,12 +69,14 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 蔬菜條配鷹嘴豆蓉|鷹嘴豆沖洗瀝乾，留一匙裝飾，其餘加乳酪、檸檬汁、蒜頭及調味料，用食物處理器打四十五秒，刮下再打勻。~青瓜和甘筍切條蘸豆蓉。放上預留的鷹嘴豆，淋上橄欖油，撒上紅椒粉和番茜碎。
 吞拿魚青瓜小食|吞拿魚瀝乾，與乳酪、蒔蘿碎及胡椒拌勻。青瓜切厚片，鋪上吞拿魚即食。
 氣炸甜椒粉鷹嘴豆|鷹嘴豆沖洗瀝乾抹乾，加橄欖油拌勻。鋪一層，190°C 氣炸十二至十五分鐘，中途搖勻兩次。~趁熱拌入甜椒粉及量好的鹽和胡椒，放涼兩分鐘更脆。
-茅屋芝士番茄多士|全麥麵包以 180°C 氣炸三分鐘或乾鑊烘脆，同時切番茄片。~麵包抹上茅屋芝士，加番茄片和黑胡椒，芝士已有鹽分。`.split('\n').map(x=>x.split('|'))
+茅屋芝士番茄多士|全麥麵包以 180°C 氣炸三分鐘或乾鑊烘脆，同時切番茄片。~麵包抹上茅屋芝士，加番茄片和黑胡椒，芝士已有鹽分。
+氣炸芝士墨西哥粟米片|番茄和紫洋葱切細粒，芫荽切碎。拌入瀝乾的粟米和一半青檸汁，隔走多餘水分。~用叉把牛油果肉和餘下的青檸汁壓成粗蓉。~粟米片放入可用於氣炸鍋的淺盤，均勻鋪上刨碎的車打芝士，壓住粟米片。份量多時分批做。~以 160°C 氣炸兩至四分鐘，兩分鐘後檢查，芝士剛融化就取出。~戴隔熱手套取出熱盤。將番茄莎莎醬、鮮番茄粟米粒、牛油果蓉和酸忌廉分開放在粟米片旁，趁脆即食。`.split('\n').map(x=>x.split('|'))
 export const foods:Record<string,string>={}
 'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon juice|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬汁 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
 Object.assign(foods,{'Udon noodles':'烏冬','Chinese cabbage':'紹菜',Sauerkraut:'酸椰菜',Eggplant:'茄子','Rice vermicelli':'米粉','Hoisin sauce':'海鮮醬','Bok choy':'白菜','White cabbage':'椰菜','Cooking cream':'煮食忌廉',Dill:'蒔蘿',Leek:'韭葱','Split peas':'乾豌豆','Diced ham':'火腿粒',Breadcrumbs:'麵包糠','Chicken thighs':'雞髀肉'})
 Object.assign(foods,{Baguette:'法包','Dried oregano':'乾牛至','Olive oil':'橄欖油','Low-fat quark':'低脂凝乳',Apple:'蘋果','Rolled oats':'燕麥',Cinnamon:'肉桂粉','Cottage cheese':'茅屋芝士','Wholegrain bread':'全麥麵包','Paprika powder':'甜椒粉'})
 Object.assign(foods,{"Grana Padano cheese": "格拉娜帕達諾芝士", "Unsalted peanuts": "無鹽花生", "Fresh coriander": "芫荽", "Iceberg lettuce": "西生菜", "Kidney beans": "紅腰豆", "Red onion": "紫洋葱", "Capers": "水瓜柳", "Celery": "西芹", "Redcurrants": "紅加侖子", "Unsalted butter": "無鹽牛油", "Red chilli": "紅辣椒", "Chilli flakes": "辣椒碎", "Macaroni": "通心粉", "Lime": "青檸"})
+Object.assign(foods,{"Tortilla chips": "原味粟米片", "Cheddar cheese": "車打芝士", "Sour cream": "酸忌廉", "Avocado": "牛油果", "Tomato salsa": "番茄莎莎醬"})
 export function steps(id:number,key:string,g:Record<string,string>,n:number){
  const s=[]
  if(g.rice)s.push('用現成白飯。若要煮飯，按所列生米份量洗米，按電飯煲刻度加水，另預留十五至三十分鐘。')

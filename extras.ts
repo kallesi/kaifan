@@ -12,6 +12,7 @@ const categories:[string,string,number[]][]=[
  ['Indian','印度菜',[9,22,46]],
  ['Indonesian','印尼風味',[17,32,47]],
  ['Mediterranean','地中海風味',[1,5,7,23,29,31,33,42]],
+ ['Tex-Mex','墨西哥風味',[71]],
  ['Asian fusion','亞洲融合菜',[4,26]]
 ]
 export const cuisines=categories.map(([en,cn,ids])=>({name:zh?cn:en,ids,search:en+' '+cn}))
@@ -60,7 +61,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 }
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
- if(id===65||id===66)return ""
+ if(id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
  const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
  const pepper=([15,23].includes(id)?6:2)*n

@@ -2933,5 +2933,180 @@
    "per stuk"
   ],
   null
+ ],
+ "chips": [
+  "Tortilla chips",
+  "Tortillachips naturel",
+  2,
+  "g",
+  [
+   200,
+   0.99,
+   "Tortilla chips",
+   "22928",
+   "200 g"
+  ],
+  [
+   300,
+   1.09,
+   "Jumbo Tortilla Chips Naturel 300 g",
+   "jumbo-tortilla-chips-naturel-300-g-705176ZK",
+   "300 g"
+  ],
+  [
+   165,
+   0.64,
+   "1 de Beste Tortilla chips naturel",
+   "43014",
+   "165 g"
+  ],
+  [
+   200,
+   0.79,
+   "AH Tortilla chips naturel",
+   "wi449006/ah-tortilla-chips-naturel",
+   "200 g"
+  ],
+  null
+ ],
+ "cheddar": [
+  "Cheddar cheese",
+  "Cheddar kaas",
+  3,
+  "g",
+  [
+   200,
+   2.99,
+   "Cheddar",
+   "5206760",
+   "200 g"
+  ],
+  [
+   150,
+   2.49,
+   "Jumbo Geraspte Cheddar Kaas 50+ 150 g",
+   "jumbo-geraspte-cheddar-kaas-50-150-g-588988ZK",
+   ""
+  ],
+  [
+   150,
+   2.85,
+   "Vergeer Rasp cheddar 50+",
+   "72151",
+   "150 g"
+  ],
+  [
+   150,
+   2.99,
+   "AH Cheddar geraspte kaas",
+   "wi454161/ah-cheddar-geraspte-kaas",
+   "150 g"
+  ],
+  null
+ ],
+ "sourcream": [
+  "Sour cream",
+  "Zure room",
+  3,
+  "g",
+  [
+   200,
+   0.94,
+   "Biologische zure room",
+   "118620",
+   "200 g"
+  ],
+  [
+   125,
+   1.19,
+   "Jumbo Verse Zure Room 125 g",
+   "jumbo-verse-zure-room-125-g-332408CUP",
+   "125 g"
+  ],
+  [
+   125,
+   0.59,
+   "Melkan Zure room",
+   "84215",
+   "125 g"
+  ],
+  [
+   125,
+   1.19,
+   "AH Sour cream",
+   "wi3869/ah-sour-cream",
+   "125 g"
+  ],
+  null
+ ],
+ "avocado": [
+  "Avocado",
+  "Avocado",
+  0,
+  "pcs",
+  [
+   1,
+   1.29,
+   "Avocado",
+   "80616",
+   ""
+  ],
+  [
+   1,
+   1.39,
+   "Jumbo Avocado",
+   "jumbo-avocado-422940STK",
+   ""
+  ],
+  [
+   1,
+   1.19,
+   "Avocado",
+   "57948",
+   "Per stuk"
+  ],
+  [
+   1,
+   1.35,
+   "AH Avocado",
+   "wi169797/ah-avocado",
+   "per stuk"
+  ],
+  null
+ ],
+ "salsa": [
+  "Tomato salsa",
+  "Salsa dip",
+  2,
+  "g",
+  [
+   300,
+   1.2,
+   "Salsa dip",
+   "11890",
+   "300 g"
+  ],
+  [
+   300,
+   1.19,
+   "Jumbo Salsa Dip Mild 300 g",
+   "jumbo-salsa-dip-mild-300-g-478723POT",
+   "300 g"
+  ],
+  [
+   300,
+   1.15,
+   "Banderos Salsa dip mild",
+   "101824",
+   "300 g"
+  ],
+  [
+   300,
+   1.19,
+   "AH Salsa Mild",
+   "wi31473/ah-salsa-mild",
+   "300 g"
+  ],
+  null
  ]
 }

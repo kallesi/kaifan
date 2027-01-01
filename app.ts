@@ -55,7 +55,7 @@ function render(){
  if(chip){const active=$('.chips [data-a="chip:'+chip+'"]'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
 }
-const aliases=(k:string)=>k==='grana'?'parmesan parmigiano 帕馬森 巴馬臣':''
+const aliases=(k:string)=>k==='chips'?'nachos tex-mex mexican guacamole pico de gallo 墨西哥粟米片 牛油果醬':k==='grana'?'parmesan parmigiano 帕馬森 巴馬臣':''
 let fromFridge=false
 function fridgeMatch(m:Meal,servings:number){
  const rows=Object.entries(m.ingredients).map(([k,v])=>{
@@ -152,7 +152,7 @@ function instructions(m:Meal,n:number,chinese=zh){
 }
 function ingredients(m:Meal,n:number,showStock=false){
  return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
- ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
+ ${m.id===65||m.id===71?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${pantry(m,n)}
 `
 }
@@ -439,7 +439,7 @@ document.addEventListener('click',ev=>{
  case 'quick':return quickList()
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
  case 'cook':if(guide.begin(current,n))modal.close();return
- case 'open':current=i;n=w?+w:day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
+ case 'open':current=i;n=w?+w:meals[i].ingredients.chips?state.portions:day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
  case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return planPicker()
  case 'assign':{
