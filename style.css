@@ -88,3 +88,9 @@ dialog .close{position:absolute;top:10px;right:12px}
 .sheetBody{scroll-padding-top:60px}
 .sheetBody .hero .heart{top:10px}
 @media(min-width:741px){.readingTitle{padding-top:18px}}
+
+.filterActions{display:grid;grid-template-columns: minmax(max-content,1fr) 1.65fr;gap:12px;margin-top:20px}
+.filterActions button{min-height:46px;padding:0 12px;border-radius:16px}
+dialog .close{box-shadow:none;border:0;-webkit-appearance:none;appearance:none}
+dialog .close:focus:not(:focus-visible){outline:none}
+dialog .close:focus-visible{outline:2px solid #a13218;outline-offset:2px}
