@@ -79,9 +79,9 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 荷蘭焦糖窩夫蜜糖雪糕|低脂凝乳、牛奶、肉桂粉和三分之二蜜糖拌至順滑。焦糖窩夫餅保持乾爽。~焦糖窩夫餅切小塊，一半用匙羹拌入雪糕，另一半撒面，淋上餘下蜜糖。
 Manjaros 風味牙買加雞肉長通粉 Rasta Pasta|熄火後拌入忌廉芝士、格拉娜帕達諾芝士、甜辣醬和青檸汁。
 芝士粟米味脆薄餅片|選用小塊全麥薄餅（每塊約45克）。混合番茄膏、檸檬汁和橄欖油，在薄餅兩面薄薄掃一層，每塊切成12個三角形。~平鋪一層，分批以170°C氣炸3至5分鐘，中途反面。用氣炸鍋烤架壓住薄餅，邊緣金黃便取出。~用乾爽的指尖將營養酵母片搓成幼粉，加入刨得很細的格拉娜帕達諾芝士、甜紅椒粉、洋葱粉及蒜粉拌勻。~薄餅出鍋後趁熱分次在兩面灑粉，輕按讓粉末黏好，平鋪放涼。
-酸忌廉香葱氣炸薯片|刷淨薯仔，用食物處理器切片刀盤或菜刀切成4毫米厚的圓片。沖洗後徹底抹乾，拌入橄欖油和煙燻紅椒粉。~平鋪一層，分批以180°C氣炸12至16分鐘。中途反面，金黃香脆的薯片先取出。~氣炸時切碎葱和蒔蘿。用叉將葱白和檸檬汁一起壓爛，令葱味更濃。~拌入低脂凝乳、酸忌廉、葱綠和蒔蘿。蘸醬分開上，薯片才會保持香脆。
+酸忌廉香葱氣炸薯片|刷淨薯仔，用食物處理器切片刀盤或菜刀切成4毫米厚的圓片。沖洗後徹底抹乾，拌入橄欖油和煙燻紅椒粉。~平鋪一層，分批以180°C氣炸12至16分鐘。中途反面，金黃香脆的薯片先取出。~氣炸時切碎葱和蒔蘿。用叉將葱白和檸檬汁一起壓爛，令葱味更濃。~拌入低脂凝乳、葱綠和蒔蘿。蘸醬分開上，薯片才會保持香脆。
 微波爐芝士爆谷|選原味或低鹽微波爐爆谷，避免甜味。每袋90克可分成四份輕食，食材表的袋數是爆好後要吃的比例。~用乾爽的指尖將營養酵母片搓成幼粉，加入刨得很細的格拉娜帕達諾芝士、甜紅椒粉、洋葱粉及蒜粉拌勻。~按包裝指示，每次將一整袋未開封的紙袋爆谷放入微波爐。留在旁邊，按包裝提示在爆聲減慢時停止。袋口向外打開，小心蒸氣。~挑走未爆的粟米粒，每袋爆谷平均分四份，每人取一份，其餘留起不用調味。~將檸檬汁薄薄抹在大碗內壁，加入暖爆谷，分三次灑上芝士調味粉，每次都拌勻。毋須額外加油或鹽，趁脆即食。
-酸忌廉香葱青瓜小食|青瓜洗淨切厚片，抹乾表面讓蘸醬黏得住。~葱切幼圈，蒔蘿切碎。將葱白、瀝乾的茅屋芝士、酸忌廉和檸檬汁放入食物處理器打成幼滑濃醬。~食前才將醬舀到青瓜上，撒上葱綠和蒔蘿。剩餘的醬放旁邊蘸食。`.split('\n').map(x=>x.split('|'))
+酸忌廉香葱青瓜小食|青瓜洗淨切厚片，抹乾表面讓蘸醬黏得住。~葱切幼圈，蒔蘿切碎。將葱白、瀝乾的茅屋芝士、低脂凝乳和檸檬汁放入食物處理器打成幼滑濃醬。~食前才將醬舀到青瓜上，撒上葱綠和蒔蘿。剩餘的醬放旁邊蘸食。`.split('\n').map(x=>x.split('|'))
 export const foods:Record<string,string>={}
 'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon juice|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬汁 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
 Object.assign(foods,{'Udon noodles':'烏冬','Chinese cabbage':'紹菜',Sauerkraut:'酸椰菜',Eggplant:'茄子','Rice vermicelli':'米粉','Hoisin sauce':'海鮮醬','Bok choy':'白菜','White cabbage':'椰菜','Cooking cream':'煮食忌廉',Dill:'蒔蘿',Leek:'韭葱','Split peas':'乾豌豆','Diced ham':'火腿粒',Breadcrumbs:'麵包糠','Chicken thighs':'雞髀肉'})
