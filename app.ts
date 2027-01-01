@@ -1,7 +1,7 @@
 import {refreshLidl,type Prices} from "./prices"
 import {zh,dishes,foods,steps,translate} from './zh'
 import {meals} from './meals'
-import {Compass,CalendarDays,Heart,ShoppingBasket,BookOpen,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,Volume2,ShoppingCart,ChevronRight,MapPin,Repeat2,ChefHat} from 'lucide'
+import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,BookOpen,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,Volume2,ShoppingCart,ChevronRight,MapPin,Repeat2,ChefHat} from 'lucide'
 type Meal=typeof meals[number]
 type Entry={id:number,n:number,day?:string}
 type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],known:string[],owned:string[],store:number}
@@ -9,7 +9,7 @@ const state:State=JSON.parse(localStorage.kaifan||'null')||{saved:[],portions:2,
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),modal=$('dialog') as HTMLDialogElement
 const icon=(data:typeof Heart,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${data.map(([tag,a])=>`<${tag} ${Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')}/>`).join('')}</svg>`
-const btn=(a:string,t:string,c='',label='')=>`<button data-a="${a}" class="${c}" ${label?'aria-label="'+label+'"':''}>${t}</button>`
+const btn=(a:string,t:string,c='',label='')=>`<button data-a="${a}" class="${c}" ${a==='update'?'title="'+label+'"':''} ${label?'aria-label="'+label+'"':''}>${t}</button>`
 const money=(n:number)=>'€'+n.toFixed(2), sum=(a:number[])=>a.reduce((x,y)=>x+y,0)
 const fmt=(n:number)=>Number(n.toFixed(2))
 const tabs=['Discover','My week','Saved','Cart','Learn'],icons=[Compass,CalendarDays,Heart,ShoppingBasket,BookOpen]
@@ -29,7 +29,7 @@ let timer:number
 function toast(t:string){$('#toast').innerText=t;$('#toast').className='show';clearTimeout(timer);timer=window.setTimeout(()=>$('#toast').className='',2300)}
 function persist(){localStorage.kaifan=JSON.stringify(state)}
 function header(){
- $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===3&&state.cart.length?`<sup>${state.cart.length}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
+ $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===3&&state.cart.length?`<sup>${state.cart.length}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('update',icon(RefreshCw,17),'update',zh?'更新應用程式':'Update app')}${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
 }
 function render(){
  persist();header()
@@ -158,6 +158,7 @@ document.addEventListener('click',ev=>{
  if(!el)return
  const [a,v,w]=el.dataset.a!.split(':'),i=+v
  switch(a){
+ case 'update':modal.close();void updateApp();return
  case 'lang':localStorage.language=zh?'en':'zh';location.reload();return
  case 'page':page=i;day='';shopping=0;scrollTo(0,0);break
  case 'reset':reset();break
@@ -169,7 +170,7 @@ document.addEventListener('click',ev=>{
  case 'filter':return filters()
  case 'sort':sort=i;render();return filters()
  case 'limit':limit=i;render();return filters()
- case 'portion':return show('<section><h2>Default servings</h2><p>For new meals and cart additions</p>'+stepper('portionN',state.portions)+'</section>')
+ case 'portion':return show('<section><h2>Default servings</h2><p>For new meals and cart additions</p>'+stepper('portionN',state.portions)+'<hr>'+btn('update',icon(RefreshCw,17)+(zh?'更新應用程式':'Update app'))+'</section>')
  case 'portionN':state.portions=change(state.portions,i);persist();header();el.closest('.step')!.outerHTML=stepper('portionN',state.portions);return
  case 'save':state.saved=toggle(state.saved,i);persist();header();if($('#grid'))grid();if(modal.open)el.outerHTML=heart(meals[i]);return
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
@@ -214,3 +215,26 @@ fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
  }
  render();translate()}).catch(()=>main.innerText='Unable to load meals. Reconnect and refresh.')
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+
+async function updateApp(){
+ toast(zh?'正在檢查更新…':'Checking for updates…')
+ try{
+  const reg=await navigator.serviceWorker?.getRegistration()
+  if(reg){
+   await reg.update()
+   const worker=reg.installing||reg.waiting
+   if(worker&&worker.state!=='activated'){
+    await new Promise<void>((resolve,reject)=>{
+     const timeout=setTimeout(reject,30000)
+     worker.addEventListener('statechange',()=>{
+      if(worker.state==='activated'){clearTimeout(timeout);resolve()}
+      if(worker.state==='redundant'){clearTimeout(timeout);reject()}
+     })
+    })
+   }
+  }
+  location.reload()
+ }catch{
+  toast(zh?'未能更新，請檢查網絡。':'Update unavailable. Check your connection.')
+ }
+}
