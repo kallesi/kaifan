@@ -46,7 +46,7 @@ const art:Record<string,string>={
  wrap:oval('#e8b878',32,35,24)+oval(milk,32,30,24)+oval(cream,24,24,4)+oval(cream,43,33,3),
  yogurt:tub('#59abc9'),kwark:tub(leaf),cottage:tub('#7372ae'),cream:tub(gold),
  peanut:jar('#ca7a39',red,brown),soy:bottle('#493023',red),honey:jar(gold,brown,gold),olive:bottle('#687930','#f4cf58'),
- lemon:tilt(49,oval('#ffda34',32,32,18,25)+gleam),ginger:tilt(35,box('#d59853',22,7,17,50,8)+box(cream,10,16,44,15,7)+box(cream,32,29,14,17)),
+ juice:bottle('#ffda34',leaf),ginger:tilt(35,box('#d59853',22,7,17,50,8)+box(cream,10,16,44,15,7)+box(cream,32,29,14,17)),
  curry:jar(gold,leaf,gold),chili:jar(red,red,red),sesame:jar(cream,brown,cream),hoisin:bottle(brown,gold),
  sour:jar('#f6df98',leaf,lime),aub:tilt(37,oval('#673872',32,35,14,24)+box(leaf,28,4,8,12)+oval(leaf,32,15,11,5)+gleam),
  crumb:bowl(brown,'#e5af60'),baguette:loaf('#de9139'),wholebread:loaf(brown),

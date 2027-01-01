@@ -13,7 +13,7 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 西蘭花豆腐炒麵|薑蓉炒香半分鐘，加入西蘭花、豉油和量好的煮麵水，拌入麵條。
 薑香椰菜雞飯|紫椰菜切絲，加薑蓉炒四分鐘至軟身，拌入雞肉和豉油。
 港式番茄炒蛋飯|蛋液炒熟盛起。番茄切件加豉油炒四分鐘至出汁，回鑊拌入雞蛋，撒葱花。
-蒜香鮮蝦意粉|用油炒香蒜蓉，加檸檬皮屑、檸檬汁及量好的煮麵水，將所有材料拌勻。
+蒜香鮮蝦意粉|用油炒香蒜蓉，加檸檬汁及量好的煮麵水，將所有材料拌勻。
 黑椒牛柳飯|甜椒和洋葱切絲炒四分鐘，加入切條牛扒、豉油及大量黑胡椒碎。
 蜜糖豉油豆腐飯|豆腐和四季豆加入蜜糖和豉油，大火炒至掛汁。
 沙嗲雞肉撈麵|花生醬加熱水、豉油和檸檬汁調稀，拌麵後放上雞肉和青瓜絲。
@@ -39,7 +39,7 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 甜辣雞肉炒麵|甜椒切絲炒三分鐘。蜜糖、辣椒醬和豉油拌勻，加入麵和雞肉炒至掛汁。
 番茄鮮蝦白豆鍋|炒香蒜蓉，加入番茄和白豆煮六分鐘，加入蝦煮熱。
 荷蘭牛肉丸薯角|乳酪加入番茜碎和黑椒拌勻，伴肉丸、薯角和青瓜片。
-香滑三文魚意粉|菠菜加量好的煮麵水煮軟。熄火拌入乳酪、檸檬皮屑、意粉及拆碎的三文魚。
+香滑三文魚意粉|菠菜加量好的煮麵水煮軟。熄火拌入乳酪、檸檬汁、意粉及拆碎的三文魚。
 豆腐蛋炒飯|豆腐撥到一旁，加入蛋液炒熟，再加青豆、飯及豉油大火炒熱。
 雞肉粟米沙律|雞肉、粟米、白豆和番茄粒拌檸檬汁、食油和黑椒。
 蘑菇牛扒撈麵|蘑菇切片煎五分鐘，加蒜蓉及豉油，拌入麵和牛扒薄片。
@@ -71,7 +71,7 @@ export const dishes=`蜜糖豉油雞飯|雞肉加入豉油、蜜糖和蒜蓉炒�
 氣炸甜椒粉鷹嘴豆|鷹嘴豆沖洗瀝乾抹乾，加橄欖油拌勻。鋪一層，190°C 氣炸十二至十五分鐘，中途搖勻兩次。~趁熱拌入甜椒粉及量好的鹽和胡椒，放涼兩分鐘更脆。
 茅屋芝士番茄多士|全麥麵包以 180°C 氣炸三分鐘或乾鑊烘脆，同時切番茄片。~麵包抹上茅屋芝士，加番茄片和黑胡椒，芝士已有鹽分。`.split('\n').map(x=>x.split('|'))
 export const foods:Record<string,string>={}
-'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
+'Chicken breast|Steak|Salmon|Beef mince|Firm tofu|Shrimp|Lean pork|Tuna|Eggs|White beans|Lentils|Chickpeas|Broccoli|Cucumber|Edamame|Red cabbage|Carrots|Tomatoes|Spinach|Green beans|Bell peppers|Mushrooms|Sweetcorn|Peas|Spring onions|Garlic|Onions|Potatoes|Rocket|Rice|Noodles|Spaghetti|Tortillas|Plain yogurt|Peanut butter|Soy sauce|Honey|Lemon juice|Parsley|Chopped tomatoes|Ginger|Curry powder|Chili paste|Sesame seeds'.split('|').forEach((k,i)=>foods[k]='雞胸肉 牛扒 三文魚 免治牛肉 硬豆腐 蝦仁 瘦豬肉 吞拿魚 雞蛋 白豆 扁豆 鷹嘴豆 西蘭花 青瓜 毛豆 紫椰菜 甘筍 番茄 菠菜 四季豆 甜椒 蘑菇 粟米 青豆 葱 蒜頭 洋葱 薯仔 火箭菜 米 麵條 意粉 墨西哥薄餅 原味乳酪 花生醬 豉油 蜜糖 檸檬汁 番茜 罐頭番茄 薑 咖喱粉 辣椒醬 芝麻'.split(' ')[i])
 Object.assign(foods,{'Udon noodles':'烏冬','Chinese cabbage':'紹菜',Sauerkraut:'酸椰菜',Eggplant:'茄子','Rice vermicelli':'米粉','Hoisin sauce':'海鮮醬','Bok choy':'白菜','White cabbage':'椰菜','Cooking cream':'煮食忌廉',Dill:'蒔蘿',Leek:'韭葱','Split peas':'乾豌豆','Diced ham':'火腿粒',Breadcrumbs:'麵包糠','Chicken thighs':'雞髀肉'})
 Object.assign(foods,{Baguette:'法包','Dried oregano':'乾牛至','Olive oil':'橄欖油','Low-fat quark':'低脂凝乳',Apple:'蘋果','Rolled oats':'燕麥',Cinnamon:'肉桂粉','Cottage cheese':'茅屋芝士','Wholegrain bread':'全麥麵包','Paprika powder':'甜椒粉'})
 export function steps(id:number,key:string,g:Record<string,string>,n:number){
