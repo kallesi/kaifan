@@ -269,7 +269,8 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .adjust{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .adjust button{font-size:13px;padding:0 8px;min-height:40px;flex:auto;border-radius:12px}
 .packAdd{border:0;color:#246947;background:#e6f3e7;margin-top:8px;width:100%}
-.stockEdit p{font-size:14px;line-height:1.4;margin:10px 0}
+.stockResult[hidden]{display:none}
+.stockResult[hidden]+.primary{margin-top:16px}
 .stockResult{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;background:#f2eee6;padding:14px;border-radius:12px;margin:14px 0}
 .stockEdit .primary,.unpack{width:100%}
 @media(max-width:640px){
