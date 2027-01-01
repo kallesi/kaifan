@@ -1,7 +1,7 @@
 # kaifan
 ## Kaifan 開飯
 
-Bilingual TypeScript meal planner for Dutch supermarkets. Run `npm ci && npm run build` on Node 24, then serve `docs/` over HTTPS or localhost. Set GitHub Pages to main and /docs. Increment the cache version in docs/sw.js for every release.
+Bilingual TypeScript meal planner for Dutch supermarkets. Run `npm ci && npm run build` on Node 24, then serve the project root over HTTPS or localhost. Set GitHub Pages to main and / (root). Increment the cache version in sw.js for every release.
 
 Meals, language and shopping progress stay on this device. The shopping cart compares whole packs from ALDI NL and Lidl. The recipe cards estimate ingredient usage at ALDI unless Lidl is selected. Travel costs, basic pantry seasonings and cooking oil are excluded. The app does not place orders.
 

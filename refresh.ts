@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {refreshLidl,type Prices} from './prices.ts'
-const file='docs/prices.json'
+const file='prices.json'
 const prices:Prices=JSON.parse(readFileSync(file,'utf8'))
 function update(item:any,category:string){
  if(!item||typeof item!=='object')return

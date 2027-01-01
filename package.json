@@ -10,7 +10,7 @@
     "typescript": "^7.1.2"
   },
   "scripts": {
-    "build": "tsc && esbuild app.ts --bundle --minify --outfile=docs/app.js",
+    "build": "tsc && esbuild app.ts --bundle --minify --outfile=app.js",
     "prices": "node refresh.ts"
   },
   "type": "module"
