@@ -43,7 +43,8 @@ export function notes(id:number){
  return (lazy[id]?'<h3>'+t('Extremely lazy · ~5 min hands-on','極懶料理 · 動手約五分鐘')+'</h3><p>'+lazy[id][+zh]+'</p>':'')+
  (tip?'<h3>'+t('Freezer friendly','適合冷凍')+'</h3><p>'+tip+t(' Cool in shallow containers within one hour and freeze at −18°C. Thaw in the fridge. Reheat once to 75°C.',' 一小時內分裝淺盒放涼，放入 −18°C 冰格。冷藏解凍，翻熱一次至 75°C。')+'</p>':'')
 }
-export function extraSteps(m:Meal,n:number){
+export function extraSteps(m:Meal,n:number,zh:boolean){
+ const t=(en:string,cn:string)=>zh?cn:en
  const id=m.id,g=m.ingredients,finish=zh?dishes[id][1]:m.finish
  const s:string[]=[]
  if(g.rice&&id!==60)s.push(t('Start with cooked rice or allow 15–30 minutes extra. Rinse the dry rice and follow the rice cooker markings.','使用熟飯或另預留十五至三十分鐘。生米洗淨後按電飯煲刻度加水。'))

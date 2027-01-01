@@ -1,3 +1,4 @@
+import {cooking} from './cooking'
 import {cuisines,lazy,freeze,extraSteps,notes,pantry,workflow} from './extras'
 import {animate,pop,navigate,centerChip,installSheet} from './motion'
 import {refreshPrices,stores,storeIds,supermarkets,getPack,supermarketPack,type Prices} from "./prices"
@@ -98,9 +99,9 @@ function filters(){
 function stepper(a:string,v:number){
  return `<div class="step">${btn(a+':-1',icon(Minus,16),'','Fewer servings')}${v}${btn(a+':1',icon(Plus,16),'','More servings')}</div>`
 }
-function instructions(m:Meal){
- if(m.id>=48)return extraSteps(m,n)
- const g=m.ingredients,s=[];if(zh)return steps(m.id,m.key,g,n)
+function instructions(m:Meal,n:number,chinese=zh){
+ if(m.id>=48)return extraSteps(m,n,chinese)
+ const g=m.ingredients,s=[];if(chinese)return steps(m.id,m.key,g,n)
  if(g.rice)s.push('Use cooked rice. For fresh rice, rinse the dry amount listed and follow your rice cooker markings. Allow an extra 15–30 minutes.')
  if(g.potato)s.push(m.id===44||m.id===39?'Dice potatoes into 2 cm cubes. Boil in salted water for 12–15 minutes until fork-tender.':'Cut potatoes into thin wedges, toss with the measured oil and salt. Air-fry at 200°C for 18–22 minutes, shaking halfway. Cook in batches if crowded.')
  if(g.noodle||g.pasta)s.push('Boil '+(g.noodle?'noodles':'spaghetti')+' following the pack time. Save a cup of cooking water and drain.')
@@ -117,21 +118,28 @@ function instructions(m:Meal){
  s.push(m.finish.replace('700 ml water for two',350*n+' ml water').replace('500 ml water for two',250*n+' ml water'))
  return s
 }
+function ingredients(m:Meal,n:number){
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
+ ${pantry(m,n)}
+`
+}
+let guide:ReturnType<typeof cooking>
 function detail(){
  const m=meals[current]
  show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
- <div class="row"><strong>Servings</strong>${stepper('n',n)}</div><div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
+ <div class="row"><strong>Servings</strong>${stepper('n',n)}</div>
+ ${btn('cook',icon(ChefHat)+(guide.matching(current,n)?(zh?'繼續烹調':'Resume cooking'):(zh?'跟着煮':'Start cooking')),'primary startCook')}
+ <div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
  ${workflow(m,n)}${notes(m.id)}
- <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div>${prices[k][0]} <small>${prices[k][1]}</small></div><strong>${qty(k,+v*n/2)}${k==='onion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
- ${m.id===65?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
- ${pantry(m,n)}
- <h3>How to cook</h3>${instructions(m).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
+ ${ingredients(m,n)}
+ <h3>How to cook</h3>${instructions(m,n).map((s,i)=>`<div class="instruction"><b>${i+1}</b>${s}</div>`).join('')}
  ${m.flags.includes('M')&&!freeze(m.id)?'<p>Prep ahead · Cool promptly in shallow portions. Refrigerate at 4°C within an hour. Eat within 24 hours or freeze. Reheat once until steaming. Keep salad and dressing separate.</p>':''}
  <small>Estimates based on ingredient use at ${rateStore()}. Pack costs appear in your cart. Photos are illustrative.</small></section>`)
 }
 function entry(e:Entry,i:number,week=false){
  const m=meals[e.id],a=week?'week':'cart'
- return `<div class="entry">${btn('open:'+e.id,`<img src="${e.id}.webp" alt=""><div>${zh?dishes[m.id][0]:m.name}<small>${e.n} servings · ${money(cost(m)*e.n)}</small></div>`)}${stepper(a+'N:'+i,e.n)}${btn(a+'Del:'+i,icon(Trash2,17),'','Remove meal')}</div>`
+ return `<div class="entry">${btn('open:'+e.id+':'+e.n,`<img src="${e.id}.webp" alt=""><div>${zh?dishes[m.id][0]:m.name}<small>${e.n} servings · ${money(cost(m)*e.n)}</small></div>`)}${stepper(a+'N:'+i,e.n)}${btn(a+'Del:'+i,icon(Trash2,17),'','Remove meal')}</div>`
 }
 const daySlots=(d:string)=>[d+' Lunch',d+' Dinner',d+' Snack']
 const slots=days.flatMap(daySlots)
@@ -278,7 +286,8 @@ document.addEventListener('click',ev=>{
  return
  case 'quick':return quickList()
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
- case 'open':current=i;n=day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
+ case 'cook':if(guide.begin(current,n))modal.close();return
+ case 'open':current=i;n=w?+w:day.endsWith(' Snack')||(!day&&meals[i].flags.includes('S'))?1:state.portions;return detail()
  case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return planPicker()
  case 'assign':{
@@ -322,6 +331,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('click',translate)
 modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()}
 fetch('prices.json').then(r=>r.json()).then(data=>{prices=data
+ guide=cooking({icon,instructions,ingredients,prep:workflow})
  for(const [k,p,s=2] of JSON.parse(localStorage.kaifanOffers||localStorage.lidl||'[]')){
  const a=s>=2&&s<=5&&prices[k]&&getPack(prices[k],s)
  if(a&&a[3]&&a[3]===p[3]&&a[4]===p[4]&&Number.isFinite(p[1]))a[1]=p[1]
