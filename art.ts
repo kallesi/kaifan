@@ -18,6 +18,7 @@ const loaf=(c:string)=>tilt(38,box(c,21,2,22,60,11)+[14,27,40].map(y=>path(milk,
 const cut=(c:string,fat:string)=>tilt(-23,path(fat,'M6 32Q8 10 34 12Q58 13 58 38Q55 57 38 51L14 47Q4 44 6 32')+oval(c,31,31,23,15)+path(fat,'M28 15Q22 28 46 43Q19 35 28 15'))
 const head=(c:string,vein:string)=>oval(c,32,32,24)+path(vein,'M10 21Q30 28 37 53L32 54Q26 31 10 21M53 20Q35 28 33 42Q28 29 53 20M21 15Q34 17 35 29Z')
 const art:Record<string,string>={
+ popcorn:bowl(red,gold),
  xanthan:jar('#eadfc5','#327d76','#327d76')+path(milk,'M28 31L36 39H33L26 31ZM36 31L29 39H26L33 31Z'),
  penne:tilt(28,box(gold,10,9,12,40)+box(cream,25,17,12,40)+box(gold,40,6,12,40)),
  chestnut:box(cream,24,23,16,32)+path(brown,'M7 34C7 0 57 0 57 34Q31 45 7 34')+gleam,

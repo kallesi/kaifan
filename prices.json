@@ -3750,5 +3750,40 @@
    "Xanthaangom (E415)"
   ],
   null
+ ],
+ "popcorn": [
+  "Popcorn kernels",
+  "Popcorn maïs",
+  2,
+  "g",
+  [
+   900,
+   1.69,
+   "Popcorn mais",
+   "6607694",
+   "900 g"
+  ],
+  [
+   500,
+   2.29,
+   "Jumbo Popcorn Maïs 500 g",
+   "jumbo-popcorn-mais-500-g-711085ZK",
+   "500 g"
+  ],
+  [
+   900,
+   2.05,
+   "Valle Del Sole Popcorn maïs",
+   "20785",
+   "900 g"
+  ],
+  [
+   500,
+   2.29,
+   "AH Biologisch Popcorn mais",
+   "wi469877/ah-biologisch-popcorn-mais",
+   "500 g"
+  ],
+  null
  ]
 }

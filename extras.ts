@@ -14,7 +14,7 @@ const categories:[string,string,number[]][]=[
  ['Indian','印度菜',[9,22,46]],
  ['Indonesian','印尼風味',[17,32,47]],
  ['Mediterranean','地中海風味',[1,5,7,23,29,31,33,42]],
- ['Tex-Mex','墨西哥風味',[71]],
+ ['Tex-Mex','墨西哥風味',[71,79,81]],
  ['Asian fusion','亞洲融合菜',[4,26]]
 ]
 export const cuisines=categories.map(([en,cn,ids])=>({name:zh?cn:en,ids,search:en+' '+cn}))
@@ -31,6 +31,7 @@ export const lazy:Record<number,string[]>={
  34:['Use ready-minced garlic. Drain the pasta and warm the sauce in the same pot before returning the pasta.','用現成蒜蓉。意粉瀝乾後用同一鍋煮汁，再放回意粉。']
 }
 for(const id of [64,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
+lazy[82]=['Use the processor for the dip while the cucumber slices dry.','青瓜片吸乾水分時，用食物處理器打醬。']
 lazy[65]=['Use a shallow air-fryer-safe dish for the apple topping. Keep the kwark out of the air fryer.','用氣炸鍋適用的淺盤做蘋果燕麥配料。低脂凝乳不用加熱。']
 export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
@@ -84,7 +85,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
  if(id===78)return rasta(n,zh).pantry
- if(m.flags.includes('K')||id===65||id===66||id===71)return ""
+ if(m.flags.includes('N')||m.flags.includes('K')||id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
  const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
  const pepper=([15,23].includes(id)?6:2)*n
