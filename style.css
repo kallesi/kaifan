@@ -228,34 +228,63 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .stockTabs{display:flex;gap:4px;padding:4px;background:#eeeae2;border-radius:18px;margin:0 0 18px;max-width:510px}
 .stockTabs button{flex:1;background:none;border:none;padding:0 5px}
 .stockTabs button.selected{background:white;color:var(--ink);box-shadow:0 2px 6px #44362218}
-.stockFilters{margin:14px 0;gap:7px}
-.stockFilters button{padding:0 13px}
-.foodGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
-.foodTile{flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px;border-radius:19px;animation:appear .24s both}
-.foodTile .groceryArt,.stockEdit .groceryArt{width:72px;height:72px;border-radius:50%;padding:7px}
-.foodTile span{margin-bottom:auto;line-height:1.28}
+#activeFilters:not(:empty){display:flex;align-items:center;justify-content:space-between;margin:-12px 0 16px;font-size:14px;color:var(--muted)}
+.clearFilters{color:#b43e1d;background:#ffede5;border:0;border-radius:22px;gap:6px;min-height:40px;padding:0 14px;font-size:14px}
+.fridgeToolbar{display:flex;align-items:center;gap:12px}
+.fridgeToolbar .search{flex:1;min-width:0}
+.fridgeToolbar .fridgeIdeas{width:auto;margin:0;height:52px}
+.stockFilters{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;gap:8px;max-width:620px}
+.stockFilters button{padding:9px 2px;gap:3px;flex-direction:column;font-size:13px;font-weight:550;min-height:62px}
+.stockFilters strong{font:750 22px/1 BG}
+.stockFilters button:nth-child(2):not(.selected) strong{color:#bc4020}
+.stockFilters button:nth-child(3):not(.selected) strong{color:#257653}
+#stockGrid h3{display:flex;align-items:center;gap:10px;font:730 19px BG}
+#stockGrid h3 small{font:550 14px DM;color:var(--muted)}
+.foodGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:7px}
+.foodTile{justify-content:flex-start;gap:12px;padding:10px 13px;text-align:left;border-radius:17px;font-size:16px;min-height:72px}
+.foodTile .groceryArt{width:50px;height:50px}
+.foodName{flex:1;min-width:0;line-height:1.24;overflow-wrap:anywhere}
 .foodTile small{display:block;font-size:13px;font-weight:450;margin-top:3px}
-.foodTile strong{color:#287453;background:#edf7ef;padding:5px 10px;border-radius:20px;font-size:13px}
-.foodTile.short strong{color:#b43e1d;background:#fff0e8}
-.foodTile meter{width:80%;height:10px}
-.foodTile meter::-webkit-meter-bar{background:#eeeae3;border:0}
-.foodTile meter::-webkit-meter-optimum-value{background:#57906c}
-.foodTile.short meter::-webkit-meter-optimum-value{background:#ef8253}
-.stockEdit{text-align:center}
-.stockEdit h2{margin:6px 0}
-.stockEdit .quantity{display:flex;align-items:center;justify-content:space-between;font-weight:650;gap:8px;margin:20px 0 8px;text-align:left}
-.quantity span{display:flex;align-items:center;gap:7px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:white}
-.quantity input{width:85px;text-align:right;font-size:19px;border:none;outline-color:var(--red)}
-.adjust{display:flex;gap:6px;justify-content:flex-end}
-.adjust button{font-size:13px;padding:0 12px;min-height:40px}
-.stockEdit p{text-align:left;font-size:14px}
-.stockResult{font-weight:650;background:#f2eee6;padding:14px 6px;border-radius:12px;margin:18px 0}
+.foodAmount{text-align:right;color:#246947;font-variant-numeric:tabular-nums}
+.foodAmount svg{display:block;background:#edf6ec;padding:8px;height:36px;width:36px;border-radius:50%}
+.foodAmount small{color:inherit;font-weight:550}
+.foodTile.short .foodAmount{color:#b43e1d}
+.stockMeter{display:block;background:#eeeae3;border-radius:4px;margin-top:7px;height:4px;max-width:170px}
+.stockMeter i{display:block;height:100%;border-radius:4px;background:#57906c}
+.short .stockMeter i{background:#ef8253}
+.editTitle{display:flex;align-items:center;gap:14px;padding-right:42px}
+.editTitle .groceryArt{width:62px;height:62px;border-radius:18px}
+.editTitle h2{margin-bottom:3px;overflow-wrap:anywhere}
+.quantity{margin-top:16px}
+.quantity .row{font-weight:650;margin-bottom:6px;min-height:32px}
+.unitToggle{display:flex;gap:2px;background:#eeeae2;border-radius:12px;padding:3px}
+.unitToggle button{min-height:34px;min-width:47px;font-size:14px;padding:0 9px;border-radius:10px;border:none;background:none}
+.unitToggle [aria-pressed=true]{background:white;box-shadow:0 1px 5px #44362218}
+.amountBox{display:flex;align-items:center;gap:6px;padding:6px;background:white;border-radius:18px;border:1px solid var(--line)}
+.amountBox:focus-within{border-color:var(--red)}
+.amountBox button{border:none;background:#f6f3ed;width:46px;padding:0;height:46px}
+.amountBox label{display:flex;align-items:baseline;gap:6px;flex:1;min-width:0;padding:0 5px;color:var(--muted)}
+.amountBox input{font:730 27px BG;color:var(--ink);text-align:center;min-width:0;width:100%;border:0;outline:none}
+.amountBox input[aria-invalid=true]{color:#b43e1d}
+.adjust{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.adjust button{font-size:13px;padding:0 8px;min-height:40px;flex:auto;border-radius:12px}
+.packAdd{border:0;color:#246947;background:#e6f3e7;margin-top:8px;width:100%}
+.stockEdit p{font-size:14px;line-height:1.4;margin:10px 0}
+.stockResult{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px;background:#f2eee6;padding:14px;border-radius:12px;margin:14px 0}
 .stockEdit .primary,.unpack{width:100%}
+@media(max-width:640px){
+ .fridgeToolbar{flex-direction:column;align-items:stretch;gap:9px}
+ .fridgeToolbar .fridgeIdeas{max-width:none;height:44px}
+ .fridgeToolbar .search label{height:46px}
+ .stockFilters{gap:6px}
+ .stockFilters button{font-size:12px}
+ .stockEdit .primary{position:sticky;bottom:6px}
+ .foodTile{padding:9px 11px;gap:10px;font-size:15px}
+}
 .covered{display:inline-flex;margin:0 5px 6px 0;padding:4px 12px 4px 4px;font-size:14px}
 .covered .groceryArt{width:34px;height:34px}
 .item div{overflow-wrap:anywhere;min-width:0}
 @media(max-width:540px){
- .foodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .item{gap:7px;font-size:14px}
  .item small{font-size:13px}
  .item .groceryArt{width:35px;height:35px}
@@ -290,3 +319,5 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .matchBox.lowCoverage{background:#f6f3ed;color:#635c50}.matchBox.lowCoverage small{color:#635c50}
 .recipeFilters [data-a="ideas"]{order:-2}
 .recipeFilters [data-a="chip:2"]{order:-1}
+.adjust button{flex-direction:column;gap:2px;min-height:51px;flex:1;padding:4px;line-height:1.15}
+.adjust small{font-size:12px;font-weight:500;overflow-wrap:anywhere}
