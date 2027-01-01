@@ -19,7 +19,7 @@ const icon=(data:typeof Heart,size=20)=>`<svg width="${size}" height="${size}" v
 const btn=(a:string,t:string,c='',label='')=>`<button data-a="${a}" class="${c}" ${a==='update'?'title="'+label+'"':''} ${label?'aria-label="'+label+'"':''}>${t}</button>`
 const money=(n:number)=>'€'+n.toFixed(2), sum=(a:number[])=>a.reduce((x,y)=>x+y,0)
 const fmt=(n:number)=>Number(n.toFixed(2))
-const tabs=['Discover','My week','Saved','Cart'],icons=[Compass,CalendarDays,Heart,ShoppingBasket]
+const tabs=['Discover','My week','Saved',zh?'雪櫃':'Fridge','Cart'],icons=[Compass,CalendarDays,Heart,Refrigerator,ShoppingBasket]
 const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
 
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
@@ -40,12 +40,13 @@ let timer:number
 function toast(t:string){$('#toast').innerText=t;$('#toast').className='show';clearTimeout(timer);timer=window.setTimeout(()=>$('#toast').className='',2300)}
 function persist(){localStorage.kaifan=JSON.stringify(state)}
 function header(){
- $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===3&&state.cart.length?`<sup>${state.cart.length}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('update',icon(RefreshCw,17),'update',zh?'更新應用程式':'Update app')}${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
+ $('header').innerHTML=`<div class="top">${btn('page:0','<img src="icon.svg" width="46" alt="">Kaifan','brand')}<nav>${tabs.map((t,i)=>btn('page:'+i,icon(icons[i])+t+(i===4&&state.cart.length?`<sup>${state.cart.length}</sup>`:''),page===i?'active':'')).join('')}</nav><div class="tools">${btn('update',icon(RefreshCw,17),'update',zh?'更新應用程式':'Update app')}${btn('lang',zh?'EN':'繁中','lang')}${btn('portion',icon(UsersRound,18)+state.portions+' servings'+icon(ChevronDown,16),'pill')}</div></div>`
 }
 function render(){
  persist();header()
  if(page===1)return week()
- if(page===3)return cart()
+ if(page===3)return stockPage()
+ if(page===4)return cart()
  main.innerHTML=`<div class="row heading discoverHeading"><h1>${page?'Saved recipes':day?'Pick for '+day:'What’s cooking?'}<svg width="37" height="38" viewBox="0 0 37 38"><path d="M5 15L10 3M14 21L29 10M17 30L31 31" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>${day?btn('page:1','Cancel','primary'):'<div class="discoverActions">'+(!page?btn('quick',icon(Flame,17)+'Super lazy','quick'):'')+btn('random',icon(Dices)+'Surprise me','primary')+'</div>'}</div>
  <div class="search"><label>${icon(Search,21)}<input type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes"></label>
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
@@ -258,7 +259,7 @@ if(stock.lemon){
  delete stock.lemon
  saveStock()
 }
-let fridge=false,stockFilter=0,stockQuery=''
+let stockFilter=2,stockQuery=''
 const titleOf=(k:string)=>zh?foods[prices[k][0]]:prices[k][0]
 function demand(){
  const totals:Record<string,number>={}
@@ -269,9 +270,27 @@ function balance(k:string,planned:number){
  const have=stock[k]?.have||0
  return {have,v:fmt(Math.max(0,planned-have))}
 }
-function stockTabs(){
- const missing=basket().filter(r=>r.v).length
- return '<div class="stockTabs">'+btn('view:0',icon(ShoppingBasket,18)+(zh?'要買':'To buy')+' · '+missing,!fridge?'selected':'')+btn('view:1',icon(Refrigerator,18)+(zh?'我的雪櫃':'My fridge'),fridge?'selected':'')+'</div>'
+function shelves(){
+ const sections=[
+  {label:zh?'冰格':'Freezer',zones:[5],samples:['salmon','peas','edamame']},
+  {label:zh?'奶類及蛋':'Dairy & eggs',zones:[3],samples:['milk','egg','kwark']},
+  {label:zh?'蔬果':'Fruit & veg',zones:[0],samples:['broccoli','carrot','apple']},
+  {label:zh?'肉類及豆腐':'Meat & tofu',zones:[4],samples:['chicken','steak','tofu']},
+  {label:zh?'食品櫃':'Pantry',zones:[1,2],samples:['rice','soy','pasta']}
+ ]
+ const totals=demand()
+ const shelf=({label,zones,samples}:typeof sections[number])=>{
+  const keys=Object.keys(prices).filter(k=>stock[k]?.have>0&&zones.includes(prices[k][2]))
+  const items=keys.length?keys:samples
+  return `<div class="shelf"><div class="shelfTitle">${label}<span>${keys.length}</span></div>
+   <div class="shelfGoods">${items.map(k=>{
+    const have=stock[k]?.have||0
+    const short=balance(k,totals[k]||0).v
+    return btn('stock:'+k,picture(k)+'<span>'+titleOf(k)+'</span><strong>'+(have?qty(k,have):icon(Plus,13)+(zh?'加入':'Add'))+'</strong>',have?'stored'+(short?' low':''):'suggested')
+   }).join('')}</div></div>`
+ }
+ return `<div class="kitchen"><div class="cooler"><div class="vent" aria-hidden="true"><i></i><b></b><i></i></div>${sections.slice(0,4).map(shelf).join('')}</div>
+ <div class="cupboard">${shelf(sections[4])}</div></div>`
 }
 function stockPage(){
  const totals=demand()
@@ -279,18 +298,23 @@ function stockPage(){
   const need=totals[k]||0
   return {k,nl,zone,need,...balance(k,need),search:[en,nl,foods[en],aliases(k)].join(' ').toLowerCase()}
  })
- const labels=zh?['全部','要買','家中有','餐單所需']:['All','To buy','In stock','For meals']
+ const labels=zh?['全部','要買','層架','餐單所需']:['All items','To buy','Shelves','For meals']
  const matches=(item:typeof items[number],i:number)=>[true,item.v>0,item.have>0,item.need>0][i]
- main.innerHTML+=`<div class="fridgeToolbar"><div class="search"><label>${icon(Search)}<input id="findFood" type="search" placeholder="${zh?'搜尋食材或荷蘭文名稱':'Search groceries or Dutch names'}" aria-label="${zh?'搜尋食材':'Find groceries'}"></label></div>
+ main.innerHTML=`<div class="row heading fridgeHeading"><h1>${zh?'我的雪櫃':'My fridge'}</h1>${btn('filterStock:0',icon(Plus,18)+(zh?'加入食材':'Add items'),'primary')}</div><div class="fridgeToolbar"><div class="search"><label>${icon(Search)}<input id="findFood" type="search" placeholder="${zh?'搜尋食材或荷蘭文名稱':'Search groceries or Dutch names'}" aria-label="${zh?'搜尋食材':'Find groceries'}"></label></div>
  ${btn('ideas',icon(ChefHat)+(zh?'雪櫃煮意':'Cook from fridge')+icon(ArrowRight,18),'fridgeIdeas')}</div>
- <div class="stockFilters">${labels.map((s,i)=>btn('filterStock:'+i,'<strong>'+items.filter(item=>matches(item,i)).length+'</strong>'+s,i===stockFilter?'selected':'')).join('')}</div>
+ <div class="stockFilters">${[2,0,1,3].map(i=>btn('filterStock:'+i,'<strong>'+items.filter(item=>matches(item,i)).length+'</strong>'+labels[i],i===stockFilter?'selected':'')).join('')}</div>
  <div id="stockGrid"></div>`
  const input=$('#findFood') as HTMLInputElement
  function draw(){
+  if(stockFilter===2&&!stockQuery.trim()){
+   $('#stockGrid').innerHTML=shelves()
+   translate()
+   return
+  }
   const titles=[zh?'要買':'To buy',zh?'家中有':'In stock',...zones]
   const groups=titles.map(()=>[] as string[])
   for(const item of items){
-   if(!matches(item,stockFilter)||!item.search.includes(stockQuery.trim().toLowerCase()))continue
+   if((stockFilter!==2&&!matches(item,stockFilter))||!item.search.includes(stockQuery.trim().toLowerCase()))continue
    const {k,nl,zone,v,have,need}=item
    const group=stockFilter||stockQuery?zone+2:v?0:have?1:zone+2
    const status=need?`<span class="stockMeter"><i style="width:${Math.min(100,100*have/need)}%"></i></span>`:''
@@ -299,7 +323,7 @@ function stockPage(){
     <span class="foodAmount">${have||need?'<strong>'+qty(k,have)+'</strong>':icon(Plus,18)}${short?'<small>'+short+'</small>':''}</span>`,'foodTile '+(v?'short':'')))
   }
   $('#stockGrid').innerHTML=groups.map((g,i)=>g.length?`<h3>${titles[i]} <small>${g.length}</small></h3><div class="foodGrid">${g.join('')}</div>`:'').join('')||
-   `<p>${stockQuery?(zh?'找不到食材':'No matching groceries'):stockFilter===1?(zh?'沒有需要買的食材':'No missing ingredients'):(zh?'在「全部」選擇食材或加入餐單。':'Choose groceries in All or add meals to your cart.')}</p>${btn('view:1',zh?'查看全部食材':'Show all groceries','link')}`
+   `<p>${stockQuery?(zh?'找不到食材':'No matching groceries'):stockFilter===1?(zh?'沒有需要買的食材':'No missing ingredients'):(zh?'在「全部」選擇食材或加入餐單。':'Choose groceries in All or add meals to your cart.')}</p>${btn('filterStock:0',zh?'查看全部食材':'Show all groceries','link')}`
   translate()
  }
  input.value=stockQuery
@@ -445,9 +469,7 @@ function cart(){
  const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
  const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
- main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:fridge?(zh?'我的雪櫃':'My fridge'):'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):!fridge&&state.cart.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
- if(!shopping)main.innerHTML+=stockTabs()
- if(fridge)return stockPage()
+ main.innerHTML=`<div class="row heading"><h1>${shopping?stores[shopping]:'Shopping cart'}</h1>${shopping?btn('shop:0','Exit shop'):state.cart.length?btn('clear',icon(Trash2,16)+'Clear'):''}</div>`
  if(!rows.length){main.innerHTML+=`<section><h2>Your cart is empty</h2><p>Add a recipe or plan your week to build a shopping list.</p>${btn('reset','Find recipes','primary')}</section>`;return}
  if(!shopping)main.innerHTML+=(state.cart.length?`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>`:'')+`
  <div class="stores">${[0,...storeIds].map(i=>btn('store:'+i,brand(i)+(i===6?tokoLabel:stores[i]+(i&&list.some(r=>!r.offers.some(x=>x.s===i))?' + mix':''))+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
@@ -482,13 +504,14 @@ document.addEventListener('click',ev=>{
    return
   }
   positions[page]=shopping||day?0:scrollY
+  if(i===3){stockQuery='';stockFilter=2;positions[i]=0}
   page=i;day='';shopping=0;fromFridge=false
   render();translate()
   scrollTo(0,positions[i]||0)
   navigate(previous,i)
   return
  }
- case 'manageFridge':page=3;fridge=true;shopping=0;stockQuery='';stockFilter=0;day='';scrollTo(0,0);break
+ case 'manageFridge':page=3;shopping=0;stockQuery='';stockFilter=2;day='';scrollTo(0,0);break
  case 'ideas':
   if(page===3){reset();fromFridge=true;scrollTo(0,0)}
   else fromFridge=!fromFridge
@@ -547,14 +570,13 @@ document.addEventListener('click',ev=>{
  }
  case 'pick':day=v;reset();scrollTo(0,0);break
  case 'fill':fillWeek();break
- case 'sendWeek':fridge=false;state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
- case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:i===78?4:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?(i===78?4:state.portions):n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===3)cart();return
+ case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=4;scrollTo(0,0);break
+ case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:i===78?4:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?(i===78?4:state.portions):n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===4)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
  case 'weekDel':case 'cartDel':(a==='weekDel'?state.week:state.cart).splice(i,1);break
  case 'shop':shopping=i;scrollTo(0,0);break
  case 'store':state.store=i;break
- case 'view':fridge=!!i;stockQuery='';stockFilter=0;scrollTo(0,0);break
- case 'filterStock':stockFilter=i;scrollTo(0,0);break
+ case 'filterStock':stockQuery='';stockFilter=i;scrollTo(0,0);break
  case 'stock':return editStock(v)
  case 'saveStock':{
   const h=$('#have') as HTMLInputElement
@@ -583,7 +605,7 @@ document.addEventListener('click',ev=>{
  case 'sources':{const tokoItems=basket().filter(r=>!r.owned&&prices[r.k][8]);return show(`<section><h2>Pack prices</h2><p>${zh?'Lidl/ALDI 採用 Lidl 的資料，並非 ALDI 的報價。四間超市的配對價格來自':'Lidl/ALDI uses Lidl listings as an estimate for ALDI. Refresh checks matched products at Lidl, Jumbo, Dirk and Albert Heijn via'} <a href="https://www.checkjebon.nl">Checkjebon</a>.</p><p>${zh?'亞洲超市採用東方行網店的價格快照，並不隨按鈕更新。':'Toko uses saved Amazing Oriental webshop prices. The refresh button does not update them.'}</p>
  ${tokoItems.length?'<details><summary>'+(zh?'查看東方行商品':'View Toko products')+'</summary>'+tokoItems.map(r=>'<p><a target="_blank" rel="noopener" href="'+prices[r.k][8]![3]+'">'+prices[r.k][8]![2]+'</a></p>').join('')+'</details>':''}<p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新四間超市價格（約 10 MB）':'Refresh 4 stores (~10 MB)','primary')}</section>`)}
  }
- const expanded=page===3&&$('details')?.hasAttribute('open')
+ const expanded=page===4&&$('details')?.hasAttribute('open')
  modal.close();render()
  if(a==='saveStock')toast((zh?'已儲存 ':'Saved ')+titleOf(v)+' · '+qty(v,stock[v].have))
  if(expanded&&$('details'))$('details').setAttribute('open','')
