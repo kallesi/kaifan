@@ -1,25 +1,28 @@
+import {animate,pop,navigate,centerChip,installSheet} from './motion'
 import {refreshLidl,type Prices} from "./prices"
 import {zh,dishes,foods,steps,translate} from './zh'
 import {meals} from './meals'
-import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,BookOpen,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,Volume2,ShoppingCart,ChevronRight,MapPin,Repeat2,ChefHat} from 'lucide'
+import {RefreshCw,Compass,CalendarDays,Heart,ShoppingBasket,UsersRound,ChevronDown,Search,Dices,Drumstick,Carrot,SlidersHorizontal,Clock3,Flame,Dumbbell,Plus,Minus,X,Check,ArrowRight,Trash2,ShoppingCart,ChevronRight,MapPin,ChefHat} from 'lucide'
 type Meal=typeof meals[number]
 type Entry={id:number,n:number,day?:string}
-type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],known:string[],owned:string[],store:number}
-const state:State=JSON.parse(localStorage.kaifan||'null')||{saved:[],portions:2,cart:[],week:[],done:[],known:[],owned:[],store:0}
+type State={saved:number[],portions:number,cart:Entry[],week:Entry[],done:string[],owned:string[],store:number}
+const state:State=JSON.parse(localStorage.kaifan||'null')||{saved:[],portions:2,cart:[],week:[],done:[],owned:[],store:0}
 const $=(s:string)=>document.querySelector<HTMLElement>(s)!
 const main=$('main'),modal=$('dialog') as HTMLDialogElement
+installSheet(modal)
+const positions:number[]=[]
 const icon=(data:typeof Heart,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${data.map(([tag,a])=>`<${tag} ${Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')}/>`).join('')}</svg>`
 const btn=(a:string,t:string,c='',label='')=>`<button data-a="${a}" class="${c}" ${a==='update'?'title="'+label+'"':''} ${label?'aria-label="'+label+'"':''}>${t}</button>`
 const money=(n:number)=>'€'+n.toFixed(2), sum=(a:number[])=>a.reduce((x,y)=>x+y,0)
 const fmt=(n:number)=>Number(n.toFixed(2))
-const tabs=['Discover','My week','Saved','Cart','Learn'],icons=[Compass,CalendarDays,Heart,ShoppingBasket,BookOpen]
+const tabs=['Discover','My week','Saved','Cart'],icons=[Compass,CalendarDays,Heart,ShoppingBasket]
 const days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ')
 const stores=['Best mix','ALDI','Lidl']
 const zones=['Groente en fruit · Produce','Pasta en rijst · Dry goods','Houdbaar · Pantry & tins','Zuivel en eieren · Dairy & eggs','Vlees en vega · Chilled','Diepvries · Frozen']
 const chips=['All recipes','Quick meals','High protein','Gut friendly','Meal prep','Asian','Air fryer','Vegetarian']
 const emoji=['','⚡','💪','🌱','🍱','🥢','🔥','🥬']
 const veggies='broccoli cucumber edamame cabbage carrot tomato spinach green pepper mush corn peas potato rocket'.split(' ')
-let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,learning='',flipped=false,shopping=0
+let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0,shopping=0
 let prices:Prices
 const pack=(k:string,s:number)=>prices[k][s===1?4:5]
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=pack(k,state.store||1);return Number(v)*p/q/2}))
@@ -35,7 +38,6 @@ function render(){
  persist();header()
  if(page===1)return week()
  if(page===3)return cart()
- if(page===4)return learn()
  main.innerHTML=`<div class="row heading"><h1>${page?'Saved recipes':day?'Pick for '+day:'What’s cooking?'}<svg width="37" height="38" viewBox="0 0 37 38"><path d="M5 15L10 3M14 21L29 10M17 30L31 31" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>${btn(day?'page:1':'random',day?'Cancel':icon(Dices)+'Surprise me','primary')}</div>
  <div class="search"><label>${icon(Search,21)}<input type="search" placeholder="Search recipes or ingredients…" aria-label="Search recipes"></label>
  ${btn('protein',icon(Drumstick)+(protein||'Protein')+icon(ChevronDown,16),protein?'on':'')}
@@ -43,6 +45,7 @@ function render(){
  ${btn('filter',icon(SlidersHorizontal)+'Filters'+(sort||limit?' •':''),sort||limit?'on':'')}</div>
  <div class="chips">${chips.map((t,i)=>btn('chip:'+i,(i?`<span>${emoji[i]}</span>`:'')+t,chip===i?'selected':'')).join('')}</div><div id="grid"></div>`
  const input=$('input') as HTMLInputElement
+ if(chip){const active=$('.chips .selected'),row=$('.chips');row.scrollLeft=active.offsetLeft-(row.clientWidth-active.offsetWidth)/2}
  input.value=query;input.oninput=()=>{query=input.value;grid();translate()};grid()
 }
 function results(){
@@ -58,7 +61,7 @@ function grid(){
  $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
 function show(html:string){
- modal.innerHTML=btn('close',icon(X),'close','Close')+html
+ modal.innerHTML='<div class="grip" aria-hidden="true"></div>'+btn('close',icon(X),'close','Close')+html
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
@@ -142,15 +145,6 @@ function cart(){
  }).join('')}</section>`
  }
 }
-const zhTips:Record<string,string>={chicken:'Kipfilet 是雞胸，kipdijfilet 是較嫩滑的雞髀肉。',steak:'快煎可選 kogelbiefstuk，逆紋切更嫩。',potato:'Kruimig 粉質適合薯角，vastkokend 結實適合沙律。',soy:'Zoute sojasaus 是鹹豉油，ketjap manis 則偏甜。',peanut:'100% pindakaas 只含花生，加溫水、豉油和檸檬汁可做沙嗲汁。',rice:'Pandanrijst 是香米，zilvervliesrijst 是糙米。',edamame:'冷凍區找去殼毛豆，亦可改用青豆。',beans:'Uitlekgewicht 是瀝乾後重量，方便比較罐頭。',tofu:'冷藏素食區找豆腐，抹乾較容易煎脆。',chili:'Sambal oelek 是辣椒醬，先試半茶匙。',salmon:'Diepvries 是冷凍，可與鮮魚比較每公斤價格。',yogurt:'Naturel 是原味，magere kwark 較濃稠，蛋白質豐富。'}
-const tips:Record<string,string>={
- chicken:'Filet means breast here. Kipdijfilet is thigh, which stays juicy in a hot pan.',steak:'Look for kogelbiefstuk for quick searing. Slice across the visible muscle fibres.',potato:'Kruimig means floury, ideal for crispy wedges. Vastkokend stays firm for salad.',soy:'Choose zoute sojasaus for savoury dishes. Ketjap manis is much sweeter.',peanut:'100% pindakaas is just peanuts. Whisk with warm water, soy and lemon for satay sauce.',rice:'Pandanrijst is fragrant jasmine rice. Zilvervliesrijst is wholegrain brown rice.',edamame:'Check the freezer for shelled sojabonen. Swap in tuinerwten if unavailable and cook as directed.',beans:'Uitlekgewicht is the drained weight. Compare cans by how many beans you get after draining.',tofu:'Find tofu in the chilled vega section. Press it dry to get a crispy crust.',chili:'Sambal oelek is ground chilli. Start with half a teaspoon and taste.',salmon:'Diepvries means frozen. Compare the price per kilo with fresh fish.',yogurt:'Naturel means plain. Magere kwark is a thicker high-protein alternative.'}
-function learn(){
- const keys=Object.keys(prices)
- if(!learning)learning=keys.find(k=>!state.known.includes(k))||keys[0]
- const [en,nl,z]=prices[learning]
- main.innerHTML=`<div class="row heading"><h1>Learn Dutch</h1><strong>${state.known.length} / ${keys.length} learned</strong></div><section class="panel flash"><small>${zones[z]}</small>${btn('speak',icon(Volume2),'','Pronounce word')}${btn('flip','<h1>'+nl+'</h1>'+(flipped?'<h2>'+en+'</h2><p>'+(zh?(zhTips[learning]||'在 '+zones[z].split(' · ')[0]+' 區找 '+nl+'，可比較每公斤或每公升價格。'):tips[learning]||'Look for '+nl.toLowerCase()+' in '+zones[z].split(' · ')[0]+'. Compare the small print for prijs per kilo or per liter.')+'</p>':'Tap to reveal'),'face')}<div class="actions">${btn('skip',icon(Repeat2)+'Practice later')}${btn('known',icon(Check)+'Got it','primary')}</div></section><h2>Supermarket tricks</h2>${['Prijs per kilo|The smallest shelf label often shows the price per kilo. Use it to compare value, then check whether you can finish the larger pack.','1 + 1 gratis|Buy one, get one free. Check whether a loyalty card is required and whether you can freeze the extra pack.','THT or TGT?|Ten minste houdbaar tot is best before. Te gebruiken tot is use by, a safety deadline. Cook or freeze before it expires.','Toko|An Asian grocer. A useful backup for sambal, noodles and soy sauce when your local discount shop has a limited range.'].map(t=>{let [a,b]=t.split('|');return '<details class="panel"><summary>'+a+'</summary><p>'+b+'</p></details>'}).join('')}`
-}
 function reset(){chip=limit=sort=0;query=protein=veg='';page=0}
 function change(v:number,d:number){return Math.max(1,Math.min(12,v+d))}
 document.addEventListener('click',ev=>{
@@ -160,9 +154,24 @@ document.addEventListener('click',ev=>{
  switch(a){
  case 'update':modal.close();void updateApp();return
  case 'lang':localStorage.language=zh?'en':'zh';location.reload();return
- case 'page':page=i;day='';shopping=0;scrollTo(0,0);break
+ case 'close':modal.close();return
+ case 'page':{
+  const previous=page
+  if(page===i&&!day&&!shopping){
+   scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+   return
+  }
+  positions[page]=shopping||day?0:scrollY
+  page=i;day='';shopping=0
+  render();translate()
+  scrollTo(0,positions[i]||0)
+  navigate(previous,i)
+  return
+ }
  case 'reset':reset();break
- case 'chip':chip=i;document.querySelectorAll('.chips button').forEach((b,j)=>b.classList.toggle('selected',j===i));grid();return
+ case 'chip':chip=i;document.querySelectorAll('.chips button').forEach((b,j)=>b.classList.toggle('selected',j===i));centerChip(el);grid()
+ animate($('#grid'),[{opacity:.4,translate:'0 8px'},{opacity:1,translate:'0 0'}])
+ return
  case 'protein':return picker('Choose protein',['',...new Set(meals.map(m=>m.type))],'p',protein)
  case 'veg':return picker('Choose a vegetable',['',...veggies],'v',veg,['',...veggies.map(k=>prices[k][0])])
  case 'p':protein=v;break
@@ -172,16 +181,23 @@ document.addEventListener('click',ev=>{
  case 'limit':limit=i;render();return filters()
  case 'portion':return show('<section><h2>Default servings</h2><p>For new meals and cart additions</p>'+stepper('portionN',state.portions)+'<hr>'+btn('update',icon(RefreshCw,17)+(zh?'更新應用程式':'Update app'))+'</section>')
  case 'portionN':state.portions=change(state.portions,i);persist();header();el.closest('.step')!.outerHTML=stepper('portionN',state.portions);return
- case 'save':state.saved=toggle(state.saved,i);persist();header();if($('#grid'))grid();if(modal.open)el.outerHTML=heart(meals[i]);return
+ case 'save':state.saved=toggle(state.saved,i);persist()
+ document.querySelectorAll('[data-a="save:'+i+'"]').forEach(button=>{
+  button.classList.toggle('liked',state.saved.includes(i))
+  button.setAttribute('aria-label',state.saved.includes(i)?'Unsave':'Save')
+  pop(button.querySelector('svg'))
+ })
+ if(page===2&&!state.saved.includes(i))grid()
+ return
  case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
  case 'open':current=i;n=state.portions;return detail()
- case 'n':{const offset=modal.scrollTop;n=change(n,i);detail();modal.scrollTop=offset;return}
+ case 'n':{const offset=modal.scrollTop;n=change(n,i);detail();modal.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return picker('Choose a day',days,'assign','',days.map(d=>d+(state.week.some(e=>e.day===d)?' · replace':'')))
  case 'assign':state.week=state.week.filter(e=>e.day!==(day||v));state.week.push({id:current,n,day:day||v});page=1;day='';scrollTo(0,0);break
  case 'pick':day=v;reset();scrollTo(0,0);break
  case 'fill':{const pool=meals.filter(m=>!state.week.some(e=>e.id===m.id)&&cost(m)<3.5);for(const d of days)if(!state.week.some(e=>e.day===d))state.week.push({id:pool.splice(Math.floor(Math.random()*pool.length),1)[0].id,n:state.portions,day:d});break}
  case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=3;scrollTo(0,0);break
- case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();if(page===3)cart();return
+ case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===3)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
  case 'weekDel':case 'cartDel':(a==='weekDel'?state.week:state.cart).splice(i,1);break
  case 'shop':shopping=i;scrollTo(0,0);break
@@ -200,11 +216,11 @@ document.addEventListener('click',ev=>{
  return
  }
  case 'sources':return show(`<section><h2>Pack prices</h2><p>Kaifan compares one representative pack per ingredient at each store. Prices come from <a href="https://www.aldi.nl/producten.html">ALDI NL</a> and <a href="https://www.checkjebon.nl">Checkjebon</a> for Lidl. Missing packs use labelled estimates. Garlic clove counts are approximate.</p><p>Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.</p>${btn('refresh',zh?'更新 Lidl 價格（約 10 MB）':'Refresh Lidl prices (~10 MB)','primary')}</section>`)
- case 'speak':{const u=new SpeechSynthesisUtterance(prices[learning][1]);u.lang='nl-NL';speechSynthesis.speak(u);return}
- case 'flip':flipped=!flipped;break
- case 'known':case 'skip':{if(a==='known'&&!state.known.includes(learning))state.known.push(learning);let keys=Object.keys(prices),j=keys.indexOf(learning);learning=[...keys.slice(j+1),...keys.slice(0,j+1)].find(k=>!state.known.includes(k))||keys[(j+1)%keys.length];flipped=false;break}
  }
+ const expanded=page===3&&$('details')?.hasAttribute('open')
  modal.close();render()
+ if(expanded&&$('details'))$('details').setAttribute('open','')
+ if(a==='check')pop(document.querySelector('[data-a="check:'+v+'"] b'))
 })
 document.addEventListener('click',translate)
 modal.onclick=e=>{if(e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()}

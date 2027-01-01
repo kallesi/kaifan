@@ -65,7 +65,6 @@ Discover|探索
 My week|一週餐單
 Saved|收藏
 Cart|購物車
-Learn|學習
 What’s cooking?|今日食咩？
 Search recipes or ingredients…|搜尋食譜或食材…
 Surprise me|隨機推介
@@ -130,11 +129,6 @@ Price details|價格詳情
 Pack prices|包裝價格
 Already at home|家中已有
 All picked up!|已買齊！
-Learn Dutch|學荷蘭文
-Tap to reveal|點擊查看答案
-Practice later|稍後練習
-Got it|已學會
-Supermarket tricks|超市小貼士
 Tap a heart to save a recipe|按心形收藏食譜
 Browse all recipes|瀏覽所有食譜
 No matching meals|沒有符合條件的食譜
@@ -147,17 +141,12 @@ Kaifan compares one representative pack per ingredient at each store. Prices com
 and|及
 for Lidl. Missing packs use labelled estimates. Garlic clove counts are approximate.|的 Lidl 資料。缺少資料的包裝會標示為估算。蒜瓣數量為約數。
 Snapshot data, not live inventory. Prices, offers, availability and aisle order vary by branch. Check labels in store. Oil, salt and pepper are pantry basics.|價格為資料快照。各店價格、優惠、庫存及貨架位置或有不同，請以店內標籤為準。預設家中已有油、鹽及胡椒。
-The smallest shelf label often shows the price per kilo. Use it to compare value, then check whether you can finish the larger pack.|留意價錢牌上的每公斤價格，比較後再考慮能否用完整個大包裝。
-Buy one, get one free. Check whether a loyalty card is required and whether you can freeze the extra pack.|買一送一。留意是否需要會員卡，以及多買的一包能否冷凍。
-Ten minste houdbaar tot is best before. Te gebruiken tot is use by, a safety deadline. Cook or freeze before it expires.|THT 是最佳食用日期。TGT 是安全食用期限，請於到期前煮熟或冷凍。
-An Asian grocer. A useful backup for sambal, noodles and soy sauce when your local discount shop has a limited range.|亞洲雜貨店。超市買不到辣椒醬、麵或豉油時可到這裏找。
 Save|收藏
 Unsave|取消收藏
 Close|關閉
 More servings|增加份量
 Fewer servings|減少份量
 Remove meal|移除餐點
-Pronounce word|播放讀音
 Search recipes|搜尋食譜`.split('\n').map(l=>l.split('|')))}
 export function translate(){
  if(!zh)return
@@ -167,7 +156,7 @@ export function translate(){
  const t=x.trim()
  if(labels[t])return x.replace(t,labels[t])
  if(t.startsWith('Estimates based'))return '食材用量估價以 '+(t.includes('ALDI')?'ALDI':'Lidl')+' 為準。購物車顯示整包價格。圖片只供參考。'
- return x.replace(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/g,m=>labels[m]).replace('Pick for ','選擇').replace('Add to ','加入').replace('replace','取代').replace('Added to cart','已加入購物車').replace('meals in your cart · Edit servings','道菜 · 更改份量').replace('in ingredients','食材費用').replace(' servings',' 份').replace('/ serving','/ 份').replace(' min',' 分鐘').replace('Approx.','約').replace(' for ',' · 人數 ').replace('Nutrition per serving','每份營養').replace('g protein','克蛋白質').replace('kcal','千卡').replace('Up to','不超過').replace(/Show (\d+) recipes/,'顯示 $1 道食譜').replace('learned','已學會').replace('Next ·','下一區 ·').replace('Produce','蔬果').replace('Dry goods','乾糧').replace('Pantry & tins','醬料及罐頭').replace('Dairy & eggs','奶類及蛋').replace('Chilled','冷藏').replace('Frozen','冷凍').replace('Need','需要').replace('Estimated pack','估算包裝').replace(' est.',' 估算').replace(' pcs',' 件').replace(' bunch',' 扎').replace(' cloves',' 瓣')
+ return x.replace(/Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday/g,m=>labels[m]).replace('Pick for ','選擇').replace('Add to ','加入').replace('replace','取代').replace('Added to cart','已加入購物車').replace('meals in your cart · Edit servings','道菜 · 更改份量').replace('in ingredients','食材費用').replace(' servings',' 份').replace('/ serving','/ 份').replace(' min',' 分鐘').replace('Approx.','約').replace(' for ',' · 人數 ').replace('Nutrition per serving','每份營養').replace('g protein','克蛋白質').replace('kcal','千卡').replace('Up to','不超過').replace(/Show (\d+) recipes/,'顯示 $1 道食譜').replace('Next ·','下一區 ·').replace('Produce','蔬果').replace('Dry goods','乾糧').replace('Pantry & tins','醬料及罐頭').replace('Dairy & eggs','奶類及蛋').replace('Chilled','冷藏').replace('Frozen','冷凍').replace('Need','需要').replace('Estimated pack','估算包裝').replace(' est.',' 估算').replace(' pcs',' 件').replace(' bunch',' 扎').replace(' cloves',' 瓣')
  }
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
  while(walker.nextNode()){
