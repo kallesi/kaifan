@@ -33,7 +33,7 @@ let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0
 let prices:Prices
 const logos:Record<number,string[]>={2:['lidl.svg','aldi.svg'],3:['jumbo.png'],4:['dirk.ico'],5:['ah.png'],6:['toko.svg']}
 const brand=(s:number)=>'<span class="storeLogo">'+(s===0?icon(ShoppingBasket,26):logos[s].map(f=>'<img alt="" src="logos/'+f+'">').join(''))+'</span>'
-const recipeStore=(m:Meal)=>m.ingredients.jerk||m.ingredients.yeast&&state.store!==3?5:state.store||2
+const recipeStore=(m:Meal)=>m.ingredients.jerk||m.ingredients.onionpowder&&state.store!==3?5:state.store||2
 const rateStore=(m:Meal)=>recipeStore(m)===6?'Toko + Lidl/ALDI':stores[recipeStore(m)]
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=supermarketPack(prices[k],recipeStore(m));return Number(v)*p/q/2}))
 const qty=(k:string,v:number)=>fmt(v)+' '+(k==='microwave'?(zh?'袋':v===1?'bag':'bags'):prices[k][3])
@@ -90,7 +90,7 @@ function results(){
  const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg]||veg==='mush'&&m.ingredients.chestnut)&&(!limit||cost(m)<=limit)&&
  (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
  [true,!!lazy[m.id],m.flags.includes('K'),m.time<=20&&!m.flags.includes('K'),m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S'),m.flags.includes('N')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.flags.includes('N')?'movie night healthy snacks chips crisps 電影之夜 薯片 '+(m.ingredients.grana?'doritos nacho cheese 多力多滋':'pringles sour cream and onion 品客 洋蔥'):'',m.flags.includes('K')?'ninja creami ice cream dessert ben jerry frozen yogurt 雪糕 冰淇淋':'',m.name,m.name.replaceAll(' ',''),m.id===78?'chicken jerk jamaican one pot 雞髀肉':'' ,m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.flags.includes('N')?'movie night healthy snacks chips crisps 電影之夜 薯片 '+(m.name.includes('Nacho')?'doritos nacho cheese 多力多滋':'pringles sour cream and onion 品客 洋蔥'):'',m.flags.includes('K')?'ninja creami ice cream dessert ben jerry frozen yogurt 雪糕 冰淇淋':'',m.name,m.name.replaceAll(' ',''),m.id===78?'chicken jerk jamaican one pot 雞髀肉':'' ,m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
  if(fromFridge&&page!==1){
   const ranked=list.map(m=>({m,...fridgeMatch(m,state.portions)})).filter(r=>r.used.length)
   return ranked.sort((a,b)=>b.share-a.share||a.remaining-b.remaining||a.m.time-b.m.time).map(r=>r.m)
@@ -168,10 +168,14 @@ function instructions(m:Meal,n:number,chinese=zh){
  return s
 }
 // Spoon equivalents per two servings. Preserve small fractions when scaling.
-const nachoSpoons:Record<string,number>={yeast:1,garlicpowder:1/8,onionpowder:1/4,juice:1/4,paste:1/2,olive:1/2}
-function nachoAmount(k:string,n:number){
+const snackSpoons:Record<number,Record<string,number>>={
+ 79:{yeast:1,garlicpowder:1/8,onionpowder:1/4,juice:1/4,paste:1/2,olive:1/2},
+ 81:{garlicpowder:1/8,onionpowder:1/2,juice:1/4,paste:1/2,flakes:1/8},
+ 82:{garlicpowder:1/4,onionpowder:1.5,juice:2,honey:1/2}
+}
+function snackAmount(id:number,k:string,n:number){
  const unit=k==='yeast'?(zh?' 湯匙':' tbsp'):(zh?' 茶匙':' tsp')
- return ' ≈ '+nachoSpoons[k]*n/2+unit
+ return ' ≈ '+snackSpoons[id][k]*n/2+unit
 }
 function rastaAmount(k:string,n:number){
  const q=(v:number)=>Number((n*v/4).toFixed(3))
@@ -185,7 +189,7 @@ function xanthanSpoon(n:number){
  return ' ≈ '+top+'/'+bottom+(zh?' 茶匙':' tsp')
 }
 function ingredients(m:Meal,n:number,showStock=false){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${m.ingredients.yeast&&k in nachoSpoons?nachoAmount(k,n):k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${snackSpoons[m.id]?.[k]?snackAmount(m.id,k,n):k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
  ${m.flags.includes('N')||m.id===78||m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${m.ingredients.xanthan?'<p>'+gumNote+'</p>':''}
  ${pantry(m,n)}

@@ -31,7 +31,7 @@ export const lazy:Record<number,string[]>={
  34:['Use ready-minced garlic. Drain the pasta and warm the sauce in the same pot before returning the pasta.','用現成蒜蓉。意粉瀝乾後用同一鍋煮汁，再放回意粉。']
 }
 for(const id of [64,66,68,69,70])lazy[id]=['Prepare directly in the serving dish to save washing up.','直接用餐碟準備，減少清洗。']
-lazy[82]=['Use the processor for the dip while the cucumber slices dry.','青瓜片吸乾水分時，用食物處理器打醬。']
+lazy[82]=['Blend the dip first, then slice the cucumber while it chills.','先打好蘸醬，冷藏時才切青瓜。']
 lazy[65]=['Use a shallow air-fryer-safe dish for the apple topping. Keep the kwark out of the air fryer.','用氣炸鍋適用的淺盤做蘋果燕麥配料。低脂凝乳不用加熱。']
 export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
@@ -47,7 +47,8 @@ const freezes:[number[],string,string][]=[
 export const freeze=(id:number)=>freezes.find(([ids])=>ids.includes(id))?.[zh?2:1]
 const t=(en:string,cn:string)=>zh?cn:en
 export function notes(id:number){
- if(id===79||id===81)return '<p>'+t('Look for edelgistvlokken at AH or Jumbo. Use mild paprika for sweetness and colour. Smoked paprika will overpower the cheese.','可在 AH 或 Jumbo 找到營養酵母片（edelgistvlokken）。用甜紅椒粉提甜和增色，煙燻紅椒粉會蓋過芝士味。')+'</p>'
+ if(id===81)return '<p>'+t('Try Cathedral City Mature Cheddar at Jumbo. The cart estimates regular cheddar, which tastes milder. Avoid processed slices. If the cooled cheese bends, crisp it a little longer before crushing.','可選 Jumbo 的 Cathedral City Mature Cheddar。購物車按味道較淡的普通車打芝士估價。避免加工芝士片。放涼後若仍可屈曲，再煎脆一點才壓粉。')+'</p>'
+ if(id===79)return '<p>'+t('Look for edelgistvlokken at AH or Jumbo. Use mild paprika for sweetness and colour. Smoked paprika will overpower the cheese.','可在 AH 或 Jumbo 找到營養酵母片（edelgistvlokken）。用甜紅椒粉提甜和增色，煙燻紅椒粉會蓋過芝士味。')+'</p>'
  if(id===78)return '<h3>'+t('Meal prep & reheating','備餐及翻熱')+'</h3><p>'+freeze(id)+'</p>'
  if(creamiIds.includes(id))return '<h3>Ninja CREAMi</h3><p>'+t('10 minutes active + 24 hours freezing. Two servings make one small batch for a 473 ml standard or 709 ml Deluxe tub. Use the tub made for your model. Add chunks only after spinning.','動手十分鐘，另加冷凍 24 小時。兩份為一小批，適用於 473 毫升標準杯或 709 毫升 Deluxe 杯。使用對應型號的杯，打好後才加配料。')+'</p>'
  const tip=freeze(id)
@@ -85,6 +86,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 }
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
+ if(id===82)return '<div class="line"><span>'+t('Fine salt','幼鹽')+'</span><strong>'+n*0.375+' g ≈ '+n/16+t(' tsp',' 茶匙')+'</strong></div>'
  if(id===78)return rasta(n,zh).pantry
  if(m.flags.includes('N')||m.flags.includes('K')||id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
