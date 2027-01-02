@@ -363,3 +363,10 @@ html,body,.chips,dialog{touch-action:pan-x pan-y}
 .origins:hover{background:transparent}
 .origins div div{display:flex;align-items:center;gap:6px}
 .origins div div+div{margin-top:5px}
+
+.alarmTitle{display:block;font-weight:750;line-height:1.3;font-size:16px;margin:4px 0 8px;overflow-wrap:anywhere}
+.cueSelect,.cueNow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;font-weight:650}
+.cueSelect select{min-width:0;max-width:70%;font:inherit;color:#265638;background:#edf6ee;border:0;border-radius:12px;padding:10px 6px}
+.cueNow{padding:9px 10px;border-radius:13px;background:#a73615;color:white}
+.cueNow button{color:#953415;flex:none}
+.alarm small{display:block;margin:4px 0;color:#7a3a22}

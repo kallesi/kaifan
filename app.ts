@@ -33,7 +33,7 @@ let page=0,chip=0,query='',protein='',veg='',sort=0,limit=0,day='',n=2,current=0
 let prices:Prices
 const logos:Record<number,string[]>={2:['lidl.svg','aldi.svg'],3:['jumbo.png'],4:['dirk.ico'],5:['ah.png'],6:['toko.svg']}
 const brand=(s:number)=>'<span class="storeLogo">'+(s===0?icon(ShoppingBasket,26):logos[s].map(f=>'<img alt="" src="logos/'+f+'">').join(''))+'</span>'
-const recipeStore=(m:Meal)=>m.ingredients.jerk||m.ingredients.onionpowder&&state.store!==3?5:state.store||2
+const recipeStore=(m:Meal)=>m.id===78||m.id===83||m.ingredients.onionpowder&&state.store!==3?5:state.store||2
 const rateStore=(m:Meal)=>recipeStore(m)===6?'Toko + Lidl/ALDI':stores[recipeStore(m)]
 const cost=(m:Meal)=>sum(Object.entries(m.ingredients).map(([k,v])=>{let [q,p]=supermarketPack(prices[k],recipeStore(m));return Number(v)*p/q/2}))
 const qty=(k:string,v:number)=>fmt(v)+' '+(k==='microwave'?(zh?'袋':v===1?'bag':'bags'):prices[k][3])
@@ -87,12 +87,12 @@ function matchSummary(m:Meal,servings:number,full=false){
  <small>${zh?'所欠用量估價':'Cost of missing quantities'} ≈ ${money(remaining)}</small>`:''}</div>`
 }
 function results(){
- const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg]||veg==='mush'&&m.ingredients.chestnut)&&(!limit||cost(m)<=limit)&&
+ const list=meals.filter(m=>(!day||!needsMeat(day)||meat(m))&&(page!==2||state.saved.includes(m.id))&&(!protein||m.type===protein)&&(!veg||m.ingredients[veg]||veg==='pepper'&&(m.ingredients.redpepper||m.ingredients.roasted)||veg==='mush'&&m.ingredients.chestnut)&&(!limit||cost(m)<=limit)&&
  (!frozen||freeze(m.id))&&(!selected.length||selected.some(i=>cuisines[i].ids.includes(m.id)))&&
  [true,!!lazy[m.id],m.flags.includes('K'),m.time<=20&&!m.flags.includes('K'),m.protein>=35,m.flags.includes('G'),m.flags.includes('M'),m.flags.includes('A'),m.flags.includes('F'),m.flags.includes('V'),m.flags.includes('S'),m.flags.includes('N')][chip]&&
- query.toLowerCase().trim().split(/\s+/).every(w=>[m.flags.includes('N')?'movie night healthy snacks chips crisps 電影之夜 薯片 '+(m.name.includes('Nacho')?'doritos nacho cheese 多力多滋':'pringles sour cream and onion 品客 洋蔥'):'',m.flags.includes('K')?'ninja creami ice cream dessert ben jerry frozen yogurt 雪糕 冰淇淋':'',m.name,m.name.replaceAll(' ',''),m.id===78?'chicken jerk jamaican one pot 雞髀肉':'' ,m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
+ query.toLowerCase().trim().split(/\s+/).every(w=>[m.flags.includes('N')?'movie night healthy snacks chips crisps 電影之夜 薯片 '+(m.name.includes('Nacho')?'doritos nacho cheese 多力多滋':'pringles sour cream and onion 品客 洋蔥'):'',m.flags.includes('K')?'ninja creami ice cream dessert ben jerry frozen yogurt 雪糕 冰淇淋':'',m.name,m.name.replaceAll(' ',''),m.id===78?'peri peri jamaican 雞髀肉':m.id===83?'rasta pasta secret sauce jamaican 秘製醬':'' ,m.flags.includes('S')?'snack snacks 小食':'',...cuisines.filter(c=>c.ids.includes(m.id)).map(c=>c.search),dishes[m.id][0],m.type,...Object.keys(m.ingredients).flatMap(k=>[k,aliases(k),foods[prices[k][0]],...prices[k].slice(0,2)])].join(' ').toLowerCase().includes(w)))
  if(fromFridge&&page!==1){
-  const ranked=list.map(m=>({m,...fridgeMatch(m,state.portions)})).filter(r=>r.used.length)
+  const ranked=list.map(m=>({m,...fridgeMatch(m,defaultPortions(m.id))})).filter(r=>r.used.length)
   return ranked.sort((a,b)=>b.share-a.share||a.remaining-b.remaining||a.m.time-b.m.time).map(r=>r.m)
  }
  if(day.endsWith(' Snack')&&!sort)list.sort((a,b)=>Number(b.flags.includes('S'))-Number(a.flags.includes('S')))
@@ -115,7 +115,7 @@ function grid(){
   $('#grid').innerHTML='<section><h2>'+(zh?'未有配對食譜':'No fridge matches yet')+'</h2><p>'+(zh?'加入家中食材或重設篩選。':'Add what you have at home or clear your filters.')+'</p>'+btn('manageFridge',zh?'管理雪櫃':'Edit fridge','primary')+btn('reset','Browse all recipes','link')+'</section>'
   return
  }
- $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''}</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}${frozenAt(m.id)}${matchSummary(m,state.portions)}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
+ $('#grid').innerHTML=list.map(m=>`<article><button class="card" data-a="open:${m.id}"><div class="photo"><img alt="" src="${m.id}.webp" loading="lazy"><b>${icon(Clock3,15)} ${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''}</b></div><div class="info"><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}${frozenAt(m.id)}${matchSummary(m,defaultPortions(m.id))}<div class="price">${money(cost(m))} <small>/ serving</small></div></div></button>${heart(m)}${btn((day?'open:':'add:')+m.id,icon(day?CalendarDays:ShoppingCart,19)+icon(Plus,12),'add',day?'Pick meal':'Add to cart')}</article>`).join('')||`<section><h2>${page&&!state.saved.length?'Tap a heart to save a recipe':'No matching meals'}</h2>${btn('reset','Browse all recipes','primary')}</section>`
 }
 document.addEventListener('keydown',e=>{if(e.key==='Tab')modal.classList.add('tabbing')},true)
 document.addEventListener('pointerdown',()=>modal.classList.remove('tabbing'),true)
@@ -177,10 +177,12 @@ function snackAmount(id:number,k:string,n:number){
  const unit=k==='yeast'?(zh?' 湯匙':' tbsp'):(zh?' 茶匙':' tsp')
  return ' ≈ '+snackSpoons[id][k]*n/2+unit
 }
-function rastaAmount(k:string,n:number){
- const q=(v:number)=>Number((n*v/4).toFixed(3))
- const units:Record<string,string>={onion:q(1)+(zh?' 個大洋葱':' large'),pepper:q(1)+(zh?' 個':' pepper'),jerk:q(2)+(zh?' 湯匙':' tbsp'),olive:q(4)+(zh?' 茶匙':' tsp'),thyme:q(.5)+(zh?' 茶匙':' tsp'),flakes:q(.5)+(zh?' 茶匙':' tsp'),paste:q(1.5)+(zh?' 湯匙':' tbsp'),sweetchili:q(1)+(zh?' 湯匙':' tbsp')}
- return units[k]?' ≈ '+units[k]:''
+function rastaAmount(k:string,n:number,id:number){
+ const units:Record<string,number>=id===83?{vinegar:3,juice:3,soy:2,paprika:2,smoked:.5,cumin:.5,onionpowder:1,allspice:.125,msg:.25,sugar:1,crumb:3}:{peri:1,sunflower:3}
+ if(id===78&&k==='redonion')return ' ≈ '+n/4+(zh?' 個':' medium')
+ if(!units[k])return ''
+ const spoons=units[k]*n/(id===83?6:2)
+ return ' ≈ '+Number((spoons>=3?spoons/3:spoons).toFixed(3))+(spoons>=3?(zh?' 湯匙':' tbsp'):(zh?' 茶匙':' tsp'))
 }
 const gumNote=zh?'黃原膠的包裝和價格只作預算，未確認分店有售。':'Xanthan gum uses a budget estimate. Store availability and pack size are unverified.'
 function xanthanSpoon(n:number){
@@ -189,19 +191,24 @@ function xanthanSpoon(n:number){
  return ' ≈ '+top+'/'+bottom+(zh?' 茶匙':' tsp')
 }
 function ingredients(m:Meal,n:number,showStock=false){
- return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${snackSpoons[m.id]?.[k]?snackAmount(m.id,k,n):k==='xanthan'?xanthanSpoon(n):m.id===78?rastaAmount(k,n):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
- ${m.flags.includes('N')||m.id===78||m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
+ return ` <h3>Ingredients</h3>${Object.entries(m.ingredients).map(([k,v])=>`<div class="line"><div class="ingredientName">${picture(k)}<span>${zh?foods[prices[k][0]]:prices[k][0]} <small>${prices[k][1]}</small>${showStock&&stock[k]?.have?'<small style="color:#287553">'+(zh?'家中 ':'Home ')+qty(k,stock[k].have)+'</small>':''}</span></div><strong>${qty(k,+v*n/2)}${snackSpoons[m.id]?.[k]?snackAmount(m.id,k,n):k==='xanthan'?xanthanSpoon(n):m.id===78||m.id===83?rastaAmount(k,n,m.id):k==='onion'||k==='redonion'?' ≈ '+fmt(+v*n/200)+(zh?' 個':' medium'):k==='garlic'?' ≈ '+fmt(+v*n*1.5)+' g':k==='scallion'?' ≈ '+fmt(+v*n*2)+(zh?' 條':' stalks'):k==='oregano'||k==='cinnamon'||k==='paprika'||k==='smoked'||k==='flakes'?' ≈ '+fmt(+v*n/4)+(zh?' 茶匙':' tsp'):k==='soy'||k==='hoisin'||k==='juice'?' · '+fmt(+v*n/10)+(zh?' 茶匙':' tsp'):k==='honey'?' ≈ '+fmt(+v*n/14)+(zh?' 茶匙':' tsp'):''}</strong></div>`).join('')}
+ ${m.flags.includes('N')||m.id===78||m.id===83||m.id===65||m.id===71||m.flags.includes('K')?'':'<p>Have oil, salt and pepper handy. Weights are before cooking or draining, except tuna (drained). Drain tins of fish, pulses and corn. Thaw frozen meat and fish in the fridge.</p>'}
  ${m.ingredients.xanthan?'<p>'+gumNote+'</p>':''}
  ${pantry(m,n)}
 `
 }
 let guide:ReturnType<typeof cooking>
+const defaultPortions=(id:number)=>id===83?6:state.portions
+function sauceLink(portions:number){
+ return btn('open:83:6',icon(ChefHat)+(zh?'製作秘製紅椒醬':'Make secret pepper sauce')+' · '+portions*100+' ml '+(zh?'所需':'needed')+icon(ChevronRight,16),'fridgeIdeas')
+}
 function detail(){
  const m=meals[current]
  const batch=JSON.parse(localStorage['kaifan.batch.'+current]||'null')
  if(batch)n=batch.n
  show(`<div class="hero"><img src="${current}.webp" alt="">${heart(m)}</div><section><h2>${zh?dishes[m.id][0]:m.name}</h2>${stats(m)}<p>${m.time} min${m.flags.includes('K')?(zh?' + 24 小時':' + 24 h'):''} · Approx. ${money(cost(m)*n)} for ${n} · Nutrition per serving</p>
  <div class="row"><strong>Servings</strong>${batch?n+btn('forgetBatch',zh?'清除記錄':'Clear batch','link'):stepper('n',n)}</div>
+ ${current===78?sauceLink(n):current===83?btn('open:78:'+state.portions,icon(ChefHat)+(zh?'查看雞肉長通粉':'View chicken Rasta pasta')+icon(ChevronRight,16),'fridgeIdeas'):''}
  ${btn('cook',icon(ChefHat)+(localStorage['kaifan.freeze.'+current]?(zh?'繼續製作雪糕':'Resume frozen batch'):guide.matching(current,n)?(zh?'繼續烹調':'Resume cooking'):(zh?'跟着煮':'Start cooking')),'primary startCook')}
  <div class="actions">${btn('cartMeal',icon(ShoppingBasket)+'Add to cart','primary')}${btn('schedule',icon(CalendarDays)+(day?'Add to '+day.split(' ')[1]:'Plan meal'))}</div>
  ${matchSummary(m,n,true)}${workflow(m,n)}${notes(m.id)}${frozenAt(m.id)}
@@ -472,7 +479,7 @@ function packRow(k:string,v:number,have:number,store:number){
   const pack=getPack(prices[k],s)
   if(!pack)return []
   const [q,p,name,id,size]=pack,count=Math.ceil(v/q)
-  return [{s,q,count,name,size:size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}]
+  return [{s,q,count,name,size:k==='roasted'&&s===5?size+(zh?'（瀝乾後185克）':' (185 g drained)'):size||qty(k,q),price:Math.round(count*p*100)/100,estimate:!id}]
  })
  const best=offers.reduce((a,b)=>a.price<b.price||a.price===b.price&&!a.estimate?a:b)
  const o=offers.find(item=>item.s===store)??best
@@ -523,7 +530,7 @@ function cart(){
  const total=(s:number)=>money(sum(list.map(r=>(r.offers.find(x=>x.s===s)??r.best).price)))
  const tokoItems=list.filter(r=>r.offers.some(x=>x.s===6))
  const tokoTotal=money(sum(tokoItems.map(r=>r.offers.find(x=>x.s===6)!.price)))
- const coverage=(list.some(r=>r.k==='xanthan')?gumNote+' ':'')+(list.some(r=>r.k==='jerk')?(zh?'牙買加香料粉按 Albert Heijn 估價，其他超市總額亦包括此項。':'Jerk seasoning uses an Albert Heijn estimate in every basket. '):'')+(zh?'Lidl/ALDI 採用 Lidl 價格，ALDI 實價可能不同。':'Lidl/ALDI uses Lidl prices. ALDI shelf prices may differ.')
+ const coverage=(list.some(r=>r.k==='xanthan')?gumNote+' ':'')+(zh?'Lidl/ALDI 採用 Lidl 價格，ALDI 實價可能不同。':'Lidl/ALDI uses Lidl prices. ALDI shelf prices may differ.')
  const tokoLabel=zh?'亞洲超市組合':'Toko + mix'
  const tokoInfo=zh?`東方行有 ${tokoItems.length} 項配對，共 ${tokoTotal}。其餘食材按各超市最低估價計算。`:`Amazing Oriental covers ${tokoItems.length} of ${list.length} items (${tokoTotal}). The rest use the lowest supermarket estimates.`
  const active=list.filter(r=>r.s===shopping),next=active.find(r=>!r.checked)
@@ -532,8 +539,9 @@ function cart(){
  if(!shopping)main.innerHTML+=(state.cart.length?`<details class="panel"><summary>${state.cart.length} meals in your cart · Edit servings</summary>${state.cart.map((e,i)=>entry(e,i)).join('')}</details>`:'')+`
  ${state.extras.length?`<details class="panel"><summary>${zh?'單獨加入的食材':'One-off items'} · ${state.extras.length}</summary>
  ${state.extras.map(({k,id,n},i)=>`<div class="row"><span>${titleOf(k)}<small> · ${zh?dishes[id][0]:meals[id].name} × ${n}</small></span>${btn('extraDel:'+i,icon(Trash2,16),'',zh?'移除'+titleOf(k):'Remove '+titleOf(k))}</div>`).join('')}</details>`:''}
+ ${state.cart.some(e=>e.id===78)&&!state.cart.some(e=>e.id===83)?sauceLink(sum(state.cart.filter(e=>e.id===78).map(e=>e.n))):''}
  <div class="stores">${[0,...storeIds].map(i=>btn('store:'+i,brand(i)+(i===6?tokoLabel:stores[i]+(i&&list.some(r=>!r.offers.some(x=>x.s===i))?' + mix':''))+'<strong>'+total(i)+'</strong>',i===state.store?'selected':'')).join('')}</div>
- <div class="storeNote">${coverage} ${state.store===6?tokoInfo:''}</div>
+ <div class="storeNote">${list.some(r=>['rawit','peri','msg','roasted','allspice'].includes(r.k))?(zh?'部分香料及瀝乾重量為估算，請確認分店供應。':'Some spices and drained weights are estimates. Check availability. '):''}${coverage} ${state.store===6?tokoInfo:''}</div>
  <p>${zh?'已扣除家中存量，按整包估價。點選食材更新數量。':'Whole packs after subtracting home stock. Tap a grocery to edit your supply.'} ${btn('sources','Price details','link')}</p>
  ${rows.some(r=>r.owned)?'<h3>Already at home</h3>'+rows.filter(r=>r.owned).map(r=>btn('stock:'+r.k,picture(r.k)+titleOf(r.k)+' · '+qty(r.k,r.have),'covered')).join(''):''}`
  else main.innerHTML+=`<div class="panel next">${icon(MapPin)} ${next?'Next · '+zones[next.zone]:'All picked up!'} <small>${active.filter(r=>r.checked).length} / ${active.length}</small></div>${active.some(r=>r.checked)?btn('unpack',icon(Refrigerator)+(zh?'將已選整包加入雪櫃':'Add checked packs to fridge'),'primary unpack'):''}`
@@ -608,7 +616,7 @@ document.addEventListener('click',ev=>{
  if(page===2&&!state.saved.includes(i))grid()
  return
  case 'quick':return quickList()
- case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=state.portions;return detail()}
+ case 'random':{const r=results();if(!r.length)return toast('Clear a filter to find more meals');current=r[Math.floor(Math.random()*r.length)].id;n=defaultPortions(current);return detail()}
  case 'forgetBatch':
   if(confirm(zh?'清除此口味的冷凍記錄？':'Clear the saved freeze time and batch for this flavour?')){
    localStorage.removeItem('kaifan.freeze.'+current);localStorage.removeItem('kaifan.batch.'+current)
@@ -616,7 +624,7 @@ document.addEventListener('click',ev=>{
   }
   return
  case 'cook':if(guide.begin(current,n))modal.close();return
- case 'open':current=i;n=w?+w:state.portions;return detail()
+ case 'open':current=i;n=w?+w:defaultPortions(i);return detail()
  case 'n':{const offset=modal.querySelector(".sheetBody")!.scrollTop;n=change(n,i);detail();modal.querySelector(".sheetBody")!.scrollTop=offset;pop(modal.querySelector('.step'));return}
  case 'schedule':if(!day)return planPicker()
  case 'assign':{
@@ -631,7 +639,7 @@ document.addEventListener('click',ev=>{
  case 'pick':day=v;reset();scrollTo(0,0);break
  case 'fill':fillWeek();break
  case 'sendWeek':state.cart=[...state.cart.filter(e=>!e.day),...state.week.map(e=>({...e}))];page=4;scrollTo(0,0);break
- case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:state.portions}:{id:current,n});toast('Added to cart · '+(a==='add'?state.portions:n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===4)cart();return
+ case 'cartMeal':case 'add':state.cart.push(a==='add'?{id:i,n:defaultPortions(i)}:{id:current,n});toast('Added to cart · '+(a==='add'?defaultPortions(i):n)+' servings');modal.close();persist();header();pop($('nav sup'));if(a==='add')pop(el);if(page===4)cart();return
  case 'weekN':case 'cartN':{const e=(a==='weekN'?state.week:state.cart)[i];e.n=change(e.n,+w);break}
  case 'extraDel':state.extras.splice(i,1);break
  case 'weekDel':case 'cartDel':(a==='weekDel'?state.week:state.cart).splice(i,1);break

@@ -3,7 +3,7 @@ import {zh,dishes} from './zh'
 import type {meals} from './meals'
 type Meal=typeof meals[number]
 const categories:[string,string,number[]][]=[
- ['Caribbean','加勒比海菜',[78]],
+ ['Caribbean','加勒比海菜',[78,83]],
  ['Japanese','日式',[0,2,10,16,24,27,30,35,66,48,49,50,51]],
  ['Hong Kong','港式',[6,13,15,56,57,58,59]],
  ['Dongbei','東北菜',[52,53,54,55]],
@@ -35,7 +35,8 @@ lazy[82]=['Blend the dip first, then slice the cucumber while it chills.','先�
 lazy[65]=['Use a shallow air-fryer-safe dish for the apple topping. Keep the kwark out of the air fryer.','用氣炸鍋適用的淺盤做蘋果燕麥配料。低脂凝乳不用加熱。']
 export const creamiIds=[72,73,74,75,76,77]
 const freezes:[number[],string,string][]=[
- [[78],'Freeze in portions. Thaw in the fridge. '+rasta(4,false).reheat,'分份冷凍，冷藏解凍。'+rasta(4,true).reheat],
+ [[83],'Cool promptly. Refrigerate up to 2 days or freeze in 100 ml portions for up to 3 months.','快速冷卻，冷藏最多2天，或每100毫升分裝冷凍最多3個月。'],
+ [[78],'Freeze in portions. '+rasta(4,false).reheat,'分份冷凍。'+rasta(4,true).reheat],
  [creamiIds,'Freeze level for at least 24 hours.','放平冷凍至少 24 小時。'],
  [[48,49,50,51],'Freeze the cooked broth, vegetables and protein only. Keep the udon and spring onion separate.','只冷凍煮好的湯底、蔬菜和肉或豆腐。烏冬和葱分開存放。'],
  [[3,21,24,25,32,34,37,52,53],'Freeze the cooked sauce or soup with the protein. Cook noodles or pasta fresh when serving.','冷凍煮好的肉和醬汁或湯底，食用時才煮麵。'],
@@ -49,6 +50,7 @@ const t=(en:string,cn:string)=>zh?cn:en
 export function notes(id:number){
  if(id===81)return '<p>'+t('Try Cathedral City Mature Cheddar at Jumbo. The cart estimates regular cheddar, which tastes milder. Avoid processed slices. If the cooled cheese bends, crisp it a little longer before crushing.','可選 Jumbo 的 Cathedral City Mature Cheddar。購物車按味道較淡的普通車打芝士估價。避免加工芝士片。放涼後若仍可屈曲，再煎脆一點才壓粉。')+'</p>'
  if(id===79)return '<p>'+t('Look for edelgistvlokken at AH or Jumbo. Use mild paprika for sweetness and colour. Smoked paprika will overpower the cheese.','可在 AH 或 Jumbo 找到營養酵母片（edelgistvlokken）。用甜紅椒粉提甜和增色，煙燻紅椒粉會蓋過芝士味。')+'</p>'
+ if(id===83)return '<p>'+freeze(id)+'</p>'
  if(id===78)return '<h3>'+t('Meal prep & reheating','備餐及翻熱')+'</h3><p>'+freeze(id)+'</p>'
  if(creamiIds.includes(id))return '<h3>Ninja CREAMi</h3><p>'+t('10 minutes active + 24 hours freezing. Two servings make one small batch for a 473 ml standard or 709 ml Deluxe tub. Use the tub made for your model. Add chunks only after spinning.','動手十分鐘，另加冷凍 24 小時。兩份為一小批，適用於 473 毫升標準杯或 709 毫升 Deluxe 杯。使用對應型號的杯，打好後才加配料。')+'</p>'
  const tip=freeze(id)
@@ -58,7 +60,7 @@ export function notes(id:number){
 export function extraSteps(m:Meal,n:number,zh:boolean){
  const t=(en:string,cn:string)=>zh?cn:en
  const id=m.id,g=m.ingredients,finish=zh?dishes[id][1]:m.finish
- if(id===78)return rasta(n,zh).steps
+ if(id===78||id===83)return rasta(n,zh,id===83).steps
  if(m.flags.includes('K')){
   const [mix,serve]=finish.split('~')
   const tubs=Math.ceil(n/2)
@@ -87,7 +89,7 @@ export function extraSteps(m:Meal,n:number,zh:boolean){
 export function pantry(m:Meal,n:number){
  const g=m.ingredients,id=m.id
  if(id===82)return '<div class="line"><span>'+t('Fine salt','幼鹽')+'</span><strong>'+n*0.375+' g ≈ '+n/16+t(' tsp',' 茶匙')+'</strong></div>'
- if(id===78)return rasta(n,zh).pantry
+ if(id===78||id===83)return rasta(n,zh,id===83).pantry
  if(m.flags.includes('N')||m.flags.includes('K')||id===65||id===66||id===71)return ""
  const noSalt=g.cottage||g.soy||g.ham||g.tuna||g.sour
  const salt=noSalt?0:(g.can||g.beans||id>=64?1:2)*n
@@ -106,7 +108,7 @@ export function pantry(m:Meal,n:number){
 }
 export function workflow(m:Meal,n:number){
  const g=m.ingredients,id=m.id
- if(id===78)return rasta(n,zh).prep
+ if(id===78||id===83)return rasta(n,zh,id===83).prep
  if(id>=64)return ''
  const tips:string[]=[]
  if(g.rice&&id!==60&&id!==56) tips.push(t('Start the rice cooker first or use cooked rice. Make the topping while the rice cooks.','先用電飯煲煮飯或用熟飯。煮飯時同步做配菜。'))

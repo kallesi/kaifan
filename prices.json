@@ -3895,5 +3895,240 @@
    "45 g"
   ],
   null
+ ],
+ "roasted": [
+  "Roasted red peppers, drained",
+  "Gegrilde rode paprika, uitgelekt",
+  2,
+  "g",
+  null,
+  [
+   180,
+   2.49,
+   "Geroosterde paprika (ca. 180 g uitgelekt)"
+  ],
+  null,
+  [
+   185,
+   2.25,
+   "AH Gegrilde rode paprika",
+   "wi189682/ah-gegrilde-rode-paprika",
+   "295 g"
+  ],
+  null
+ ],
+ "sunflower": [
+  "Sunflower oil",
+  "Zonnebloemolie",
+  2,
+  "ml",
+  null,
+  null,
+  null,
+  [
+   1000,
+   1.79,
+   "AH Zonnebloemolie",
+   "wi906/ah-zonnebloemolie",
+   "1 l"
+  ],
+  null
+ ],
+ "rawit": [
+  "Red bird’s eye chillies",
+  "Rode rawit",
+  0,
+  "pcs",
+  null,
+  [
+   10,
+   2.49,
+   "Rawit peper mix"
+  ],
+  null,
+  [
+   6,
+   2.19,
+   "Rawit"
+  ],
+  [
+   10,
+   1.99,
+   "Rode rawit"
+  ]
+ ],
+ "vinegar": [
+  "White wine vinegar",
+  "Witte wijnazijn",
+  2,
+  "ml",
+  null,
+  [
+   250,
+   1.39,
+   "Jumbo Witte Wijnazijn 250 ml",
+   "jumbo-witte-wijnazijn-250-ml-418597FLS",
+   "250 ml"
+  ],
+  null,
+  [
+   250,
+   1.39,
+   "AH Biologisch Witte wijnazijn",
+   "wi185775/ah-biologisch-witte-wijnazijn",
+   "250 ml"
+  ],
+  null
+ ],
+ "cumin": [
+  "Ground cumin",
+  "Gemalen komijn",
+  2,
+  "g",
+  null,
+  null,
+  null,
+  [
+   45,
+   1.29,
+   "AH Komijn gemalen",
+   "wi570443/ah-komijn-gemalen",
+   "45 g"
+  ],
+  null
+ ],
+ "allspice": [
+  "Ground allspice",
+  "Gemalen piment",
+  2,
+  "g",
+  null,
+  [
+   38,
+   3.87,
+   "Verstegen Piment Gemalen 38 g",
+   "verstegen-piment-gemalen-38-g-143072POT",
+   "38 g"
+  ],
+  null,
+  [
+   38,
+   3.49,
+   "Gemalen piment"
+  ],
+  null
+ ],
+ "msg": [
+  "MSG",
+  "Ve-tsin",
+  2,
+  "g",
+  null,
+  null,
+  [
+   100,
+   1.49,
+   "DJC Ajinomoto gourmet powder",
+   "3827",
+   "100 g"
+  ],
+  [
+   100,
+   1.99,
+   "Ve-tsin"
+  ],
+  [
+   100,
+   1.69,
+   "Ajinomoto"
+  ]
+ ],
+ "sugar": [
+  "Sugar",
+  "Kristalsuiker",
+  2,
+  "g",
+  null,
+  null,
+  null,
+  [
+   1000,
+   0.95,
+   "AH Kristalsuiker",
+   "wi511002/ah-kristalsuiker",
+   "1 kg"
+  ],
+  null
+ ],
+ "redpepper": [
+  "Red bell pepper",
+  "Paprika rood",
+  0,
+  "pcs",
+  null,
+  [
+   1,
+   1.29,
+   "Jumbo Paprika Rood",
+   "jumbo-paprika-rood-302240STK",
+   ""
+  ],
+  [
+   1,
+   0.59,
+   "Paprika rood",
+   "58132",
+   "Per stuk"
+  ],
+  [
+   1,
+   0.79,
+   "AH Paprika rood",
+   "wi4117/ah-paprika-rood",
+   "per stuk"
+  ],
+  null
+ ],
+ "greenpepper": [
+  "Green bell pepper",
+  "Paprika groen",
+  0,
+  "pcs",
+  null,
+  [
+   1,
+   1.39,
+   "Jumbo Paprika Groen",
+   "jumbo-paprika-groen-302244STK",
+   ""
+  ],
+  null,
+  [
+   1,
+   1.19,
+   "AH Paprika groen",
+   "wi368706/ah-paprika-groen",
+   "per stuk"
+  ],
+  null
+ ],
+ "peri": [
+  "Peri-peri seasoning",
+  "Piri piri kruiden",
+  2,
+  "g",
+  null,
+  [
+   40,
+   2.99,
+   "Piri piri kruiden"
+  ],
+  null,
+  [
+   40,
+   2.99,
+   "Piri piri kruiden"
+  ],
+  null
  ]
 }

@@ -1,43 +1,33 @@
-// The source recipe is a four-portion batch. Keep the two doses of oil and jerk distinct.
-export function rasta(n:number,zh:boolean){
+// The pepper sauce is a separate batch. Its yield varies with drainage and reduction.
+export function rasta(n:number,zh:boolean,sauce=false){
  const t=(en:string,cn:string)=>zh?cn:en
- const q=(amount:number)=>Number((amount*n/4).toFixed(3))
- const tsp=(amount:number)=>q(amount)+t(' tsp',' 茶匙')
- const tbsp=(amount:number)=>q(amount)+t(' tbsp',' 湯匙')
- const ml=(amount:number)=>q(amount)+' ml'
- const grams=(amount:number)=>q(amount)+' g'
- const jerk=tbsp(1)
- const water=ml(700)+'–'+ml(750)
- const equipment=t('5 L IKEA HEMKOMST pot with lid, air fryer, food processor and kettle. Allow 5 minutes for prep and about 22 minutes for cooking.','5 公升 IKEA HEMKOMST 連蓋鍋、氣炸鍋、食物處理器及電熱水壺。準備約五分鐘，烹煮約二十二分鐘。')
- const extra=n>4?t(' Split into batches of up to four servings for the 5 L pot. Divide all amounts accordingly.',' 每鍋最多做四份，按比例分批煮。'):''
- const prep='<h3>'+t('Equipment & timing','用具及時間')+'</h3><p>'+equipment+extra+'</p>'
- const pantry='<h3>'+t('Pantry & swaps','調味及替代選擇')+'</h3><p>'+t(
-  `Marinade: ${tsp(1)} black pepper (about ${8*n} grinder turns) and ${tsp(.5)} salt. Instead of salt, use ${q(.5)} crumbled chicken stock cube or ${tbsp(1)} soy sauce. Reduce salt if the jerk blend is salty.`,
-  `醃雞用黑胡椒 ${tsp(1)}（約磨 ${8*n} 圈）及鹽 ${tsp(.5)}。可用 ${q(.5)} 粒雞湯粒碎或豉油 ${tbsp(1)} 代替鹽。香料粉已有鹽可減鹽。`)+
-  '</p><p>'+t(`Use ${water} hot water. Fusilli or rigatoni also work. For a hotter sauce increase chilli flakes to ${tsp(1)}, or use cayenne to taste. Optional garlic powder and onion powder, ${tsp(1)} each.`,
-  `熱水 ${water}。可改用螺絲粉或粗管麵。嗜辣可加至 ${tsp(1)} 辣椒碎，或酌加卡宴辣椒粉。可另加蒜粉和洋葱粉各 ${tsp(1)}。`)+
-  '</p><p>'+t(`For a looser finish use ${grams(100)} light cream cheese plus ${ml(100)} cooking cream instead. Substitute ${ml(15)} bottled lemon juice for lime. Shopping uses the main ingredients only. Check Albert Heijn for jerk seasoning. Its pack size and price are estimates.`,
-  `較稀身可改用低脂忌廉芝士 ${grams(100)} 加煮食忌廉 ${ml(100)}。可用樽裝檸檬汁 ${ml(15)} 代替青檸。購物清單只計基本配方。牙買加香料粉可在 Albert Heijn 找，包裝及價錢為估算。`)+'</p>'
- const steps=[
- t(`Fill the kettle with about ${ml(800)} (respect its minimum and maximum). Peel and halve ${q(1)} large onion and peel ${q(3)} garlic cloves. Deseed and quarter ${q(1)} bell pepper. Wipe ${grams(250)} chestnut mushrooms clean. Pulse the vegetables 5–6 times in the processor until coarsely chopped.`,
- `水壺加約 ${ml(800)} 水，留意水位上下限。大洋葱 ${q(1)} 個去皮切半，蒜頭 ${q(3)} 瓣去皮，甜椒 ${q(1)} 個去籽切四份。抹淨啡蘑菇 ${grams(250)}。蔬菜放入食物處理器點動五至六次，打成粗粒。`),
- t(`Cut ${grams(800)} boneless skinless chicken thighs into 2 cm chunks. Toss in the basket with ${tsp(1)} olive oil, ${jerk} jerk seasoning, ${tsp(1)} black pepper, ${tsp(.5)} salt and a pinch of smoked paprika. Wash hands, knife and board.`,
- `去皮去骨雞髀肉 ${grams(800)} 切成兩厘米粒。在炸籃內拌橄欖油 ${tsp(1)}、牙買加香料粉 ${jerk}、黑胡椒 ${tsp(1)}、鹽 ${tsp(.5)} 和少許煙燻紅椒粉。洗淨雙手、刀和砧板。`),
- t('Air-fry at 200°C for 12–13 minutes, shaking halfway. Cook in batches if crowded. Start the kettle and move on to the pot while the chicken cooks.','200°C 氣炸十二至十三分鐘，中途搖勻。太滿要分批。立即開水壺，同時開始煮醬汁。'),
- t('Warm the empty pot on medium heat (1,000–1,200 W, no boost) for 60–90 seconds.','空鍋用中火（1,000–1,200 W，不用加速）預熱六十至九十秒。'),
- t(`Add ${tbsp(1)} olive oil and all the chopped vegetables. Cook for 4–5 minutes, stirring occasionally. Shake the chicken basket halfway through its timer.`,
- `加橄欖油 ${tbsp(1)} 和全部蔬菜，煮四至五分鐘，間中攪拌。雞肉氣炸至一半時搖勻炸籃。`),
- t(`Add ${grams(30)} tomato paste (about ${tbsp(1.5)}), ${jerk} jerk seasoning, ${tsp(1)} smoked paprika, ${tsp(.5)} dried thyme and ${tsp(.5)} chilli flakes. Add optional powders now. Stir constantly for 2 minutes until brick red. Loosen with a splash of kettle water if it catches.`,
- `加番茄膏 ${grams(30)}（約 ${tbsp(1.5)}）、牙買加香料粉 ${jerk}、煙燻紅椒粉 ${tsp(1)}、乾百里香 ${tsp(.5)}、辣椒碎 ${tsp(.5)}。可同時加蒜粉及洋葱粉。不停炒兩分鐘至磚紅色，黏底時加少許熱水。`),
- t(`Add ${grams(320)} dry penne, ${water} hot water and ${q(1)} chicken stock cube(s). Scrape the base, stir to dissolve and bring to a boil.`,
- `加入乾長通粉 ${grams(320)}、熱水 ${water} 及雞湯粒 ${q(1)} 粒。刮起鍋底，攪至溶化後煮滾。`),
- t('Cover with the vent open. Simmer on medium-low for 10–11 minutes until al dente and glossy. Scrape the bottom with a wooden spoon every 2–3 minutes. When the fryer finishes, check the thickest chicken pieces reach 75°C. Cook longer if needed.',
- '蓋上鍋蓋，打開排氣孔。中小火煮十至十一分鐘至彈牙、醬汁濃滑。每兩至三分鐘用木匙刮底。氣炸完成時檢查最厚雞肉中心達 75°C，未夠熟就繼續氣炸。'),
- t(`Turn the hob off and move the pot off the heat. Stir in ${grams(150)} light cream cheese, ${grams(50)} grated Grana Padano, ${tbsp(1)} sweet chilli sauce and the juice of ${q(.5)} lime until smooth.`,
- `熄火移鍋。加入低脂忌廉芝士 ${grams(150)}、刨碎的格拉娜帕達諾芝士 ${grams(50)}、甜辣醬 ${tbsp(1)} 及 ${q(.5)} 個青檸的汁，拌至順滑。`),
- t(`Fold in the cooked chicken, leaving pooled fat behind. Divide into ${n} shallow containers. Soak the warm pot in hot soapy water. Refrigerate promptly and freeze extra portions.`,
- `加入熟雞肉，留下炸籃底的油，拌勻分裝至 ${n} 個淺盒。用熱水加洗潔精浸鍋。盡快冷藏，多出的份量冷凍。`)
- ]
- const reheat=t('Per chilled portion, add 1 tsp water and microwave for 2–3 minutes, stirring halfway. Check it is steaming hot throughout (75°C) before serving.','每份冷藏意粉加一茶匙水，微波翻熱兩至三分鐘，中途攪勻。確保中心熱透至 75°C 才享用。')
- return {prep,pantry,steps,reheat}
+ const scale=n/(sauce?6:2)
+ const q=(v:number)=>Number((v*scale).toFixed(3))
+ const line=(name:string,amount:string)=>'<div class="line"><span>'+name+'</span><strong>'+amount+'</strong></div>'
+ const tsp=t(' tsp',' 茶匙')
+ const salt=line(t('Fine salt · start with','幼鹽 · 先用'),q(0.125)+tsp+' ≈ '+q(2)+t(' turns',' 圈'))
+ if(sauce)return {
+  prep:'<p>'+t(`Makes about ${q(550)} ml. Six servings make the full 550 ml batch. Weigh after draining. Each AH 295 g jar gives 185 g drained. Use a tall pot and stick blender, or cool before using a food processor.`,`約製成 ${q(550)} 毫升。六份為一整批約550毫升。紅椒瀝乾後才稱重，AH每瓶295克瀝乾後有185克。用深鍋及手提攪拌棒，或放涼後才用食物處理器。`)+'</p>',
+  pantry:salt,
+  steps:[
+   t(`Drain and roughly chop the roasted peppers. Slice the garlic and red rawit chillies. Warm ${q(30)} ml of the measured sunflower oil in a deep pot and gently fry the garlic and chillies for 1 minute.`,`烤紅椒瀝乾切塊，蒜頭和指天椒切片。深鍋加熱量好的葵花籽油中的 ${q(30)} 毫升，慢火炒香蒜片和辣椒1分鐘。`),
+   t('Stir in both paprikas, cumin, onion powder and allspice. Fry for 20 seconds over low heat, stirring constantly.','加入甜紅椒粉、煙燻紅椒粉、孜然粉、洋葱粉及多香果粉。小火炒20秒，不停攪拌。'),
+   t('Add roasted peppers, white wine vinegar, lemon juice, Kikkoman soy sauce, MSG, sugar and breadcrumbs. Simmer gently for 5 minutes, stirring halfway.','加入烤紅椒、白酒醋、檸檬汁、萬字豉油、味精、糖及麵包糠。小火煮5分鐘，中途攪拌。'),
+   t(`Take off the heat. Keep the stick blender head submerged and blend until smooth. Slowly drizzle in the remaining ${q(70)} ml oil while blending until glossy orange. For a food processor, cool first and use the feed tube.`,`離火。攪拌棒刀頭保持浸在醬中，打至幼滑。邊打邊慢慢加入餘下的 ${q(70)} 毫升油，至橙色有光澤。用食物處理器須先放涼，再從入料口加油。`),
+   t('Taste before adding the measured salt a little at a time. Use 100 ml per pasta serving. Cool leftovers promptly in shallow containers. Chill at 4°C for up to 2 days or freeze in 100 ml portions for up to 3 months.','先試味，逐少加入量好的鹽。每份長通粉用100毫升。剩醬放淺盒快速冷卻，4°C冷藏最多2天，或每100毫升一份冷凍最多3個月。')
+  ],reheat:''
+ }
+ return {
+  prep:'<p>'+t(`Have ${q(200)} ml homemade pepper sauce ready. The 20 minutes and grocery estimate cover the pasta only. Boil the kettle while you slice the vegetables.`,`先備好 ${q(200)} 毫升自製紅椒醬。20分鐘及食材估價只計長通粉部分。切菜時用電熱水壺煲水。`)+'</p>',
+  pantry:line(t('Homemade Manjaros sauce','自製 Manjaros 紅椒醬'),q(200)+' ml')+line(t('Reserved pasta water','煮麵水'),q(50)+' ml')+line(t('Black pepper','黑胡椒'),q(.5)+tsp+' ≈ '+q(16)+t(' turns',' 圈'))+salt,
+  steps:[
+   t(`Boil penne until al dente. Adjust the 10 minute timer to the pack time. Start the next step while it cooks. Before draining, save ${q(50)} ml of starchy pasta water.`,`煮長通粉至有嚼勁，按包裝指示調整10分鐘計時器。煮麵時同步做下一步。瀝乾前留起 ${q(50)} 毫升煮麵水。`),
+   t(`Slice the red onion, red and green peppers and mushrooms. Mince the garlic. Flatten the chicken thighs to 1.5 cm thick and season with ${q(.5)} tsp peri-peri and the measured salt.`,`紅洋葱、紅椒、青椒和蘑菇切片，蒜頭切蓉。雞髀肉拍至1.5厘米厚，用 ${q(.5)} 茶匙葡式辣椒調味粉及量好的鹽調味。`),
+   t('Heat the sunflower oil in a wide pan over medium-high heat. Sear chicken for 8–10 minutes, flipping halfway. Check the centre reaches 75°C, then transfer to a clean board and slice.','大平底鍋中大火燒熱葵花籽油。雞髀肉煎8至10分鐘，中途反面。中心達75°C才移到乾淨砧板切片。'),
+   t('Stir-fry the onion, both peppers and mushrooms in the same pan over high heat for 3–4 minutes, stirring halfway.','原鍋大火炒洋葱、紅椒、青椒和蘑菇3至4分鐘，中途翻炒。'),
+   t(`Return the chicken and drained penne. Add ${q(200)} ml pepper sauce and gradually stir in up to ${q(50)} ml pasta water. Add the remaining ${q(.5)} tsp peri-peri and the black pepper.`,`雞肉和瀝乾的長通粉回鍋。加入 ${q(200)} 毫升紅椒醬，再逐少拌入最多 ${q(50)} 毫升煮麵水。加入餘下 ${q(.5)} 茶匙辣椒調味粉和黑胡椒。`),
+   t('Add butter and minced garlic. Toss over medium heat for 1–2 minutes until glossy, thick and piping hot. Taste before adding more salt. Optional sides for two are 2 slices of garlic bread, 1 sliced chilli and 2 lemon wedges.','加入牛油和蒜蓉。中火拌炒1至2分鐘至醬汁濃亮、整鍋熱透。試味後才決定是否補鹽。兩人可另配蒜蓉包2片、辣椒1條切片及檸檬2角。')
+  ],
+  reheat:t('Thaw in the fridge. Reheat once with a splash of water until steaming throughout (75°C).','在雪櫃解凍，加少量水翻熱一次至中心75°C。')
+ }
 }

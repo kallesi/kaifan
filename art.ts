@@ -18,6 +18,17 @@ const loaf=(c:string)=>tilt(38,box(c,21,2,22,60,11)+[14,27,40].map(y=>path(milk,
 const cut=(c:string,fat:string)=>tilt(-23,path(fat,'M6 32Q8 10 34 12Q58 13 58 38Q55 57 38 51L14 47Q4 44 6 32')+oval(c,31,31,23,15)+path(fat,'M28 15Q22 28 46 43Q19 35 28 15'))
 const head=(c:string,vein:string)=>oval(c,32,32,24)+path(vein,'M10 21Q30 28 37 53L32 54Q26 31 10 21M53 20Q35 28 33 42Q28 29 53 20M21 15Q34 17 35 29Z')
 const art:Record<string,string>={
+ roasted:jar(red,brown,red),
+ sunflower:bottle(gold,leaf),
+ rawit:tilt(28,oval(red,32,34,8,24)+box(leaf,28,4,8,14)),
+ vinegar:bottle(cream,leaf),
+ cumin:jar(brown,leaf,gold),
+ allspice:jar(brown,brown,gold),
+ msg:jar(milk,red,milk),
+ sugar:bowl(leaf,milk),
+ redpepper:fruit(red,box(leaf,28,5,9,18)),
+ greenpepper:fruit(leaf,box(leaf,28,5,9,18)),
+ peri:jar(red,leaf,gold),
  microwave:bowl(red,milk),
  yeast:bowl(leaf,gold),onionpowder:jar('#eadfc5',brown,gold),garlicpowder:jar(milk,leaf,brown),
  popcorn:bowl(red,gold),
